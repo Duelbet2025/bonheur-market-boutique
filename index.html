@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bonheur Market · Mode Abidjan</title>
+<meta name="description" content="Bonheur Market : mode homme, femme et enfant à Abidjan – jeans, t-shirts, ensembles, robes, claquettes. Prix sur WhatsApp, livraison rapide, paiement à la livraison.">
+<style>
+/* Bonheur Market — vitrine style marketplace : en-tête orange, recherche, catégories, grille produits */
+:root{
+  --or:#B8935A; --or2:#9A7845; --red:#161412; --yel:#D9BF8C; --pink:#8C6D3F; --vio:#1E1B18; --blue:#2563EB; --teal:#0EA5A4; --green:#16A34A;
+  --bg:#F8F4EC; --card:#FFFFFF; --fg:#1A1A1A; --muted:#6B7280; --line:#ECEDF0;
+  --r:14px; color-scheme:light;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.45;overflow-x:hidden;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){body{padding-bottom:0}}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+
+/* ===== en-tête orange ===== */
+.top{background:linear-gradient(135deg,var(--or) 0%,var(--or2) 60%,var(--red) 100%);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(20,18,16,.25)}
+.bar{display:flex;align-items:center;gap:12px;padding-top:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.logo .mk{width:32px;height:32px;border-radius:10px;background:#fff;color:var(--or2);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.logo small{display:block;font-weight:600;font-size:11px;opacity:.9;letter-spacing:.04em}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px}
+.nav a:hover{background:rgba(255,255,255,.18)}
+@media (max-width:899px){.nav{display:none}.lang{margin-left:auto}}
+.lang{display:flex;background:rgba(0,0,0,.16);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--or2)}
+.search{display:flex;align-items:center;background:#fff;border-radius:999px;margin:10px 0 12px;padding:4px 4px 4px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.search svg{width:18px;height:18px;flex:none;stroke:var(--muted);fill:none;stroke-width:2.2}
+.search input{flex:1;min-width:0;border:0;outline:0;font-size:15px;padding:10px 10px;color:var(--fg);background:transparent}
+.search button{border:0;background:linear-gradient(90deg,var(--or),var(--or2));color:#fff;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer}
+.tags{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.tags::-webkit-scrollbar{display:none}
+.tags button{flex:none;border:0;background:rgba(255,255,255,.2);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer}
+
+/* ===== catégories (icônes rondes) ===== */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;background:var(--card);border-radius:var(--r);padding:16px 10px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+@media (min-width:700px){.cats{grid-template-columns:repeat(8,1fr)}}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;color:var(--fg);font-weight:700;font-size:12.5px;padding:0}
+.cat i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--c);box-shadow:0 6px 14px -4px var(--c);transition:transform .15s}
+.cat:hover i{transform:translateY(-2px)}
+.cat[aria-pressed="true"]{color:var(--or2)}
+.cat[aria-pressed="true"] i{outline:3px solid var(--or2);outline-offset:2px}
+
+/* ===== bannières ===== */
+.banners{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px}
+@media (max-width:760px){.banners{grid-template-columns:1fr}}
+.bn{border-radius:var(--r);padding:20px 20px;color:#fff;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.bn h2{margin:0;font-size:clamp(22px,4.4vw,34px);font-weight:900;line-height:1.08;letter-spacing:-.01em;max-width:16ch}
+.bn p{margin:8px 0 0;font-weight:600;opacity:.95;max-width:34ch}
+.bn .go{align-self:flex-start;margin-top:14px;background:#fff;color:var(--or2);font-weight:900;font-size:14px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.bn.b1{background:linear-gradient(120deg,#161412 0%,#B8935A 55%,#D9BF8C 120%)}
+.bn.b1::after{content:"%";position:absolute;right:-10px;bottom:-60px;font-size:240px;font-weight:900;opacity:.14;line-height:1}
+.bn.b1 .pics{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;gap:10px}
+.bn.b1 .pics img{width:110px;height:110px;border-radius:16px;background:#fff;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.bn.b1 .pics img:nth-child(2){margin-top:30px}
+@media (max-width:900px){.bn.b1 .pics img:nth-child(3){display:none}}
+@media (max-width:600px){.bn.b1 .pics img{width:84px;height:84px}.bn.b1 .pics img:nth-child(2){display:none}.bn.b1{padding-right:110px}}
+.side{display:grid;gap:10px}
+.bn.b2{background:linear-gradient(120deg,#1E1B18,#8C6D3F);min-height:70px;padding:14px 18px}
+.bn.b3{background:linear-gradient(120deg,#0EA5A4,#2563EB);min-height:70px;padding:14px 18px}
+.bn.b2 h2,.bn.b3 h2{font-size:19px;max-width:none}
+.bn.b2 p,.bn.b3 p{margin-top:4px;font-size:13px}
+
+/* ===== bandeau confiance ===== */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media (max-width:760px){.trust{grid-template-columns:repeat(2,1fr)}}
+.trust div{background:var(--card);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.trust b{display:block;color:var(--fg);font-size:13.5px}
+.trust span.e{font-size:22px}
+
+/* ===== sections ===== */
+.sec{background:var(--card);border-radius:var(--r);padding:16px 12px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+@media (min-width:700px){.sec{padding:20px}}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh h2{margin:0;font-size:19px;font-weight:900;display:flex;align-items:center;gap:8px}
+.sh h2 .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:15px;color:#fff}
+.sh .more{color:var(--or2);font-weight:800;font-size:13.5px;white-space:nowrap}
+.sh p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+/* ===== top ventes (défilement horizontal) ===== */
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:thin}
+.mini{flex:none;width:140px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFF7F0;border:1px solid #FFE3CF;position:relative}
+.mini img,.mini .ph0{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#fff}
+.mini .rk{position:absolute;top:0;left:0;background:linear-gradient(135deg,var(--yel),var(--or));color:#fff;font-weight:900;font-size:12px;padding:4px 9px;border-radius:12px 0 12px 0}
+.mini .p{padding:7px 9px 9px}
+.mini .p b{color:var(--red);font-size:16px;font-weight:900}
+.mini .p>small{display:block;color:var(--muted);font-size:11.5px}
+
+/* ===== onglets marchés + comparateur ===== */
+.mkts{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.mkts::-webkit-scrollbar{display:none}
+.mkts button{flex:none;border:0;cursor:pointer;background:var(--card);color:var(--fg);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mkts button[aria-pressed="true"]{background:linear-gradient(90deg,var(--or),var(--or2));color:#fff}
+.cmp{display:flex;flex-direction:column;gap:3px}
+.cmp a{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;padding:3px 7px;border-radius:6px;background:#F8F4EC;color:var(--fg)}
+.cmp a.win{background:#E8F8EE;color:#0F7A3A;font-weight:800}
+
+/* ===== grille produits ===== */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1150px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 8px 22px rgba(0,0,0,.1);transform:translateY(-2px)}
+.card .im{position:relative;aspect-ratio:1;background:#fff}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.ph0{display:grid;place-items:center;font-size:52px;background:var(--pg,linear-gradient(135deg,#FFE0C2,#FFC2D1))}
+.card .badge{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap}
+.card .badge span{font-weight:900;font-size:10.5px;padding:3px 7px;border-radius:6px;color:#fff;letter-spacing:.02em}
+.b-new{background:var(--red)}.b-hot{background:linear-gradient(90deg,var(--or),var(--yel))}
+.card .vid{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.62);color:#fff;font-weight:800;font-size:11.5px;padding:5px 9px;border-radius:999px}
+.card .vid::before{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.card .in{padding:9px 10px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card h3{margin:0;font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.card .pr{color:var(--red);font-weight:900;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.1}
+.card .pr small{font-size:12px;font-weight:800;margin-right:1px}
+.card .mt{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.card .mt .st{color:#F59E0B;font-weight:800}
+.card .chip{align-self:flex-start;background:#FFF1E6;color:var(--or2);font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px}
+.card .buy{margin-top:auto;text-align:center;background:linear-gradient(90deg,var(--or),var(--or2));color:#fff;font-weight:800;font-size:13.5px;padding:9px;border-radius:999px}
+.card .buy:hover{filter:brightness(1.06)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 0}
+.note{color:var(--muted);font-size:12px;margin:12px 2px 0}
+
+/* ===== services ===== */
+.svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:760px){.svcs{grid-template-columns:repeat(4,1fr)}}
+.svc{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bgc);border:1px solid rgba(0,0,0,.04);min-width:0}
+.svc .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:20px}
+.svc h3{margin:4px 0 0;font-size:15px;font-weight:900}
+.svc p{margin:0;color:var(--muted);font-size:12.5px}
+.svc .pr{margin-top:auto;padding-top:4px;color:var(--red);font-weight:900;font-size:19px}
+.svc .pr small{color:var(--muted);font-weight:600;font-size:11.5px;margin:0 3px}
+.svc .buy{text-align:center;background:var(--c);color:#fff;font-weight:800;font-size:13px;padding:8px;border-radius:999px}
+
+/* ===== étapes / FAQ / partage ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:700px){.steps{grid-template-columns:1fr}}
+.step{display:flex;gap:12px;align-items:flex-start;background:#FAFAFB;border-radius:12px;padding:12px}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--or),var(--red))}
+.step h3{margin:0;font-size:14.5px;font-weight:900}
+.step p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 2px}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--or2);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin:8px 0 0;font-size:13.5px}
+.share{background:linear-gradient(120deg,#B8935A,#161412 60%,#1E1B18);color:#fff;text-align:center;border-radius:var(--r);padding:22px 16px;margin-top:12px}
+.share h2{margin:0;font-size:20px;font-weight:900}
+.share p{margin:6px 0 0;opacity:.95;font-size:13.5px}
+.share .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.share .btns a,.share .btns button{border:0;cursor:pointer;background:#fff;color:var(--fg);font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:999px}
+.share .btns .wa{background:#25D366;color:#fff}.share .btns .fb{background:#1877F2;color:#fff}.share .btns .x{background:#111;color:#fff}.share .btns .tg{background:#229ED9;color:#fff}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 0 22px}
+
+/* ===== barre du bas (mobile) ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.tabbar a,.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer}
+.tabbar span{font-size:20px;line-height:1}
+.tabbar .on{color:var(--or2)}
+@media (min-width:900px){.tabbar{display:none}}
+.vbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.vbox.on{display:flex}
+.vbox .in{position:relative;width:min(400px,100%);display:flex;flex-direction:column;gap:10px}
+.vbox video{width:100%;max-height:78vh;aspect-ratio:9/16;background:#000;border-radius:16px;display:block}
+.vbox .x{position:absolute;top:-6px;right:-6px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.vbox .buy{text-align:center;background:linear-gradient(90deg,var(--or),var(--or2));color:#fff;font-weight:800;padding:12px;border-radius:999px}
+.toast{position:fixed;left:50%;bottom:90px;opacity:0;visibility:hidden;transform:translateX(-50%) translateY(20px);background:#1A1A1A;color:#fff;font-weight:700;font-size:14px;padding:11px 16px;border-radius:12px;transition:transform .25s,opacity .25s,visibility .25s;z-index:60}
+.toast.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+
+/* ===== Mode Abidjan (revente) ===== */
+.mode-f{display:flex;gap:8px;overflow-x:auto;margin:4px 0 12px;scrollbar-width:none}
+.mode-f button{flex:none;border:0;cursor:pointer;font-weight:800;font-size:14px;padding:9px 15px;border-radius:999px;background:#F4F0FF;color:#161412}
+.mode-f button[aria-pressed="true"]{background:linear-gradient(90deg,#1E1B18,#A8864F);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.mcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px -12px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.mcard .ph{aspect-ratio:3/4;background:#f3f3f3;position:relative}
+.mcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .ref{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:900;padding:3px 7px;border-radius:6px}
+.mcard .in{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.mcard h3{margin:0;font-size:14px;font-weight:800}
+.mcard .pr{color:#E11D48;font-weight:900;font-size:17px}
+.mcard .tl{font-size:12px;color:#666}
+.mcard .wa{margin-top:auto;text-align:center;background:#25D366;color:#fff;font-weight:900;font-size:13.5px;padding:10px;border-radius:12px}
+.mode-empty{padding:18px;text-align:center;color:#666;font-weight:700;background:#FAF7FF;border-radius:14px}
+
+/* ===== intro vidéo pub ===== */
+.intro{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+.intro.out{opacity:0;pointer-events:none}
+.intro video{width:100%;height:100%;object-fit:contain;background:#000}
+.intro button{position:absolute;border:0;cursor:pointer;font-weight:900;border-radius:999px;font-size:15px;padding:11px 16px}
+.intro #isnd{left:14px;bottom:calc(26px + env(safe-area-inset-bottom,0px));background:#fff;color:#111;animation:pulseD 2s infinite}
+.intro #iskip{right:14px;bottom:calc(26px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px)}
+.intro .ibar{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.2)}
+.intro .ibar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9BF8C,#161412)}
+.vbox.end #vbuy{font-size:20px;padding:16px;animation:pulseD 1.4s infinite}
+.vbox .endc{display:none;color:#fff;text-align:center;font-weight:900;font-size:17px}
+.vbox.end .endc{display:block}
+
+/* ===== V3 : fond animé, boutons vivants, vidéos animées ===== */
+body{background:transparent;font-weight:500}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#F8F2EC}
+.bgfx i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.5;animation:blob 20s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){background:#FFB27A;left:-18vmax;top:-22vmax}
+.bgfx i:nth-child(2){background:#FF94C0;right:-22vmax;top:12vmax;animation-delay:-7s}
+.bgfx i:nth-child(3){background:#A9BCFF;left:18vmax;bottom:-34vmax;animation-delay:-13s}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,90,0,.13) 1.3px,transparent 1.4px);background-size:24px 24px}
+@keyframes blob{to{transform:translate(7vmax,5vmax) scale(1.12)}}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;background:linear-gradient(90deg,#D9BF8C,#161412,#1E1B18)}
+.sec,.cats,.trust div{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -18px rgba(120,40,0,.35)}
+.sh h2{font-size:21px;letter-spacing:-.01em}
+.card h3{font-weight:800;color:#141414}
+.card{border:0;box-shadow:0 6px 20px -12px rgba(0,0,0,.25)}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -14px rgba(20,18,16,.45)}
+.trust b,.mini .p small{font-weight:800}
+/* bandeau défilant */
+.ticker{background:#141414;color:#FFD9A8;font-weight:800;font-size:13px;overflow:hidden;white-space:nowrap}
+.ticker .tk{display:inline-block;padding:7px 0;animation:tick 32s linear infinite}
+.ticker .tk span{margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* boutons animés */
+.buy,.go,.search button,.mkts button,.share .btns a,.share .btns button,.fab{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,filter .18s}
+.buy::after,.go::after,.search button::after,.fab::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-70%}100%{left:140%}}
+.buy:hover,.go:hover,.search button:hover,.share .btns a:hover,.share .btns button:hover,.mkts button:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 20px -8px rgba(20,18,16,.6)}
+.buy:active,.go:active,.mkts button:active{transform:scale(.96)}
+.card .buy{font-weight:900;letter-spacing:.01em}
+.bn .go{animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.cat i{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cat:hover i{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+.bn{transition:transform .25s}
+.bn:hover{transform:translateY(-3px)}
+.bn.b1::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);background-size:250% 100%;animation:sweep 5s linear infinite}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
+.bn.b1 .pics video,.bn.b1 .pics img{width:110px;height:150px;border-radius:16px;background:#fff;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:bob 4s ease-in-out infinite}
+.bn.b1 .pics>*:nth-child(2){margin-top:30px;animation-delay:-1.3s}
+.bn.b1 .pics>*:nth-child(3){animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (max-width:900px){.bn.b1 .pics>*:nth-child(3){display:none}}
+@media (max-width:600px){.bn.b1 .pics video,.bn.b1 .pics img{width:84px;height:116px}.bn.b1 .pics>*:nth-child(2){display:none}}
+/* vidéos des cartes : animation muette, son au clic */
+.card .im{cursor:pointer;overflow:hidden}
+.card .im video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.card .snd{position:absolute;right:8px;bottom:8px;border:0;cursor:pointer;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.66);color:#fff;font-weight:900;font-size:11.5px;padding:6px 10px;border-radius:999px;animation:pulseD 2s infinite}
+@keyframes pulseD{0%{box-shadow:0 0 0 0 rgba(255,106,0,.8)}70%{box-shadow:0 0 0 10px rgba(255,106,0,0)}100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}}
+.card .live{position:absolute;left:8px;bottom:8px;background:var(--red);color:#fff;font-weight:900;font-size:10px;padding:3px 7px;border-radius:6px;letter-spacing:.04em}
+/* compte à rebours */
+.bf{display:none;margin-top:12px;border-radius:var(--r);padding:12px 16px;background:linear-gradient(90deg,#111,#3A0A0A);color:#fff;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bf.on{display:flex}
+.bf b{font-size:17px;font-weight:900}
+.bf .cd{display:flex;gap:6px}
+.bf .cd span{background:#161412;border-radius:8px;padding:6px 8px;min-width:46px;text-align:center;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums;line-height:1}
+.bf .cd small{display:block;font-size:9.5px;font-weight:700;opacity:.85;margin-top:2px}
+/* livraisons */
+.dlv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.dlv{grid-template-columns:1fr}}
+.dlv figure{margin:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
+.dlv svg{display:block;width:100%;height:auto}
+.dlv figcaption{padding:10px 12px 12px}
+.dlv figcaption b{display:block;font-size:15px;font-weight:900}
+.dlv figcaption span{color:var(--muted);font-size:13px}
+.ugc{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,#FFF1E6,#FFE4EE);border-radius:14px;padding:12px 14px}
+.ugc p{margin:0;font-weight:700;font-size:13.5px}
+.ugc a{background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF);color:#fff;font-weight:900;font-size:13px;padding:9px 14px;border-radius:999px}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.tw{animation:tw 1.8s ease-in-out infinite}
+.tw2{animation:tw 1.8s ease-in-out -.9s infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.ride{animation:ride 6s linear infinite}
+@keyframes ride{0%{transform:translateX(118px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(300px);opacity:0}}
+/* bouton flottant */
+.fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;background:#25D366;color:#fff;font-weight:900;font-size:13.5px;padding:12px 16px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);display:flex;align-items:center;gap:6px}
+@media (min-width:900px){.fab{bottom:20px}}
+/* apparition au défilement */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ===== Mode Abidjan (v4) ===== */
+#mode{scroll-margin-top:120px}
+.mhero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:center;
+  background:radial-gradient(120% 140% at 0% 0%,#1E1B18 0%,#A8864F 45%,#B8935A 100%);box-shadow:0 20px 50px -24px rgba(20,18,16,.7)}
+.mhero::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.18) 80%,transparent 90%);animation:mspin 9s linear infinite;pointer-events:none}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.mh-k{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px}
+.mhero h2{margin:8px 0 6px;font-size:clamp(26px,5vw,42px);line-height:1.02;font-weight:950;letter-spacing:-.02em}
+.mhero p{margin:0;font-size:14.5px;opacity:.95;max-width:46ch}
+.mh-n{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.mh-n span{background:#fff;color:#1E1B18;font-weight:900;font-size:13px;padding:6px 11px;border-radius:999px}
+.mh-stack{position:relative;height:190px;perspective:700px}
+.mh-stack img{position:absolute;top:10px;width:46%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 18px 30px -12px rgba(0,0,0,.5);animation:mfloat 5s ease-in-out infinite}
+.mh-stack img:nth-child(1){left:0;transform:rotateY(18deg) rotate(-7deg)}
+.mh-stack img:nth-child(2){left:27%;top:0;z-index:2;animation-delay:-1.6s}
+.mh-stack img:nth-child(3){right:0;transform:rotateY(-18deg) rotate(7deg);animation-delay:-3.2s}
+@keyframes mfloat{50%{translate:0 -8px}}
+@media (max-width:640px){.mhero{grid-template-columns:1fr}.mh-stack{height:170px}}
+.mnav{position:sticky;top:var(--hdr,112px);z-index:20;background:rgba(244,245,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:12px -12px 0;padding:8px 12px 6px;border-bottom:1px solid var(--line)}
+.mg,.mc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.mg::-webkit-scrollbar,.mc::-webkit-scrollbar{display:none}
+.mg button{flex:none;border:0;cursor:pointer;font-weight:900;font-size:14px;padding:9px 15px;border-radius:999px;background:#fff;color:#161412;box-shadow:0 2px 8px -4px rgba(0,0,0,.25)}
+.mg button[aria-pressed="true"]{background:linear-gradient(90deg,#1E1B18,#A8864F);color:#fff}
+.mc a{flex:none;font-weight:800;font-size:12.5px;padding:6px 11px;border-radius:999px;background:#F4F0FF;color:#161412;white-space:nowrap}
+.mc a small{opacity:.65;margin-left:3px}
+.mcat{margin-top:22px;scroll-margin-top:190px}
+.mcat h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:19px;font-weight:950;letter-spacing:-.01em}
+.mcat h3 i{font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#111;border-radius:999px;padding:3px 9px}
+.mcat h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#A8864F,transparent)}
+.mgrid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+@media (max-width:420px){.mgrid4{grid-template-columns:1fr 1fr;gap:9px}}
+.mp{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px -14px rgba(0,0,0,.4);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.mp:hover{transform:translateY(-4px);box-shadow:0 18px 30px -16px rgba(20,18,16,.55)}
+.mp .ph{position:relative;aspect-ratio:4/5;background:#EEE;cursor:zoom-in;border:0;padding:0;display:block;width:100%}
+.mp .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mp .rf{position:absolute;left:8px;top:8px;background:rgba(17,17,17,.72);color:#fff;font-size:11px;font-weight:900;padding:3px 7px;border-radius:7px}
+.mp .zm{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.9);border-radius:999px;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.mp .bt{display:flex;flex-direction:column;gap:6px;padding:8px}
+.bp,.bb{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:900;font-size:13px;padding:9px 8px;border-radius:12px;border:0;cursor:pointer;line-height:1.15}
+.bp{background:#25D366;color:#fff;box-shadow:0 6px 14px -8px #25D366}
+.bb{background:linear-gradient(90deg,#B8935A,#161412);color:#fff;box-shadow:0 6px 14px -8px #161412}
+.bp:hover,.bb:hover{filter:brightness(1.07)}
+.lbx,.ord{position:fixed;inset:0;z-index:80;background:rgba(10,10,15,.86);display:none;align-items:center;justify-content:center;padding:12px}
+.lbx.on,.ord.on{display:flex}
+.lb-in{position:relative;max-width:min(560px,100%);width:100%;display:flex;flex-direction:column;gap:10px}
+.lb-in img{width:100%;max-height:68vh;object-fit:contain;border-radius:14px;background:#111}
+.lb-x{position:absolute;right:6px;top:6px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1;cursor:pointer}
+.lb-nv{position:absolute;top:34%;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:26px;cursor:pointer}
+.lb-p{left:6px}.lb-n{right:6px}
+.lb-bar{background:#fff;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lb-info{flex:1;min-width:140px}.lb-info b{display:block;font-size:15px}.lb-info span{font-size:12.5px;color:var(--muted)}
+.lb-btns{display:flex;gap:8px;flex:1;min-width:220px}.lb-btns>*{flex:1}
+.ord-in{position:relative;background:#fff;border-radius:20px;padding:18px;width:min(460px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.ord-h{display:flex;gap:12px;align-items:center;padding-right:40px}
+.ord-h img{width:72px;height:90px;object-fit:cover;border-radius:10px}
+.ord-h h3{margin:0;font-size:18px;font-weight:950}.ord-h p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.ord label{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:800;color:#374151;flex:1}
+.ord input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid #E5E7EB;border-radius:12px;font-weight:600}
+.ord input:focus{border-color:#1E1B18;outline:0}
+.ord-2{display:flex;gap:10px}
+.ord-go{border:0;cursor:pointer;background:#25D366;color:#fff;font-weight:950;font-size:15.5px;padding:13px;border-radius:14px;margin-top:4px}
+.ord small{color:var(--muted);font-size:12px;text-align:center}
+
+/* ===== Livraison 3D ===== */
+.d3{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:center}
+@media (max-width:820px){.d3{grid-template-columns:1fr}}
+.d3-view{position:relative;height:400px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 46%,#FDE68A 100%);box-shadow:inset 0 -40px 60px -30px rgba(0,0,0,.18),0 20px 50px -28px rgba(0,0,0,.45);perspective:1100px}
+.d3-sky .sun{position:absolute;right:34px;top:26px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFF7CC,#D9BF8C 60%,#FF9500);box-shadow:0 0 50px 14px rgba(255,195,0,.45)}
+.d3-sky .cl{position:absolute;height:22px;border-radius:999px;background:#fff;opacity:.9;box-shadow:16px -10px 0 2px #fff,34px 0 0 0 #fff;animation:cloud 26s linear infinite}
+.d3-sky .c1{width:60px;top:40px;left:-80px}.d3-sky .c2{width:44px;top:84px;left:-80px;animation-delay:-13s;opacity:.7}
+@keyframes cloud{to{transform:translateX(900px)}}
+.d3-world{position:absolute;left:50%;top:56%;width:360px;height:360px;margin:-180px 0 0 -180px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-42deg) scale(.92)}
+@media (max-width:480px){.cube{transform:scale(.7);transform-origin:100% 100%}.d3-view{height:340px}.d3-world{transform:rotateX(58deg) rotateZ(-42deg) scale(.74)}}
+.d3-ground{position:absolute;inset:0;transform-style:preserve-3d;border-radius:18px;background:#86EFAC;box-shadow:0 0 0 10px #4ADE80,0 40px 60px rgba(0,0,0,.25)}
+.d3-ground .rd{position:absolute;background:#475569}
+.rd-x{left:0;right:0;top:186px;height:46px}.rd-y{top:0;bottom:0;left:186px;width:46px}
+.lane{position:absolute;left:0;right:0;top:207px;height:4px;background:repeating-linear-gradient(90deg,#FDE047 0 18px,transparent 18px 34px)}
+.grass{position:absolute;border-radius:50%;background:#22C55E;opacity:.5}
+.g1{left:150px;top:120px;width:30px;height:20px}.g2{left:300px;top:300px;width:40px;height:26px}
+.bx{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--d);transform-style:preserve-3d}
+.bx i{position:absolute;display:block;background-color:var(--c)}
+.bx .t{inset:0;transform:translateZ(var(--h));filter:brightness(1.06)}
+.bx .f{left:0;width:var(--w);height:var(--h);top:calc(var(--d) - var(--h));transform-origin:50% 100%;transform:rotateX(-90deg);filter:brightness(.86)}
+.bx .s{top:0;height:var(--d);width:var(--h);left:calc(var(--w) - var(--h));transform-origin:100% 50%;transform:rotateY(90deg);filter:brightness(.7)}
+.bx::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22);filter:blur(6px);transform:translate(10px,14px)}
+.win .f{background-image:repeating-linear-gradient(0deg,transparent 0 10px,rgba(30,58,138,.55) 10px 18px),repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 14px)}
+.win .s{background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(30,58,138,.5) 10px 18px),repeating-linear-gradient(0deg,var(--c) 0 6px,transparent 6px 14px)}
+.home .f{background-image:linear-gradient(#7C2D12,#7C2D12);background-size:16px 28px;background-position:50% 100%;background-repeat:no-repeat}
+.home .s{background-image:linear-gradient(#93C5FD,#93C5FD);background-size:18px 14px;background-position:50% 40%;background-repeat:no-repeat}
+.tree{position:absolute;left:var(--x);top:var(--y);width:22px;height:22px;transform-style:preserve-3d}
+.tree i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4ADE80,#15803D);transform:translateZ(26px);box-shadow:0 0 0 2px #166534}
+.tree::before{content:"";position:absolute;left:9px;top:9px;width:4px;height:26px;background:#78350F;transform-origin:50% 0;transform:rotateX(-90deg)}
+.bill{position:absolute;left:var(--x);top:var(--y);transform:translateZ(var(--z)) rotateZ(42deg) rotateX(-58deg);font-size:34px;line-height:1;transform-style:preserve-3d}
+.pin{animation:pin 1.6s ease-in-out infinite}
+@keyframes pin{50%{transform:translateZ(calc(var(--z) + 14px)) rotateZ(42deg) rotateX(-58deg)}}
+.van{position:absolute;left:0;top:192px;width:74px;height:30px;transform-style:preserve-3d;animation:drive 7s cubic-bezier(.45,0,.55,1) infinite}
+.van .bx{top:auto}
+.van .bx:first-child{top:0}.van .bx:nth-child(2){top:2px}
+.bx .logo{background-image:radial-gradient(circle at 50% 50%,#fff 0 9px,transparent 10px)!important}
+.bx .logo::after{content:"B";position:absolute;inset:0;display:grid;place-items:center;font:900 13px system-ui;color:#B8935A}
+.glass{background-image:linear-gradient(135deg,#7DD3FC,#0369A1)!important}
+.vsh{position:absolute;inset:-2px;background:rgba(0,0,0,.3);filter:blur(5px)}
+@keyframes drive{0%{transform:translateX(-90px)}55%{transform:translateX(120px)}70%{transform:translateX(120px)}100%{transform:translateX(380px)}}
+.cube{position:absolute;right:28px;bottom:28px;width:96px;height:96px;perspective:500px}
+.cb{position:relative;width:96px;height:96px;transform-style:preserve-3d;animation:cube 9s linear infinite}
+@keyframes cube{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.cb i{position:absolute;inset:0;display:grid;place-items:center;font:950 38px system-ui;color:#fff;font-style:normal;
+  background:linear-gradient(90deg,transparent 42%,rgba(120,53,15,.35) 42% 58%,transparent 58%),linear-gradient(135deg,#D9A066,#B7793F);box-shadow:inset 0 0 18px rgba(0,0,0,.25);border-radius:4px;text-shadow:0 2px 0 #B8935A}
+.c-f{transform:translateZ(48px)}.c-b{transform:rotateY(180deg) translateZ(48px)}.c-r{transform:rotateY(90deg) translateZ(48px)}.c-l{transform:rotateY(-90deg) translateZ(48px)}
+.c-t{transform:rotateX(90deg) translateZ(48px);background:linear-gradient(0deg,transparent 42%,rgba(120,53,15,.35) 42% 58%,transparent 58%),linear-gradient(135deg,#E6B17E,#C48A4F)!important}
+.c-d{transform:rotateX(-90deg) translateZ(48px)}
+.csh{position:absolute;left:8px;right:8px;bottom:-16px;height:14px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(6px)}
+.d3-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:900px}
+.st3{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 14px 30px -18px rgba(0,0,0,.45),inset 0 -4px 0 #F1F5F9;transform:rotateX(8deg);transition:transform .35s}
+.st3:hover{transform:rotateX(0) translateY(-4px) scale(1.02)}
+.st3 b{font-size:14.5px;font-weight:950}.st3 span{font-size:12.5px;color:var(--muted)}
+.i3{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(145deg,#FFEDD5,#FDBA74);box-shadow:0 8px 0 -2px #FB923C,0 14px 20px -10px rgba(234,88,12,.7);margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.van,.cb,.pin,.d3-sky .cl,.mhero::after,.mh-stack img{animation:none!important}}
+
+/* ===== Boutiques ===== */
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.shop{position:relative;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 32px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;cursor:pointer;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+.shop:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(20,18,16,.6)}
+.shop .cv{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:170px;background:#eee}
+.shop .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.shop .cv img:first-child{grid-row:1/3}
+.shop .bd{padding:12px 14px 14px;display:flex;gap:12px;align-items:center}
+.shop .lg{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:950 24px system-ui;color:#fff;background:linear-gradient(135deg,#B8935A,#161412);box-shadow:0 6px 14px -6px #161412;margin-top:-34px;border:3px solid #fff}
+.shop h3{margin:0;font-size:16.5px;font-weight:950;display:flex;align-items:center;gap:6px}
+.shop .vf{font-size:11px;font-weight:900;color:#fff;background:#16A34A;border-radius:999px;padding:2px 7px}
+.shop .mt{font-size:12.5px;color:var(--muted)}
+.shop .go{margin:0 14px 14px;text-align:center;font-weight:900;font-size:14px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#1E1B18,#A8864F);color:#fff}
+.shop.new{border:2px dashed #D8C48A;background:linear-gradient(160deg,#F5EFE0,#FAF5E8);justify-content:center;align-items:center;text-align:center;padding:22px 16px;gap:8px;min-height:290px}
+.shop.new .pl{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:#fff;box-shadow:0 10px 24px -12px rgba(20,18,16,.6);animation:mfloat 4s ease-in-out infinite}
+.shop.new h3{justify-content:center;font-size:18px}
+.shop.new p{margin:0;font-size:13px;color:#4B5563;max-width:30ch}
+.shop.new .go{margin:6px 0 0;padding:10px 18px}
+.mh-shop{display:flex;align-items:center;gap:12px}
+.mh-logo{flex:none;width:54px;height:54px;border-radius:16px;background:#fff;color:#9A7845;display:grid;place-items:center;font:950 28px system-ui;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.mhero .mh-shop h2{margin:4px 0 0}
+.mh-sub{margin:10px 0 4px!important;font-weight:900;font-size:16px!important;opacity:1!important}
+.mback{margin:12px 0 0;border:0;cursor:pointer;background:#fff;color:#161412;font-weight:900;padding:9px 14px;border-radius:999px;box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+.ns-h{display:flex;gap:12px;align-items:center;padding-right:40px}
+.ns-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#EFE5C8,#EFE8DA)}
+.ns-h h3{margin:0;font-size:19px;font-weight:950}.ns-h p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ns-steps{margin:2px 0;padding:10px 12px 10px 30px;background:#F5EFE0;border-radius:14px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.ns-cats{border:1.5px solid #E5E7EB;border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 12px;margin:0}
+.ns-cats legend{font-size:12.5px;font-weight:800;color:#374151;padding:0 4px}
+.ns-cats label{flex-direction:row!important;align-items:center;gap:5px!important;font-weight:700!important;flex:none!important;font-size:13px!important}
+.ord textarea{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid #E5E7EB;border-radius:12px;width:100%;box-sizing:border-box;resize:vertical}
+.ns-ok{flex-direction:row!important;align-items:flex-start;gap:8px!important;font-weight:700!important;font-size:12.5px!important}
+.ns-ok input{width:auto!important;margin-top:2px}
+.tabbar{grid-template-columns:repeat(5,1fr)!important}
+.shop .cv{overflow:hidden;grid-template-rows:repeat(2,minmax(0,1fr));flex:none}
+.shop .cv img{min-height:0}
+.shop .bd{background:#fff;position:relative}
+.ns-cats label input{width:auto!important;flex:none;margin:0}
+.ns-cats label{white-space:nowrap}
+
+/* ===== MAISON BONHEUR — ivoire, noir & or ===== */
+@font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-500-italic.woff2) format("woff2");font-weight:500 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800 950;font-display:swap}
+:root{--ink:#141210;--ivory:#F8F4EC;--paper:#FFFDF8;--gold:#B8935A;--goldl:#D9BF8C;--taupe:#7A6F62;--ln:#E6DCC9;--bg:#F8F4EC;--card:#FFFDF8;--fg:#141210;--muted:#7A6F62;--line:#E6DCC9;--r:4px;
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--ivory);color:var(--ink);letter-spacing:.005em}
+::selection{background:var(--goldl)}
+.bgfx{display:none!important}
+.prog{background:var(--gold)!important;height:2px!important}
+h1,h2,h3,.sh h2,.mcat h3,.shop h3,.mhero h2,.ns-h h3,.cdr-h h3{font-family:"Playfair",Georgia,serif!important;font-weight:500!important;letter-spacing:-.005em}
+/* — en-tête — */
+.top{background:rgba(248,244,236,.92)!important;backdrop-filter:saturate(1.4) blur(14px);color:var(--ink)!important;box-shadow:none!important;border-bottom:1px solid var(--ln)}
+.bar{padding:12px 0 10px!important}
+.logo{color:var(--ink)}
+.logo .mk{width:38px;height:38px;border-radius:50%!important;background:var(--ink)!important;color:var(--goldl)!important;font-family:"Playfair",serif;font-weight:500;font-size:19px;box-shadow:none!important;border:1px solid var(--gold)}
+.logo>span:last-child{font-family:"Playfair",serif;font-weight:500;font-size:21px;letter-spacing:.01em}
+.logo small{font-family:"Manrope",sans-serif;font-weight:700;color:var(--gold);letter-spacing:.32em;font-size:8.5px;margin-top:2px}
+.nav a{color:var(--ink)!important;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-radius:0!important;padding:8px 12px!important;position:relative}
+.nav a:hover{background:none!important;color:var(--gold)!important}
+.lang{background:transparent!important;border:1px solid var(--ln)}
+.lang button{color:var(--taupe)!important;font-size:11px;letter-spacing:.1em}
+.lang button[aria-pressed="true"]{background:var(--ink)!important;color:var(--goldl)!important}
+.ticker{background:var(--ink)!important;color:var(--goldl)!important;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:0!important}
+.hcart{position:relative;border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer;flex:none;display:grid;place-items:center}
+.hcart .i{width:20px;height:20px}
+.hcart i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:var(--gold);color:#fff;font:800 10.5px "Manrope",sans-serif;font-style:normal;display:none;place-items:center;padding:0 4px}
+.hcart.has i{display:grid}
+@media (max-width:899px){.hcart{margin-left:auto}.lang{margin-left:0}}
+.i{width:16px;height:16px;flex:none}
+/* — grand titre centré — */
+.hero2{position:relative;margin:0 calc(50% - 50vw);width:100vw;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 55% at 50% 42%,#FFFDF8 0%,#F4EDDF 60%,#EAE0CC 100%)}
+.hero2::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(184,147,90,.10) 119px 120px)}
+.h2bg{position:absolute;inset:0;z-index:-1;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,22px);padding:0 2vw}
+.h2bg figure{margin:0;flex:0 0 clamp(150px,17vw,250px);aspect-ratio:3/4.6;border-radius:999px 999px 0 0;overflow:hidden;opacity:.34;transform:translateY(12%);animation:arch 1.6s cubic-bezier(.2,.8,.2,1) both}
+.h2bg figure:nth-child(2),.h2bg figure:nth-child(4){transform:translateY(22%);animation-delay:.15s}
+.h2bg figure.c{opacity:.42;flex-basis:clamp(170px,19vw,280px);transform:translateY(4%);animation-delay:.3s}
+.h2bg img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.85)}
+.h2bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,244,236,.0) 0%,rgba(248,244,236,.55) 55%,#F8F4EC 100%)}
+@keyframes arch{from{opacity:0;translate:0 40px}}
+@media (max-width:700px){.h2bg figure:nth-child(1),.h2bg figure:nth-child(5){display:none}.h2bg figure{flex-basis:30vw}.h2bg figure.c{flex-basis:36vw}}
+.h2in{position:relative;padding:70px 22px 40px;max-width:820px;display:flex;flex-direction:column;align-items:center}
+.h2k{font-size:10.5px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);line-height:1.8}
+.hero2 h1{margin:18px 0 0;font-family:"Playfair",Georgia,serif;font-weight:400!important;font-size:clamp(58px,13vw,150px);line-height:.88;letter-spacing:-.03em;color:var(--ink);display:flex;flex-direction:column;align-items:center}
+.hero2 h1 em{font-style:italic;font-weight:500;font-size:.62em;letter-spacing:.02em;margin-top:.06em;background:linear-gradient(100deg,#8C6D3F 0%,#C9A56A 35%,#E9D6A8 50%,#B8935A 65%,#7E6136 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:h2s 6s ease-in-out infinite alternate;padding:0 .08em}
+@keyframes h2s{to{background-position:100% 0}}
+.h2line{display:flex;align-items:center;gap:10px;margin:26px 0 20px;width:180px}
+.h2line::before,.h2line::after{content:"";flex:1;height:1px;background:var(--gold)}
+.h2line i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold)}
+.hero2 p{margin:0;max-width:40ch;font-size:clamp(15px,2vw,18px);color:#4A433B;line-height:1.65}
+.h2cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.h2cta a{padding:16px 30px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s,transform .3s}
+.h2g{background:var(--ink);color:var(--goldl)}
+.h2g:hover{background:var(--gold);color:#fff}
+.h2o{border:1px solid var(--ink);color:var(--ink);background:rgba(255,253,248,.6);backdrop-filter:blur(4px)}
+.h2o:hover{background:var(--ink);color:var(--goldl)}
+.h2st{position:relative;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:10px 0 34px;padding:0}
+.h2st li{padding:4px 16px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.h2st li+li{border-left:1px solid var(--goldl)}
+/* — blocs — */
+.sec,.mhero,.share{border-radius:0!important}
+.sec{background:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+.sh{border:0!important;justify-content:center!important;text-align:center;margin-bottom:22px!important}
+.sh h2{font-size:clamp(30px,4.6vw,46px)!important;justify-content:center;display:flex!important}
+.sh h2 .ico{display:none!important}
+.sh p{color:var(--taupe)!important;max-width:52ch;margin-left:auto!important;margin-right:auto!important}
+.sh>div::before{content:"";display:block;width:36px;height:1px;background:var(--gold);margin:0 auto 14px}
+.trust{margin-top:0!important;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);gap:0!important}
+.trust div{background:transparent!important;box-shadow:none!important;border-radius:0!important;justify-content:center;text-align:center;padding:16px 8px!important;font-size:11.5px!important;letter-spacing:.04em}
+.trust div+div{border-left:1px solid var(--ln)}
+.trust b{font-family:"Playfair",serif;font-weight:500;font-size:16px!important;letter-spacing:0}
+.trust span.e{display:none}
+/* boutiques */
+.shop{border-radius:2px!important;background:var(--paper)!important;box-shadow:none!important;border:1px solid var(--ln)!important}
+.shop:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(20,18,16,.45)!important}
+.shop .cv{gap:2px!important}
+.shop .lg{border-radius:50%!important;background:var(--ink)!important;color:var(--goldl)!important;font-weight:500!important;box-shadow:none!important;border:2px solid var(--paper)!important}
+.shop h3{font-size:20px!important}
+.shop .vf{background:transparent!important;color:var(--gold)!important;border:1px solid var(--gold);font-size:9.5px!important;letter-spacing:.16em;text-transform:uppercase;border-radius:0!important}
+.shop .go{border-radius:0!important;background:var(--ink)!important;color:var(--goldl)!important;font-size:11.5px!important;letter-spacing:.2em;text-transform:uppercase;font-weight:700!important}
+.shop.new{border:1px solid var(--gold)!important;background:var(--paper)!important}
+.shop.new .pl{border-radius:50%!important;background:transparent!important;border:1px solid var(--gold);color:var(--gold);font:300 34px "Playfair",serif!important;box-shadow:none!important}
+.shop.new .go{padding:12px 22px!important}
+/* rubrique mode */
+.mhero{background:var(--ink)!important;color:#F3ECDD!important;border:0!important;box-shadow:none!important;padding:clamp(22px,4vw,44px)!important}
+.mhero h2{color:#fff!important;font-size:clamp(34px,5vw,54px)!important}
+.mh-k{background:transparent!important;color:var(--goldl)!important;letter-spacing:.3em!important;font-size:10px!important;padding:0!important;text-transform:uppercase}
+.mh-logo{border-radius:50%!important;background:transparent!important;border:1px solid var(--gold);color:var(--goldl)!important;font-weight:500!important;box-shadow:none!important}
+.mh-sub{font-family:"Playfair",serif;font-style:italic;font-weight:400!important;color:var(--goldl)!important;font-size:19px!important}
+#mDesc{color:#CFC6B4!important}#mDesc b{color:#fff}
+.mh-n span{background:transparent!important;color:var(--goldl)!important;border:1px solid rgba(217,191,140,.45)!important;border-radius:0!important;font-size:10.5px!important;letter-spacing:.14em;text-transform:uppercase;font-weight:700!important}
+.mh-stack img{border-radius:999px 999px 4px 4px!important;border:3px solid #26221E!important}
+.mback{border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--gold)!important;padding:10px 2px!important}
+.mnav{background:rgba(248,244,236,.95)!important;border-bottom:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:blur(10px)}
+#mGroups button{border-radius:0!important;background:transparent!important;box-shadow:none!important;border:0!important;color:var(--taupe)!important;font-size:11.5px!important;letter-spacing:.18em;text-transform:uppercase;font-weight:700!important;padding:10px 12px!important;border-bottom:1px solid transparent!important;filter:grayscale(1)}
+#mGroups button[aria-pressed="true"]{color:var(--ink)!important;border-bottom-color:var(--ink)!important}
+#mCats a{background:transparent!important;border-radius:0!important;color:var(--taupe)!important;font-weight:600!important;font-size:12.5px!important}
+#mCats a:hover{color:var(--gold)!important}
+#mCats small,.mcat h3 i{display:none!important}
+.mcat h3{font-size:clamp(24px,3.2vw,32px)!important;font-style:italic}
+.mcat h3::after{background:linear-gradient(90deg,var(--gold),transparent)!important;height:1px!important}
+.mp{border-radius:2px!important;background:var(--paper)!important;border:1px solid #EFE6D4!important;box-shadow:none!important}
+.mp:hover{transform:none!important;box-shadow:0 26px 40px -30px rgba(20,18,16,.55)!important}
+.mp .ph{background:#F2ECE0!important;overflow:hidden}
+.mp .ph img{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.mp:hover .ph img{transform:scale(1.05)}
+.mp .rf{background:transparent!important;color:var(--taupe)!important;font-size:9.5px!important;letter-spacing:.2em;left:10px!important;top:10px!important;padding:0!important}
+.mp .zm{background:rgba(255,253,248,.92)!important;color:var(--ink);filter:grayscale(1)}
+.mp .bt{gap:5px!important;padding:10px!important}
+.bp,.bb,.bs{border-radius:0!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;padding:10px 6px!important;box-shadow:none!important;min-height:38px}
+.bp{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+.bp .i{color:#1FA855}
+.bp:hover{background:var(--ink)!important;color:#fff!important}
+.bb{background:var(--ink)!important;color:var(--goldl)!important;border:1px solid var(--ink)!important}
+.bb:hover{background:var(--gold)!important;border-color:var(--gold)!important;color:#fff!important;filter:none!important}
+.bs{display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--gold);background:transparent;color:#8C6D3F;transition:background .25s,color .25s}
+.bs:hover{background:#F3EAD8}
+.bs.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.note{color:var(--taupe)!important;text-align:center}
+/* lightbox / formulaires */
+.lb-in,.ord-in{border-radius:2px!important}
+.ord-in{background:var(--paper)!important}
+.ord input,.ord select,.ord textarea{border-radius:0!important;border:1px solid var(--ln)!important;background:#fff}
+.ord-go{border-radius:0!important;background:var(--ink)!important;color:var(--goldl)!important;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px!important}
+.ns-steps{background:#F4EDE0!important;border-radius:0!important}
+.ns-cats{border-radius:0!important}
+/* livraison */
+.d3-view{filter:saturate(.55) sepia(.15);border-radius:2px!important}
+.st3{border-radius:2px!important;box-shadow:none!important;border:1px solid var(--ln);background:var(--paper)!important}
+.st3 .ic,.st3 i{filter:grayscale(1)}
+/* services & partenaires */
+.svc{border-radius:2px!important;background:var(--paper)!important;border:1px solid var(--ln)!important;box-shadow:none!important}
+.svc .ic{filter:grayscale(1);background:transparent!important;box-shadow:none!important}
+.svc .buy,.svc a.buy,.svc button{border-radius:0!important;background:var(--ink)!important;color:var(--goldl)!important;letter-spacing:.14em;text-transform:uppercase;font-size:11px!important}
+.faq details,.faq .q{border-radius:0!important}
+.share{background:var(--ink)!important;border:0!important}
+.share h2{color:#fff!important}
+.share a,.share button{border-radius:0!important;letter-spacing:.1em}
+footer{color:var(--taupe);text-align:center;letter-spacing:.04em}
+/* barre du bas & bouton flottant */
+.tabbar{background:rgba(255,253,248,.96)!important;backdrop-filter:blur(10px);border-top:1px solid var(--ln)!important;box-shadow:none!important;grid-template-columns:repeat(5,1fr)!important}
+.tabbar a{color:var(--taupe)!important}
+.tabbar a span svg{width:22px;height:22px}
+.tabbar a b{font-size:9.5px!important;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.tabbar a.on{color:var(--ink)!important}
+.fab{background:var(--ink)!important;color:var(--goldl)!important;border-radius:0!important;box-shadow:0 16px 30px -18px #000!important;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px!important;display:flex;align-items:center;gap:8px}
+.fab .i{color:#4ADE80}
+/* panier */
+.cfab{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;display:none;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--ink);color:var(--goldl);padding:13px 16px;border-radius:0;box-shadow:0 16px 30px -16px #000;font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+@media (min-width:900px){.cfab{bottom:24px}}
+.cfab.has{display:flex}.cfab .ci{display:grid}.cfab .i{width:18px;height:18px}
+.cfab i{font-style:normal;background:var(--gold);color:#fff;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;font-size:11px;padding:0 5px;letter-spacing:0}
+.cfab.bump{animation:cb .5s}@keyframes cb{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+.cdr{position:fixed;inset:0;z-index:80;background:rgba(20,18,16,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+.cdr.on{opacity:1;pointer-events:auto}
+.cdr-in{position:absolute;right:0;top:0;bottom:0;width:min(430px,100%);background:var(--ivory);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 60px -30px #000}
+.cdr.on .cdr-in{transform:none}
+.cdr-h{display:flex;justify-content:space-between;align-items:center;padding:22px 20px 14px;border-bottom:1px solid var(--ln)}
+.cdr-h h3{margin:0;font-size:30px}.cdr-h span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.cdr-h .lb-x{position:static;border-radius:50%}
+.cdr-l{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.cit{display:flex;gap:12px;align-items:center;background:var(--paper);padding:8px;border:1px solid var(--ln)}
+.cit img{width:66px;height:82px;object-fit:cover;flex:none}
+.cin{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cin b{font-family:"Playfair",serif;font-weight:500;font-size:16px}.cin span{font-size:11px;letter-spacing:.06em;color:var(--taupe)}
+.cq{display:flex;align-items:center;gap:8px;margin-top:5px}
+.cq button{width:28px;height:28px;border:1px solid var(--ln);background:transparent;font-weight:700;cursor:pointer}
+.cq output{min-width:18px;text-align:center;font-weight:700}
+.crm{border:0;background:none;font-size:22px;color:var(--taupe);cursor:pointer;padding:4px 8px}
+.cemp{text-align:center;padding:60px 20px;color:var(--taupe);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cemp .bag{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%}
+.cemp b{color:var(--ink);font-family:"Playfair",serif;font-weight:500;font-size:22px}
+.cdr-f{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:9px;background:var(--paper)}
+.cdr-f label{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);min-width:0}
+.cdr-f input,.cdr-f textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;padding:11px 12px;border:1px solid var(--ln);border-radius:0;width:100%;min-width:0;box-sizing:border-box;background:#fff;color:var(--ink)}
+.cdr-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cdr-b>*{padding:14px 8px!important}
+.cdr-clr{border:0;background:none;color:var(--taupe);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;cursor:pointer}
+.banners[hidden]{display:none!important}
+.toast{border-radius:0!important;background:var(--ink)!important;color:var(--goldl)!important;letter-spacing:.08em}
+.i3{filter:grayscale(1) contrast(1.1);background:transparent!important;box-shadow:none!important;border:1px solid var(--ln)}
+/* hero : arches sous le titre */
+.hero2{justify-content:flex-start;min-height:0}
+.h2in{order:1;padding:clamp(56px,9vh,96px) 22px 26px}
+.h2bg{position:relative!important;inset:auto!important;order:2;width:100%;height:clamp(250px,40vh,420px);align-items:flex-start!important;margin-top:8px}
+.h2bg figure,.h2bg figure.c,.h2bg figure:nth-child(2),.h2bg figure:nth-child(4){opacity:1!important;transform:none!important;height:100%;aspect-ratio:auto!important;border:1px solid rgba(184,147,90,.55);box-shadow:0 30px 50px -30px rgba(20,18,16,.5)}
+.h2bg figure:nth-child(2),.h2bg figure:nth-child(4){margin-top:34px!important}
+.h2bg figure:nth-child(1),.h2bg figure:nth-child(5){margin-top:70px!important}
+.h2bg::after{background:linear-gradient(180deg,transparent 55%,#F8F4EC 100%)!important}
+.h2bg img{filter:none!important}
+.h2st{order:3;margin:6px 0 34px!important}
+@media (max-width:700px){.h2bg{height:clamp(230px,36vh,320px)}.h2bg figure{flex-basis:28vw!important}.h2bg figure.c{flex-basis:34vw!important}}
+.bp{letter-spacing:.06em!important;gap:5px!important}
+.h2bg{overflow:hidden}
+
+</style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div><div class="prog" id="prog"></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top"><span class="mk">B</span><span>Bonheur Market<small>MODE ABIDJAN · STUDIO IA</small></span></a>
+      <nav class="nav" aria-label="Menu"><a href="#boutiques">Boutiques</a><a href="#mode">Mode Abidjan</a><a href="#livraisons">Livraison</a><a href="#services" data-t="navSvc"></a><a href="#faq" data-t="navFaq"></a></nav>
+      <button type="button" class="hcart" onclick="document.getElementById('cFab').click()" aria-label="Panier"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><i id="hdrCartN">0</i></button><div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+    </div>
+    
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+</header>
+
+<main id="top" class="wrap">
+  
+
+  <section class="hero2" aria-labelledby="h2t">
+    <div class="h2bg" aria-hidden="true">
+      <figure><img src="img/mode/robes-02.jpg" alt=""></figure>
+      <figure><img src="img/mode/brodes-09.jpg" alt=""></figure>
+      <figure class="c"><img src="img/mode/robes-04.jpg" alt=""></figure>
+      <figure><img src="img/mode/chempant-03.jpg" alt=""></figure>
+      <figure><img src="img/mode/robes-06.jpg" alt=""></figure>
+    </div>
+    <div class="h2in">
+      <span class="h2k">Maison de mode · Abidjan · Worldwide</span>
+      <h1 id="h2t">Bonheur<em>Market</em></h1>
+      <span class="h2line" aria-hidden="true"><i></i></span>
+      <p>L’élégance, pièce par pièce. Sélectionnez vos coups de cœur, recevez le prix sur WhatsApp et réglez à la livraison.</p>
+      <div class="h2cta"><a href="#mode" class="h2g">Découvrir la collection</a><a href="#boutiques" class="h2o">Ouvrir ma boutique</a></div>
+    </div>
+    <ul class="h2st"><li>Prix sur WhatsApp</li><li>Paiement à la livraison</li><li>Livraison 24–48 h</li><li>Retouche photo offerte aux boutiques</li></ul>
+  </section>
+
+  <div class="banners" hidden>
+    <a class="bn b1" href="#mode">
+      <h2 data-t="b1t"></h2><p data-t="b1p"></p><span class="go" data-t="b1b"></span>
+      <div class="pics" id="bnPics" aria-hidden="true"></div>
+    </a>
+    <div class="side">
+      <a class="bn b2" href="#services"><h2 data-t="b2t"></h2><p data-t="b2p"></p></a>
+      <a class="bn b3" id="b3" target="_blank" rel="noopener"><h2 data-t="b3t"></h2><p data-t="b3p"></p></a>
+    </div>
+  </div>
+
+  <div class="trust" id="trust"></div>
+
+  
+
+  
+
+  <section class="sec" id="boutiques">
+    <div class="sh"><div><h2>Les boutiques</h2><p>Bonheur Market réunit plusieurs boutiques. Choisissez-en une, ou ouvrez la vôtre gratuitement.</p></div></div>
+    <div class="shops" id="shopGrid"></div>
+  </section>
+<div class="ord" id="newShop" role="dialog" aria-modal="true" aria-labelledby="nsT">
+  <form class="ord-in" id="nsF">
+    <button type="button" class="lb-x" id="nsX" aria-label="Fermer">×</button>
+    <div class="ns-h"><div><h3 id="nsT">Créer ma boutique</h3><p>Vendez vos articles sur Bonheur Market, partout dans le monde.</p></div></div>
+    <ol class="ns-steps"><li><b>Remplissez</b> ce formulaire</li><li><b>Envoyez</b> les photos de vos articles sur WhatsApp</li><li><b>Bonheur Market valide</b> et met votre boutique en ligne, photos retouchées</li></ol>
+    <label>Nom de la boutique *<input name="boutique" required maxlength="60" placeholder="Ex. Awa Fashion"></label>
+    <div class="ord-2"><label>Votre nom *<input name="nom" required maxlength="60" autocomplete="name"></label><label>Votre WhatsApp *<input name="wa" required maxlength="25" inputmode="tel" placeholder="+225 07…" autocomplete="tel"></label></div>
+    <div class="ord-2"><label>Ville *<input name="ville" required maxlength="40" placeholder="Abidjan, Dakar, Paris…"></label><label>Pays *<input name="pays" required maxlength="40" placeholder="Côte d’Ivoire…"></label></div>
+    <fieldset class="ns-cats"><legend>Ce que vous vendez</legend>
+      <label><input type="checkbox" name="cat" value="Mode homme">Mode homme</label><label><input type="checkbox" name="cat" value="Mode femme">Mode femme</label><label><input type="checkbox" name="cat" value="Mode enfant">Mode enfant</label><label><input type="checkbox" name="cat" value="Chaussures">Chaussures</label><label><input type="checkbox" name="cat" value="Sacs & accessoires">Sacs & accessoires</label><label><input type="checkbox" name="cat" value="Beauté">Beauté</label><label><input type="checkbox" name="cat" value="Maison">Maison</label><label><input type="checkbox" name="cat" value="Électronique">Électronique</label><label><input type="checkbox" name="cat" value="Autre">Autre</label>
+    </fieldset>
+    <div class="ord-2"><label>Nombre d’articles (environ)<input name="nb" type="number" min="1" max="10000" placeholder="Ex. 30"></label><label>Livraison<input name="liv" maxlength="60" placeholder="Ex. Abidjan, toute la CI, monde"></label></div>
+    <label>Présentez votre boutique<textarea name="desc" rows="3" maxlength="400" placeholder="Votre spécialité, vos prix, vos délais…"></textarea></label>
+    <label class="ns-ok"><input type="checkbox" name="ok" required>Je vends des articles légaux et j’ai le droit d’utiliser les photos que j’envoie.</label>
+    <button type="submit" class="ord-go">Envoyer ma demande sur WhatsApp</button>
+    <small>La demande arrive sur le WhatsApp de Bonheur Market (+225 07 49 42 99 23). Conditions et validation communiquées par WhatsApp.</small>
+  </form>
+</div>
+
+  <section class="sec" id="mode">
+    <div class="mhero">
+      <div class="mh-t">
+        <div class="mh-shop"><span class="mh-logo" id="mLogo">B</span><div><span class="mh-k" id="mKick">BOUTIQUE OFFICIELLE ✓</span><h2 id="mTitle">Bonheur Market</h2></div></div>
+        <p class="mh-sub" id="mSub">Collection Mode Abidjan</p>
+        <p id="mDesc">Hommes, femmes et enfants. Touchez <b>Demander le prix</b> : la photo arrive directement sur notre WhatsApp. Prix validé ? Touchez <b>Acheter l’article</b>.</p>
+        <div class="mh-n" id="mCount"></div>
+      </div>
+      <div class="mh-stack" id="mStack" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="mback" id="mBack" hidden>← Toutes les boutiques</button>
+    <div class="mnav" id="mNav">
+      <div class="mg" id="mGroups" role="group" aria-label="Rayons"></div>
+      <div class="mc" id="mCats" role="group" aria-label="Catégories"></div>
+    </div>
+    <div id="mBody"></div>
+    <p class="note">Prix et disponibilité sur WhatsApp (+225 07 49 42 99 23). Livraison dans toutes les communes d’Abidjan, frais annoncés avant l’envoi. Paiement à la livraison ou par Mobile Money.</p>
+  </section>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Photo de l’article">
+  <div class="lb-in">
+    <button type="button" class="lb-x" id="lbX" aria-label="Fermer">×</button>
+    <button type="button" class="lb-nv lb-p" id="lbP" aria-label="Photo précédente">‹</button>
+    <img id="lbImg" alt="">
+    <button type="button" class="lb-nv lb-n" id="lbN" aria-label="Photo suivante">›</button>
+    <div class="lb-bar"><div class="lb-info"><b id="lbT"></b><span id="lbR"></span></div><div class="lb-btns" id="lbB"></div></div>
+  </div>
+</div>
+<div class="ord" id="ord" role="dialog" aria-modal="true" aria-labelledby="ordT">
+  <form class="ord-in" id="ordF">
+    <button type="button" class="lb-x" id="ordX" aria-label="Fermer">×</button>
+    <div class="ord-h"><img id="ordImg" alt=""><div><h3 id="ordT">Acheter l’article</h3><p id="ordD"></p></div></div>
+    <label>Taille / pointure<input name="taille" placeholder="Ex. M, L, 42, 8 ans…" autocomplete="off"></label>
+    <div class="ord-2"><label>Couleur (si besoin)<input name="couleur" autocomplete="off"></label><label>Quantité<input name="qte" type="number" min="1" value="1"></label></div>
+    <div class="ord-2"><label>Votre nom<input name="nom" autocomplete="name"></label><label>Commune de livraison<input name="commune" placeholder="Ex. Cocody, Yopougon…" autocomplete="off"></label></div>
+    <label>Prix convenu (si déjà donné)<input name="prix" placeholder="Ex. 12 000 F" autocomplete="off"></label>
+    <button type="submit" class="ord-go">🛒 Envoyer ma commande sur WhatsApp</button>
+    <small>Votre commande détaillée (article, catégorie, photo, taille…) s’ouvre dans WhatsApp, prête à envoyer.</small>
+  </form>
+</div>
+
+
+  <section class="sec" id="livraisons">
+    <div class="sh"><div><h2><span class="ico" style="background:linear-gradient(135deg,#16A34A,#84CC16)">📦</span>Livraison à Abidjan</h2><p>Commandez sur WhatsApp, on vous livre à domicile en 24 à 48 h. Paiement à la livraison.</p></div></div>
+    <div class="d3">
+      <div class="d3-view" aria-hidden="true">
+        <div class="d3-sky"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i></div>
+        <div class="d3-world">
+          <div class="d3-ground">
+            <i class="rd rd-x"></i><i class="rd rd-y"></i><i class="lane"></i>
+            <i class="grass g1"></i><i class="grass g2"></i>
+            <div class="bx win" style="--x:22px;--y:22px;--w:70px;--d:60px;--h:120px;--c:#CBD5E1"><i class="t"></i><i class="f"></i><i class="s"></i></div>
+            <div class="bx win" style="--x:104px;--y:30px;--w:54px;--d:52px;--h:84px;--c:#FDBA74"><i class="t"></i><i class="f"></i><i class="s"></i></div>
+            <div class="bx win" style="--x:22px;--y:96px;--w:56px;--d:58px;--h:66px;--c:#A5B4FC"><i class="t"></i><i class="f"></i><i class="s"></i></div>
+            <div class="bx win" style="--x:244px;--y:26px;--w:84px;--d:56px;--h:150px;--c:#94A3B8"><i class="t"></i><i class="f"></i><i class="s"></i></div>
+            <div class="bx win" style="--x:250px;--y:244px;--w:76px;--d:76px;--h:96px;--c:#FCA5A5"><i class="t"></i><i class="f"></i><i class="s"></i></div>
+            <div class="bx home" style="--x:30px;--y:246px;--w:76px;--d:70px;--h:52px;--c:#FAF5E8"><i class="t"></i><i class="f"></i><i class="s"></i></div>
+            <div class="bx" style="--x:26px;--y:242px;--w:84px;--d:78px;--h:12px;--c:#C2410C;transform:translateZ(52px)"><i class="t"></i><i class="f"></i><i class="s"></i></div>
+            <div class="tree" style="--x:120px;--y:262px"><i></i></div>
+            <div class="tree" style="--x:126px;--y:300px"><i></i></div>
+            <div class="tree" style="--x:330px;--y:120px"><i></i></div>
+            <div class="bill pin" style="--x:62px;--y:282px;--z:110px">📍</div>
+            <div class="van">
+              <div class="bx" style="--x:0px;--y:0px;--w:54px;--d:30px;--h:30px;--c:#B8935A"><i class="t"></i><i class="f logo"></i><i class="s"></i></div>
+              <div class="bx" style="--x:54px;--y:2px;--w:20px;--d:26px;--h:20px;--c:#FFFFFF"><i class="t"></i><i class="f glass"></i><i class="s glass"></i></div>
+              <i class="vsh"></i>
+            </div>
+          </div>
+        </div>
+        <div class="cube" aria-hidden="true"><div class="cb"><i class="c-f">B</i><i class="c-b">B</i><i class="c-r"></i><i class="c-l"></i><i class="c-t"></i><i class="c-d"></i></div><span class="csh"></span></div>
+      </div>
+      <div class="d3-steps">
+        <article class="st3"><div class="i3">💬</div><b>1. Demandez le prix</b><span>La photo de l’article arrive sur notre WhatsApp en un clic.</span></article>
+        <article class="st3"><div class="i3">✅</div><b>2. Confirmez l’achat</b><span>Taille, couleur, commune : votre commande part détaillée.</span></article>
+        <article class="st3"><div class="i3">🛵</div><b>3. Livraison 24–48 h</b><span>Dans toutes les communes d’Abidjan, suivi par WhatsApp.</span></article>
+        <article class="st3"><div class="i3">💵</div><b>4. Payez à la livraison</b><span>Espèces ou Mobile Money, à la réception du colis.</span></article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="partenaires">
+    <div class="sh"><div><h2><span class="ico" style="background:linear-gradient(135deg,#C4A26B,#9A7845)">🎁</span><span>Offres partenaires</span></h2><p>Avantages de bienvenue chez nos partenaires (liens affiliés).</p></div></div>
+    <div class="svcs">
+      <article class="svc" style="--c:#B8935A;--bgc:#FAF5E8"><div class="ic">🛍️</div><h3>Temu – nouveaux clients</h3><p>Jusqu’à 40 % de réduction pour les nouveaux utilisateurs de l’application, selon les conditions de Temu. Code : <b>rfb891139</b></p><a class="buy" href="https://temu.to/k/e0fklboo1w1" target="_blank" rel="noopener sponsored">J’en profite</a></article>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="sh"><div><h2><span class="ico" style="background:linear-gradient(135deg,#1E1B18,#8C6D3F)">✨</span><span data-t="svcTitle"></span></h2><p data-t="svcSub"></p></div></div>
+    <div class="svcs" id="svcs"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sh"><h2><span class="ico" style="background:linear-gradient(135deg,#0EA5A4,#2563EB)">✓</span><span data-t="howTitle"></span></h2></div>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section class="sec faq" id="faq">
+    <div class="sh"><h2><span class="ico" style="background:linear-gradient(135deg,#16A34A,#0EA5A4)">?</span><span data-t="faqTitle"></span></h2></div>
+    <div id="faqList"></div>
+  </section>
+
+  <div class="share" id="partager">
+    <h2 data-t="shareTitle"></h2><p data-t="shareSub"></p>
+    <div class="btns" id="shareRow"></div>
+  </div>
+</main>
+<button type="button" class="cfab" id="cFab" aria-label="Ouvrir le panier"><span class="ci"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>Panier</b><i id="cFabN">0</i></button>
+<div class="cdr" id="cart" role="dialog" aria-modal="true" aria-labelledby="cT">
+  <div class="cdr-in">
+    <div class="cdr-h"><div><h3 id="cT">Mon panier</h3><span id="cSub">0 article</span></div><button type="button" class="lb-x" id="cX" aria-label="Fermer">×</button></div>
+    <div class="cdr-l" id="cList"></div>
+    <form class="cdr-f" id="cF">
+      <div class="ord-2"><label>Votre nom *<input name="nom" required maxlength="60" autocomplete="name"></label><label>Ville / commune *<input name="ville" required maxlength="60" placeholder="Cocody, Yopougon, Paris…"></label></div>
+      <label>Précisions (tailles, couleurs…)<textarea name="note" rows="2" maxlength="300"></textarea></label>
+      <div class="cdr-b"><button type="button" class="bp" id="cPrice">Demander les prix</button><button type="submit" class="bb">Commander</button></div>
+      <button type="button" class="cdr-clr" id="cClr">Vider le panier</button>
+    </form>
+  </div>
+</div>
+
+
+<footer class="wrap"><div data-t="foot"></div><div data-t="foot2"></div></footer>
+
+<nav class="tabbar" aria-label="Navigation">
+  <a href="#top" class="on"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></span><b data-t="tHome"></b></a>
+  <a href="#boutiques"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1-4H5L4 9Zm1 0v11h14V9M10 20v-6h4v6"/></svg></span><b>Boutiques</b></a><a href="#mode"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6l-1 4 4 13H6l4-13-1-4Z"/></svg></span><b>Mode</b></a>
+  <a href="#livraisons"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4M12 11v10"/></svg></span><b>Livraison</b></a>
+  <a href="#partager"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v7h14v-7"/></svg></span><b data-t="tShare"></b></a>
+</nav>
+
+<a class="fab" id="fab" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8.5c0 3.5 2.6 6.5 6.4 6.6l.9-1.5-1.8-.9-.8.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.8-.9-1.8L9 8.5Z" fill="currentColor"/></svg> <span data-t="fabT"></span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Lien public de la page (pour le partage)
+const MP = [["robes", "RB-01", "img/mode/robes-01.jpg", 529, 800], ["robes", "RB-02", "img/mode/robes-02.jpg", 535, 800], ["robes", "RB-03", "img/mode/robes-03.jpg", 528, 800], ["robes", "RB-04", "img/mode/robes-04.jpg", 534, 800], ["robes", "RB-05", "img/mode/robes-05.jpg", 522, 800], ["robes", "RB-06", "img/mode/robes-06.jpg", 526, 800], ["robes", "RB-07", "img/mode/robes-07.jpg", 640, 797], ["brodes", "EB-01", "img/mode/brodes-01.jpg", 602, 800], ["brodes", "EB-02", "img/mode/brodes-02.jpg", 607, 800], ["brodes", "EB-03", "img/mode/brodes-03.jpg", 600, 800], ["brodes", "EB-04", "img/mode/brodes-04.jpg", 603, 800], ["brodes", "EB-05", "img/mode/brodes-05.jpg", 607, 800], ["brodes", "EB-06", "img/mode/brodes-06.jpg", 600, 800], ["brodes", "EB-07", "img/mode/brodes-07.jpg", 608, 800], ["brodes", "EB-08", "img/mode/brodes-08.jpg", 600, 800], ["brodes", "EB-09", "img/mode/brodes-09.jpg", 576, 800], ["brodes", "EB-10", "img/mode/brodes-10.jpg", 576, 800], ["brodes", "EB-11", "img/mode/brodes-11.jpg", 576, 800], ["brodes", "EB-12", "img/mode/brodes-12.jpg", 576, 800], ["chempant", "CP-01", "img/mode/chempant-01.jpg", 640, 774], ["chempant", "CP-02", "img/mode/chempant-02.jpg", 640, 746], ["chempant", "CP-03", "img/mode/chempant-03.jpg", 640, 744], ["chempant", "CP-04", "img/mode/chempant-04.jpg", 640, 800], ["chempant", "CP-05", "img/mode/chempant-05.jpg", 640, 749], ["chempant", "CP-06", "img/mode/chempant-06.jpg", 600, 800], ["chempant", "CP-07", "img/mode/chempant-07.jpg", 600, 800], ["chempant", "CP-08", "img/mode/chempant-08.jpg", 600, 800], ["chempant", "CP-09", "img/mode/chempant-09.jpg", 600, 800], ["colrond", "CR-01", "img/mode/colrond-01.jpg", 533, 800], ["colrond", "CR-02", "img/mode/colrond-02.jpg", 533, 800], ["colrond", "CR-03", "img/mode/colrond-03.jpg", 533, 800], ["colrond", "CR-04", "img/mode/colrond-04.jpg", 533, 800], ["colrond", "CR-05", "img/mode/colrond-05.jpg", 533, 800], ["chemshort", "CS-01", "img/mode/chemshort-01.jpg", 544, 800], ["chemshort", "CS-02", "img/mode/chemshort-02.jpg", 534, 800], ["chemshort", "CS-03", "img/mode/chemshort-03.jpg", 539, 800], ["chemshort", "CS-04", "img/mode/chemshort-04.jpg", 544, 800], ["chemshort", "CS-05", "img/mode/chemshort-05.jpg", 516, 800], ["chemshort", "CS-06", "img/mode/chemshort-06.jpg", 640, 749], ["chemshort", "CS-07", "img/mode/chemshort-07.jpg", 536, 800], ["chemshort", "CS-08", "img/mode/chemshort-08.jpg", 628, 800], ["chemshort", "CS-09", "img/mode/chemshort-09.jpg", 640, 766], ["chemshort", "CS-10", "img/mode/chemshort-10.jpg", 600, 800], ["chemshort", "CS-11", "img/mode/chemshort-11.jpg", 640, 700], ["poloshort", "PS-01", "img/mode/poloshort-01.jpg", 601, 800], ["poloshort", "PS-02", "img/mode/poloshort-02.jpg", 601, 800], ["poloshort", "PS-03", "img/mode/poloshort-03.jpg", 601, 800], ["poloshort", "PS-04", "img/mode/poloshort-04.jpg", 601, 800], ["poloshort", "PS-05", "img/mode/poloshort-05.jpg", 601, 800], ["poloshort", "PS-06", "img/mode/poloshort-06.jpg", 601, 800], ["poloshort", "PS-07", "img/mode/poloshort-07.jpg", 601, 800], ["poloshort", "PS-08", "img/mode/poloshort-08.jpg", 601, 800], ["poloshort", "PS-09", "img/mode/poloshort-09.jpg", 602, 800], ["poloshort", "PS-10", "img/mode/poloshort-10.jpg", 601, 800], ["poloshort", "PS-11", "img/mode/poloshort-11.jpg", 601, 800], ["teeshort", "TS-01", "img/mode/teeshort-01.jpg", 600, 800], ["teeshort", "TS-02", "img/mode/teeshort-02.jpg", 532, 800], ["teeshort", "TS-03", "img/mode/teeshort-03.jpg", 600, 800], ["teeshort", "TS-04", "img/mode/teeshort-04.jpg", 600, 800], ["teeshort", "TS-05", "img/mode/teeshort-05.jpg", 594, 800], ["teeshort", "TS-06", "img/mode/teeshort-06.jpg", 520, 800], ["teeshort", "TS-07", "img/mode/teeshort-07.jpg", 596, 800], ["teeshort", "TS-08", "img/mode/teeshort-08.jpg", 600, 800], ["surv", "SV-01", "img/mode/surv-01.jpg", 600, 800], ["surv", "SV-02", "img/mode/surv-02.jpg", 600, 800], ["surv", "SV-03", "img/mode/surv-03.jpg", 601, 800], ["surv", "SV-04", "img/mode/surv-04.jpg", 600, 800], ["surv", "SV-05", "img/mode/surv-05.jpg", 600, 800], ["surv", "SV-06", "img/mode/surv-06.jpg", 600, 800], ["surv", "SV-07", "img/mode/surv-07.jpg", 600, 800], ["jeans", "JN-01", "img/mode/jeans-01.jpg", 600, 800], ["jeans", "JN-02", "img/mode/jeans-02.jpg", 600, 800], ["jeans", "JN-03", "img/mode/jeans-03.jpg", 600, 800], ["jeans", "JN-04", "img/mode/jeans-04.jpg", 600, 800], ["jeans", "JN-05", "img/mode/jeans-05.jpg", 600, 800], ["jeans", "JN-06", "img/mode/jeans-06.jpg", 600, 800], ["jeans", "JN-07", "img/mode/jeans-07.jpg", 600, 800], ["jeans", "JN-08", "img/mode/jeans-08.jpg", 600, 800], ["jeans", "JN-09", "img/mode/jeans-09.jpg", 600, 800], ["jeans", "JN-10", "img/mode/jeans-10.jpg", 600, 800], ["jeans", "JN-11", "img/mode/jeans-11.jpg", 600, 800], ["jeans", "JN-12", "img/mode/jeans-12.jpg", 600, 800], ["jeans", "JN-13", "img/mode/jeans-13.jpg", 600, 800], ["jeans", "JN-14", "img/mode/jeans-14.jpg", 600, 800], ["jeans", "JN-15", "img/mode/jeans-15.jpg", 600, 800], ["jeans", "JN-16", "img/mode/jeans-16.jpg", 600, 800], ["jeans", "JN-17", "img/mode/jeans-17.jpg", 600, 800], ["jeans", "JN-18", "img/mode/jeans-18.jpg", 600, 800], ["jeans", "JN-19", "img/mode/jeans-19.jpg", 600, 800], ["jeans", "JN-20", "img/mode/jeans-20.jpg", 600, 800], ["jeans", "JN-21", "img/mode/jeans-21.jpg", 600, 800], ["jeans", "JN-22", "img/mode/jeans-22.jpg", 600, 800], ["jeans", "JN-23", "img/mode/jeans-23.jpg", 600, 800], ["jeans", "JN-24", "img/mode/jeans-24.jpg", 600, 800], ["jeans", "JN-25", "img/mode/jeans-25.jpg", 600, 800], ["jeans", "JN-26", "img/mode/jeans-26.jpg", 600, 800], ["jeans", "JN-27", "img/mode/jeans-27.jpg", 600, 800], ["jeans", "JN-28", "img/mode/jeans-28.jpg", 640, 640], ["jeans", "JN-29", "img/mode/jeans-29.jpg", 640, 650], ["jeans", "JN-30", "img/mode/jeans-30.jpg", 505, 800], ["jeans", "JN-31", "img/mode/jeans-31.jpg", 640, 581], ["jeans", "JN-32", "img/mode/jeans-32.jpg", 640, 640], ["jeans", "JN-33", "img/mode/jeans-33.jpg", 443, 800], ["jeans", "JN-34", "img/mode/jeans-34.jpg", 640, 640], ["jeans", "JN-35", "img/mode/jeans-35.jpg", 640, 640], ["jeans", "JN-36", "img/mode/jeans-36.jpg", 640, 647], ["jeans", "JN-37", "img/mode/jeans-37.jpg", 640, 640], ["jeans", "JN-38", "img/mode/jeans-38.jpg", 640, 647], ["jeans", "JN-39", "img/mode/jeans-39.jpg", 533, 800], ["jeans", "JN-40", "img/mode/jeans-40.jpg", 640, 585], ["jeans", "JN-41", "img/mode/jeans-41.jpg", 597, 800], ["jeans", "JN-42", "img/mode/jeans-42.jpg", 640, 640], ["jeans", "JN-43", "img/mode/jeans-43.jpg", 533, 800], ["jeans", "JN-44", "img/mode/jeans-44.jpg", 640, 640], ["jeans", "JN-45", "img/mode/jeans-45.jpg", 640, 640], ["jeans", "JN-46", "img/mode/jeans-46.jpg", 597, 800], ["jeans", "JN-47", "img/mode/jeans-47.jpg", 640, 640], ["jeans", "JN-48", "img/mode/jeans-48.jpg", 640, 640], ["jeans", "JN-49", "img/mode/jeans-49.jpg", 640, 640], ["jeans", "JN-50", "img/mode/jeans-50.jpg", 640, 640], ["jeans", "JN-51", "img/mode/jeans-51.jpg", 640, 640], ["jeans", "JN-52", "img/mode/jeans-52.jpg", 640, 640], ["jeans", "JN-53", "img/mode/jeans-53.jpg", 640, 640], ["jeans", "JN-54", "img/mode/jeans-54.jpg", 640, 640], ["jeans", "JN-55", "img/mode/jeans-55.jpg", 640, 640], ["jeans", "JN-56", "img/mode/jeans-56.jpg", 640, 640], ["jeans", "JN-57", "img/mode/jeans-57.jpg", 640, 640], ["jeans", "JN-58", "img/mode/jeans-58.jpg", 640, 640], ["pant", "PT-01", "img/mode/pant-01.jpg", 640, 640], ["pant", "PT-02", "img/mode/pant-02.jpg", 640, 640], ["pant", "PT-03", "img/mode/pant-03.jpg", 640, 640], ["pant", "PT-04", "img/mode/pant-04.jpg", 575, 800], ["pant", "PT-05", "img/mode/pant-05.jpg", 601, 800], ["pant", "PT-06", "img/mode/pant-06.jpg", 584, 800], ["pant", "PT-07", "img/mode/pant-07.jpg", 600, 800], ["pant", "PT-08", "img/mode/pant-08.jpg", 640, 640], ["pant", "PT-09", "img/mode/pant-09.jpg", 640, 640], ["pant", "PT-10", "img/mode/pant-10.jpg", 640, 640], ["pant", "PT-11", "img/mode/pant-11.jpg", 640, 640], ["pant", "PT-12", "img/mode/pant-12.jpg", 450, 800], ["shorts", "SJ-01", "img/mode/shorts-01.jpg", 640, 650], ["shorts", "SJ-02", "img/mode/shorts-02.jpg", 640, 647], ["shorts", "SJ-03", "img/mode/shorts-03.jpg", 640, 644], ["shorts", "SJ-04", "img/mode/shorts-04.jpg", 640, 633], ["shorts", "SJ-05", "img/mode/shorts-05.jpg", 640, 640], ["shorts", "SJ-06", "img/mode/shorts-06.jpg", 640, 640], ["shorts", "SJ-07", "img/mode/shorts-07.jpg", 640, 638], ["shorts", "SJ-08", "img/mode/shorts-08.jpg", 640, 640], ["shorts", "SJ-09", "img/mode/shorts-09.jpg", 640, 640], ["shorts", "SJ-10", "img/mode/shorts-10.jpg", 640, 640], ["shorts", "SJ-11", "img/mode/shorts-11.jpg", 640, 640], ["shorts", "SJ-12", "img/mode/shorts-12.jpg", 640, 640], ["shorts", "SJ-13", "img/mode/shorts-13.jpg", 510, 800], ["shorts", "SJ-14", "img/mode/shorts-14.jpg", 530, 800], ["shorts", "SJ-15", "img/mode/shorts-15.jpg", 520, 800], ["shorts", "SJ-16", "img/mode/shorts-16.jpg", 547, 800], ["shorts", "SJ-17", "img/mode/shorts-17.jpg", 600, 800], ["shorts", "SJ-18", "img/mode/shorts-18.jpg", 519, 800], ["shorts", "SJ-19", "img/mode/shorts-19.jpg", 600, 800], ["shorts", "SJ-20", "img/mode/shorts-20.jpg", 556, 800], ["shorts", "SJ-21", "img/mode/shorts-21.jpg", 510, 800], ["shorts", "SJ-22", "img/mode/shorts-22.jpg", 539, 800], ["shorts", "SJ-23", "img/mode/shorts-23.jpg", 544, 800], ["shorts", "SJ-24", "img/mode/shorts-24.jpg", 530, 800], ["shorts", "SJ-25", "img/mode/shorts-25.jpg", 510, 800], ["chemises", "CH-01", "img/mode/chemises-01.jpg", 640, 640], ["chemises", "CH-02", "img/mode/chemises-02.jpg", 640, 640], ["chemises", "CH-03", "img/mode/chemises-03.jpg", 640, 640], ["chemises", "CH-04", "img/mode/chemises-04.jpg", 640, 640], ["chemises", "CH-05", "img/mode/chemises-05.jpg", 640, 640], ["chemises", "CH-06", "img/mode/chemises-06.jpg", 640, 640], ["chemises", "CH-07", "img/mode/chemises-07.jpg", 640, 640], ["chemises", "CH-08", "img/mode/chemises-08.jpg", 640, 640], ["chemises", "CH-09", "img/mode/chemises-09.jpg", 640, 640], ["polos", "PL-01", "img/mode/polos-01.jpg", 640, 800], ["polos", "PL-02", "img/mode/polos-02.jpg", 640, 706], ["polos", "PL-03", "img/mode/polos-03.jpg", 640, 706], ["polos", "PL-04", "img/mode/polos-04.jpg", 640, 726], ["polos", "PL-05", "img/mode/polos-05.jpg", 640, 794], ["polos", "PL-06", "img/mode/polos-06.jpg", 533, 800], ["polos", "PL-07", "img/mode/polos-07.jpg", 533, 800], ["polos", "PL-08", "img/mode/polos-08.jpg", 533, 800], ["polos", "PL-09", "img/mode/polos-09.jpg", 640, 769], ["polos", "PL-10", "img/mode/polos-10.jpg", 533, 800], ["polos", "PL-11", "img/mode/polos-11.jpg", 533, 800], ["polos", "PL-12", "img/mode/polos-12.jpg", 600, 800], ["polos", "PL-13", "img/mode/polos-13.jpg", 640, 585], ["polozip", "PZ-01", "img/mode/polozip-01.jpg", 640, 472], ["polozip", "PZ-02", "img/mode/polozip-02.jpg", 640, 499], ["polozip", "PZ-03", "img/mode/polozip-03.jpg", 640, 503], ["polozip", "PZ-04", "img/mode/polozip-04.jpg", 640, 493], ["polozip", "PZ-05", "img/mode/polozip-05.jpg", 640, 580], ["polozip", "PZ-06", "img/mode/polozip-06.jpg", 640, 585], ["polozip", "PZ-07", "img/mode/polozip-07.jpg", 640, 450], ["tshirts", "TE-01", "img/mode/tshirts-01.jpg", 599, 800], ["tshirts", "TE-02", "img/mode/tshirts-02.jpg", 599, 800], ["tshirts", "TE-03", "img/mode/tshirts-03.jpg", 599, 800], ["tshirts", "TE-04", "img/mode/tshirts-04.jpg", 480, 800], ["tshirts", "TE-05", "img/mode/tshirts-05.jpg", 503, 800], ["tshirts", "TE-06", "img/mode/tshirts-06.jpg", 446, 800], ["tshirts", "TE-07", "img/mode/tshirts-07.jpg", 461, 800], ["tshirts", "TE-08", "img/mode/tshirts-08.jpg", 451, 800], ["tshirts", "TE-09", "img/mode/tshirts-09.jpg", 470, 800], ["tshirts", "TE-10", "img/mode/tshirts-10.jpg", 600, 800], ["tshirts", "TE-11", "img/mode/tshirts-11.jpg", 471, 800], ["tshirts", "TE-12", "img/mode/tshirts-12.jpg", 451, 800], ["tshirts", "TE-13", "img/mode/tshirts-13.jpg", 469, 800], ["tshirts", "TE-14", "img/mode/tshirts-14.jpg", 470, 800], ["tshirts", "TE-15", "img/mode/tshirts-15.jpg", 461, 800], ["tshirts", "TE-16", "img/mode/tshirts-16.jpg", 471, 800], ["tshirts", "TE-17", "img/mode/tshirts-17.jpg", 454, 800], ["tshirts", "TE-18", "img/mode/tshirts-18.jpg", 600, 800], ["tshirts", "TE-19", "img/mode/tshirts-19.jpg", 447, 800], ["tshirts", "TE-20", "img/mode/tshirts-20.jpg", 461, 800], ["tshirts", "TE-21", "img/mode/tshirts-21.jpg", 486, 800], ["tshirts", "TE-22", "img/mode/tshirts-22.jpg", 447, 800], ["tshirts", "TE-23", "img/mode/tshirts-23.jpg", 459, 800], ["tshirts", "TE-24", "img/mode/tshirts-24.jpg", 457, 800], ["tshirts", "TE-25", "img/mode/tshirts-25.jpg", 600, 800], ["tshirts", "TE-26", "img/mode/tshirts-26.jpg", 600, 800], ["tshirts", "TE-27", "img/mode/tshirts-27.jpg", 640, 671], ["tshirts", "TE-28", "img/mode/tshirts-28.jpg", 601, 800], ["tshirts", "TE-29", "img/mode/tshirts-29.jpg", 601, 800], ["tshirts", "TE-30", "img/mode/tshirts-30.jpg", 601, 800], ["tshirts", "TE-31", "img/mode/tshirts-31.jpg", 601, 800], ["tshirts", "TE-32", "img/mode/tshirts-32.jpg", 640, 611], ["tshirts", "TE-33", "img/mode/tshirts-33.jpg", 600, 800], ["tshirts", "TE-34", "img/mode/tshirts-34.jpg", 600, 800], ["tshirts", "TE-35", "img/mode/tshirts-35.jpg", 640, 640], ["tshirts", "TE-36", "img/mode/tshirts-36.jpg", 640, 640], ["tshirts", "TE-37", "img/mode/tshirts-37.jpg", 640, 700], ["tshirts", "TE-38", "img/mode/tshirts-38.jpg", 640, 640], ["tshirts", "TE-39", "img/mode/tshirts-39.jpg", 640, 700], ["tshirts", "TE-40", "img/mode/tshirts-40.jpg", 640, 700], ["tshirts", "TE-41", "img/mode/tshirts-41.jpg", 640, 700], ["tshirts", "TE-42", "img/mode/tshirts-42.jpg", 640, 700], ["tshirts", "TE-43", "img/mode/tshirts-43.jpg", 640, 700], ["tshirts", "TE-44", "img/mode/tshirts-44.jpg", 640, 700], ["tshirts", "TE-45", "img/mode/tshirts-45.jpg", 640, 700], ["tshirts", "TE-46", "img/mode/tshirts-46.jpg", 640, 700], ["tshirts", "TE-47", "img/mode/tshirts-47.jpg", 640, 700], ["tshirts", "TE-48", "img/mode/tshirts-48.jpg", 640, 700], ["tshirts", "TE-49", "img/mode/tshirts-49.jpg", 640, 700], ["tshirts", "TE-50", "img/mode/tshirts-50.jpg", 640, 700], ["tshirts", "TE-51", "img/mode/tshirts-51.jpg", 640, 640], ["tshirts", "TE-52", "img/mode/tshirts-52.jpg", 640, 700], ["tshirts", "TE-53", "img/mode/tshirts-53.jpg", 640, 640], ["tshirts", "TE-54", "img/mode/tshirts-54.jpg", 640, 640], ["tshirts", "TE-55", "img/mode/tshirts-55.jpg", 640, 640], ["tshirts", "TE-56", "img/mode/tshirts-56.jpg", 478, 800], ["tshirts", "TE-57", "img/mode/tshirts-57.jpg", 640, 640], ["debardeurs", "DB-01", "img/mode/debardeurs-01.jpg", 640, 514], ["debardeurs", "DB-02", "img/mode/debardeurs-02.jpg", 640, 514], ["debardeurs", "DB-03", "img/mode/debardeurs-03.jpg", 640, 514], ["debardeurs", "DB-04", "img/mode/debardeurs-04.jpg", 640, 514], ["debardeurs", "DB-05", "img/mode/debardeurs-05.jpg", 640, 514], ["debardeurs", "DB-06", "img/mode/debardeurs-06.jpg", 640, 514], ["debardeurs", "DB-07", "img/mode/debardeurs-07.jpg", 640, 514], ["debardeurs", "DB-08", "img/mode/debardeurs-08.jpg", 640, 514], ["debardeurs", "DB-09", "img/mode/debardeurs-09.jpg", 640, 514], ["debardeurs", "DB-10", "img/mode/debardeurs-10.jpg", 640, 514], ["debardeurs", "DB-11", "img/mode/debardeurs-11.jpg", 640, 514], ["debardeurs", "DB-12", "img/mode/debardeurs-12.jpg", 640, 514], ["debardeurs", "DB-13", "img/mode/debardeurs-13.jpg", 640, 514], ["debardeurs", "DB-14", "img/mode/debardeurs-14.jpg", 640, 514], ["debardeurs", "DB-15", "img/mode/debardeurs-15.jpg", 640, 514], ["debardeurs", "DB-16", "img/mode/debardeurs-16.jpg", 640, 514], ["debardeurs", "DB-17", "img/mode/debardeurs-17.jpg", 640, 514], ["debardeurs", "DB-18", "img/mode/debardeurs-18.jpg", 640, 514], ["debardeurs", "DB-19", "img/mode/debardeurs-19.jpg", 640, 514], ["debardeurs", "DB-20", "img/mode/debardeurs-20.jpg", 640, 514], ["debardeurs", "DB-21", "img/mode/debardeurs-21.jpg", 640, 647], ["debardeurs", "DB-22", "img/mode/debardeurs-22.jpg", 640, 514], ["debardeurs", "DB-23", "img/mode/debardeurs-23.jpg", 640, 652], ["debardeurs", "DB-24", "img/mode/debardeurs-24.jpg", 640, 631], ["debardeurs", "DB-25", "img/mode/debardeurs-25.jpg", 640, 637], ["debardeurs", "DB-26", "img/mode/debardeurs-26.jpg", 640, 674], ["debardeurs", "DB-27", "img/mode/debardeurs-27.jpg", 640, 645], ["debardeurs", "DB-28", "img/mode/debardeurs-28.jpg", 640, 658], ["debardeurs", "DB-29", "img/mode/debardeurs-29.jpg", 640, 640], ["debardeurs", "DB-30", "img/mode/debardeurs-30.jpg", 640, 665], ["debardeurs", "DB-31", "img/mode/debardeurs-31.jpg", 640, 656], ["debardeurs", "DB-32", "img/mode/debardeurs-32.jpg", 640, 651], ["debardeurs", "DB-33", "img/mode/debardeurs-33.jpg", 640, 514], ["debardeurs", "DB-34", "img/mode/debardeurs-34.jpg", 640, 514], ["debardeurs", "DB-35", "img/mode/debardeurs-35.jpg", 640, 636], ["pulls", "PU-01", "img/mode/pulls-01.jpg", 640, 615], ["pulls", "PU-02", "img/mode/pulls-02.jpg", 640, 529], ["pulls", "PU-03", "img/mode/pulls-03.jpg", 640, 594], ["pulls", "PU-04", "img/mode/pulls-04.jpg", 640, 583], ["pulls", "PU-05", "img/mode/pulls-05.jpg", 640, 567], ["pulls", "PU-06", "img/mode/pulls-06.jpg", 640, 617], ["pulls", "PU-07", "img/mode/pulls-07.jpg", 640, 590], ["pulls", "PU-08", "img/mode/pulls-08.jpg", 640, 588], ["pulls", "PU-09", "img/mode/pulls-09.jpg", 640, 635], ["pulls", "PU-10", "img/mode/pulls-10.jpg", 640, 599], ["pulls", "PU-11", "img/mode/pulls-11.jpg", 640, 602], ["pulls", "PU-12", "img/mode/pulls-12.jpg", 640, 617], ["pulls", "PU-13", "img/mode/pulls-13.jpg", 640, 590], ["vestes", "VB-01", "img/mode/vestes-01.jpg", 590, 800], ["vestes", "VB-02", "img/mode/vestes-02.jpg", 640, 766], ["vestes", "VB-03", "img/mode/vestes-03.jpg", 632, 800], ["vestes", "VB-04", "img/mode/vestes-04.jpg", 617, 800], ["vestes", "VB-05", "img/mode/vestes-05.jpg", 586, 800], ["vestes", "VB-06", "img/mode/vestes-06.jpg", 640, 776], ["vestes", "VB-07", "img/mode/vestes-07.jpg", 603, 800], ["vestes", "VB-08", "img/mode/vestes-08.jpg", 595, 800], ["vestes", "VB-09", "img/mode/vestes-09.jpg", 626, 800], ["vestes", "VB-10", "img/mode/vestes-10.jpg", 629, 800], ["vestes", "VB-11", "img/mode/vestes-11.jpg", 600, 800], ["vestes", "VB-12", "img/mode/vestes-12.jpg", 600, 800], ["vestes", "VB-13", "img/mode/vestes-13.jpg", 640, 800], ["vestes", "VB-14", "img/mode/vestes-14.jpg", 640, 773], ["vestes", "VB-15", "img/mode/vestes-15.jpg", 609, 800], ["vestes", "VB-16", "img/mode/vestes-16.jpg", 600, 800], ["vestes", "VB-17", "img/mode/vestes-17.jpg", 639, 800], ["vestes", "VB-18", "img/mode/vestes-18.jpg", 640, 779], ["vestes", "VB-19", "img/mode/vestes-19.jpg", 615, 800], ["vestes", "VB-20", "img/mode/vestes-20.jpg", 640, 785], ["vestes", "VB-21", "img/mode/vestes-21.jpg", 604, 800], ["vestes", "VB-22", "img/mode/vestes-22.jpg", 624, 800], ["vestes", "VB-23", "img/mode/vestes-23.jpg", 621, 800], ["vestes", "VB-24", "img/mode/vestes-24.jpg", 599, 800], ["vestes", "VB-25", "img/mode/vestes-25.jpg", 600, 800], ["vestes", "VB-26", "img/mode/vestes-26.jpg", 640, 791], ["vestes", "VB-27", "img/mode/vestes-27.jpg", 575, 800], ["vestes", "VB-28", "img/mode/vestes-28.jpg", 601, 800], ["vestes", "VB-29", "img/mode/vestes-29.jpg", 632, 800], ["vestes", "VB-30", "img/mode/vestes-30.jpg", 634, 800], ["vestes", "VB-31", "img/mode/vestes-31.jpg", 626, 800], ["enfants", "EN-01", "img/mode/enfants-01.jpg", 640, 700], ["enfants", "EN-02", "img/mode/enfants-02.jpg", 640, 700], ["enfants", "EN-03", "img/mode/enfants-03.jpg", 600, 800], ["enfants", "EN-04", "img/mode/enfants-04.jpg", 600, 800], ["enfants", "EN-05", "img/mode/enfants-05.jpg", 600, 800], ["enfants", "EN-06", "img/mode/enfants-06.jpg", 600, 800], ["enfants", "EN-07", "img/mode/enfants-07.jpg", 600, 800], ["enfants", "EN-08", "img/mode/enfants-08.jpg", 600, 800], ["enfants", "EN-09", "img/mode/enfants-09.jpg", 600, 800], ["enfants", "EN-10", "img/mode/enfants-10.jpg", 600, 800], ["enfants", "EN-11", "img/mode/enfants-11.jpg", 600, 800], ["enfants", "EN-12", "img/mode/enfants-12.jpg", 600, 800], ["enfants", "EN-13", "img/mode/enfants-13.jpg", 600, 800], ["enfants", "EN-14", "img/mode/enfants-14.jpg", 600, 800], ["enfants", "EN-15", "img/mode/enfants-15.jpg", 640, 651], ["enfants", "EN-16", "img/mode/enfants-16.jpg", 592, 800], ["enfants", "EN-17", "img/mode/enfants-17.jpg", 634, 800], ["enfants", "EN-18", "img/mode/enfants-18.jpg", 640, 665], ["enfants", "EN-19", "img/mode/enfants-19.jpg", 640, 782], ["enfants", "EN-20", "img/mode/enfants-20.jpg", 640, 756], ["enfants", "EN-21", "img/mode/enfants-21.jpg", 640, 744], ["enfants", "EN-22", "img/mode/enfants-22.jpg", 640, 632], ["enfants", "EN-23", "img/mode/enfants-23.jpg", 640, 636], ["enfants", "EN-24", "img/mode/enfants-24.jpg", 640, 648], ["enfants", "EN-25", "img/mode/enfants-25.jpg", 640, 661], ["enfants", "EN-26", "img/mode/enfants-26.jpg", 612, 800], ["enfants", "EN-27", "img/mode/enfants-27.jpg", 640, 653], ["enfants", "EN-28", "img/mode/enfants-28.jpg", 640, 468], ["enfants", "EN-29", "img/mode/enfants-29.jpg", 640, 555], ["enfants", "EN-30", "img/mode/enfants-30.jpg", 640, 640], ["enfants", "EN-31", "img/mode/enfants-31.jpg", 577, 800], ["enfants", "EN-32", "img/mode/enfants-32.jpg", 482, 485], ["enfants", "EN-33", "img/mode/enfants-33.jpg", 600, 800], ["enfants", "EN-34", "img/mode/enfants-34.jpg", 640, 553], ["enfants", "EN-35", "img/mode/enfants-35.jpg", 640, 545], ["enfants", "EN-36", "img/mode/enfants-36.jpg", 640, 554], ["enfants", "EN-37", "img/mode/enfants-37.jpg", 640, 640], ["enfants", "EN-38", "img/mode/enfants-38.jpg", 616, 800], ["enfants", "EN-39", "img/mode/enfants-39.jpg", 512, 800], ["enfants", "EN-40", "img/mode/enfants-40.jpg", 640, 663], ["enfants", "EN-41", "img/mode/enfants-41.jpg", 520, 800], ["enfants", "EN-42", "img/mode/enfants-42.jpg", 640, 604], ["enfants", "EN-43", "img/mode/enfants-43.jpg", 542, 800], ["enfants", "EN-44", "img/mode/enfants-44.jpg", 640, 663], ["enfants", "EN-45", "img/mode/enfants-45.jpg", 640, 640], ["enfants", "EN-46", "img/mode/enfants-46.jpg", 640, 652], ["enfants", "EN-47", "img/mode/enfants-47.jpg", 640, 799], ["enfants", "EN-48", "img/mode/enfants-48.jpg", 621, 800], ["enfants", "EN-49", "img/mode/enfants-49.jpg", 640, 640], ["enfants", "EN-50", "img/mode/enfants-50.jpg", 606, 800], ["enfants", "EN-51", "img/mode/enfants-51.jpg", 640, 640], ["enfants", "EN-52", "img/mode/enfants-52.jpg", 600, 800], ["claquettes", "CL-01", "img/mode/claquettes-01.jpg", 640, 676], ["claquettes", "CL-02", "img/mode/claquettes-02.jpg", 640, 745], ["claquettes", "CL-03", "img/mode/claquettes-03.jpg", 640, 666], ["claquettes", "CL-04", "img/mode/claquettes-04.jpg", 640, 738], ["claquettes", "CL-05", "img/mode/claquettes-05.jpg", 640, 753], ["claquettes", "CL-06", "img/mode/claquettes-06.jpg", 640, 694], ["claquettes", "CL-07", "img/mode/claquettes-07.jpg", 640, 750], ["claquettes", "CL-08", "img/mode/claquettes-08.jpg", 640, 686], ["claquettes", "CL-09", "img/mode/claquettes-09.jpg", 640, 712], ["claquettes", "CL-10", "img/mode/claquettes-10.jpg", 640, 726], ["claquettes", "CL-11", "img/mode/claquettes-11.jpg", 640, 679], ["claquettes", "CL-12", "img/mode/claquettes-12.jpg", 640, 741]];
+const PAGE_URL = 'https://claude.ai/artifact/2fWCXLfFR4SkwHFLNvUBfe';
+// Paiement Chariow (carte + Mobile Money, monde entier)
+const SHOP = 'https://ojnoiikm.mychariow.com';
+const CUSTOM = SHOP + '/prd_sudgbpmw';
+// Suivi des campagnes Chariow : le lien de la page se termine par #youtube, #tiktok, #facebook, #instagram ou #reddit
+const CAMPAIGNS = { youtube: 'SCVLT2CL4U', tiktok: 'SCJ6EJRS6O', facebook: 'SCB2T2GXFK', instagram: 'SCZKG71JAY', reddit: 'SC4DDND29G' };
+const SRC = (location.hash || '').slice(1).toLowerCase();
+const TAG = CAMPAIGNS[SRC] ? '?chw_campaign=' + CAMPAIGNS[SRC] : '';
+const LINKS = [SHOP + '/prd_5zn1kdkm', CUSTOM, CUSTOM, CUSTOM, CUSTOM, CUSTOM, SHOP + '/prd_ot4jp2e5', CUSTOM].map((u) => u + TAG);
+// Photos intégrées des bons plans (clé « pic » dans DEALS)
+const PICS = {};
+// Bons plans AliExpress (liens affiliés). img:'img/<id>.jpg' (photo, fichier de l'artefact) ; vfile:'videos/<id>.mp4' (vidéo 3D lue dans la page) ; video:'lien YouTube Shorts' (secours). Le plus récent en premier ; une ligne par produit.
+const DEALS = [
+
+]; // FIN-DEALS
+const CATS = [
+  { k:'all', e:'🛍️', c:'linear-gradient(135deg,#B8935A,#161412)' },
+  { k:'tech', e:'📱', c:'linear-gradient(135deg,#2563EB,#06B6D4)' },
+  { k:'gift', e:'🎁', c:'linear-gradient(135deg,#161412,#FF8A00)' },
+  { k:'beauty', e:'💄', c:'linear-gradient(135deg,#8C6D3F,#8C6D3F)' },
+  { k:'home', e:'🏠', c:'linear-gradient(135deg,#16A34A,#84CC16)' },
+  { k:'mode', e:'👗', c:'linear-gradient(135deg,#1E1B18,#A78BFA)' },
+  { k:'other', e:'🧸', c:'linear-gradient(135deg,#F59E0B,#D9BF8C)' },
+  { k:'svc', e:'✨', c:'linear-gradient(135deg,#0EA5A4,#2563EB)' },
+];
+const PH = { tech:'linear-gradient(135deg,#DBEAFE,#CFFAFE)', gift:'linear-gradient(135deg,#EFE8DA,#FFEDD5)', beauty:'linear-gradient(135deg,#FCE7F3,#F5D0FE)', home:'linear-gradient(135deg,#DCFCE7,#ECFCCB)', mode:'linear-gradient(135deg,#EFE5C8,#F3E8FF)', other:'linear-gradient(135deg,#FEF3C7,#FFEDD5)' };
+const SVC_IC = ['🌍','✍️','📄','📊','💻','🖥️','🎬'];
+const SVC_C = [['#2563EB','#EFF6FF'],['#1E1B18','#F5EFE0'],['#0EA5A4','#ECFEFF'],['#16A34A','#F0FDF4'],['#B8935A','#FAF5E8'],['#161412','#FFF1F2'],['#8C6D3F','#FDF4FF']];
+const T = {
+  fr: { navDeals:'Bons plans', navSvc:'Services', navFaq:'FAQ', tHome:'Accueil', tShare:'Partager', searchBtn:'Chercher', searchPh:'Montre, écouteurs, beauté, cadeau…',
+    quick:['Idées cadeaux','Montres','Écouteurs','Beauté','Maison','Bébé'],
+    catNames:{all:'Tout', tech:'Tech', gift:'Cadeaux', beauty:'Beauté', home:'Maison', mode:'Mode', other:'Bébé & +', svc:'Services'},
+    b1t:'Mode Abidjan · nouvelle collection', b1p:'Jeans, t-shirts, ensembles, robes, enfants, claquettes… Prix sur WhatsApp, livraison rapide.', b1b:'Voir la collection →',
+    b2t:'Studio IA · 24 h', b2p:'Traduction, CV, sites web, pubs 3D…', b3t:'Payez comme vous voulez', b3p:'Mobile Money ou carte, partout dans le monde',
+    trust:[['💬','Prix sur WhatsApp','Réponse rapide'],['🚚','Livraison à Abidjan','En 24 à 48 h'],['💵','Paiement à la livraison','Ou Mobile Money'],['✨','Nouveautés chaque semaine','Revenez souvent']],
+    topTitle:'Top ventes', topSub:'Les articles les plus achetés de notre sélection.',
+    dealsTitle:'Bons plans du moment', dealsSub:(n)=>`${n} article${n>1?'s':''} sélectionné${n>1?'s':''}`, noRes:'Aucun article ne correspond. Essayez un autre mot.',
+    isNew:'NOUVEAU', hot:'TOP', sold:'vendus', dealBtn:'Voir l’offre', watch:'Vidéo', chip:'Livraison mondiale', mchip:{world:'Livraison mondiale', ci:'Livré en Côte d’Ivoire', eu:'Livraison en Europe'}, mkts:[['all','🛍️ Tout'],['world','🌍 Monde'],['ci','🇨🇮 Côte d’Ivoire'],['eu','🇪🇺 Europe']],
+    dealsNote:'Liens affiliés : si vous achetez par ces liens, nous touchons une petite commission, sans frais en plus pour vous. Prix relevés le jour de l’ajout ; ils varient selon le pays et le moment. Vente et livraison assurées par les vendeurs AliExpress.',
+    svcTitle:'Services du studio', svcSub:'Propulsé par l’IA, vérifié par un humain. Aperçu gratuit, livré en 24 h.', from:'dès', buy:'Commander',
+    svc:[['Traduction','FR, EN, ES. Sites, documents, sous-titres.','5 000 F','/1000 mots'],['Articles & SEO','Blog, fiches produits, newsletters.','9 000 F','/1000 mots'],['CV & lettre','Un CV moderne et percutant.','9 000 F',''],['Excel & Sheets','Formules, nettoyage, tableaux de bord.','6 000 F',''],['Code & automatisation','Scripts, corrections, bots.','12 000 F',''],['Sites web','Pages de vente et sites vitrines.','25 000 F',''],['Pubs 3D & affiches','Visuels et vidéos qui attirent.','3 000 F',''],],
+    howTitle:'Comment ça marche',
+    steps:[['Choisissez','Un article de la collection Mode Abidjan.'],['Demandez le prix','Un clic : la photo arrive sur notre WhatsApp.'],['Achetez et recevez','Confirmez l’article, on vous livre à domicile.']],
+    faqTitle:'Questions fréquentes',
+    faq:[['Comment connaître le prix ?','Touchez « Demander le prix » sous l’article : la photo et la référence arrivent sur notre WhatsApp et nous vous répondons rapidement.'],['Comment acheter ?','Une fois le prix confirmé, touchez « Acheter l’article », indiquez votre taille et votre commune : la commande détaillée part sur WhatsApp.'],['Où livrez-vous ?','Dans toutes les communes d’Abidjan, en 24 à 48 h. Frais selon la commune, annoncés avant l’envoi.'],['Comment payer ?','À la livraison, ou par Mobile Money.'],['Comment payer un service du studio ?','Par Mobile Money ou carte bancaire, sur notre boutique sécurisée Chariow, depuis n’importe quel pays.']],
+    shareTitle:'Partagez la collection 🎁', shareSub:'Faites découvrir Bonheur Market à vos proches, en un clic.', copy:'Copier le lien', copied:'Lien copié ✓',
+    shareText:'Mode Abidjan : jeans, t-shirts, ensembles, robes, enfants… prix sur WhatsApp 👉', foot:'© Bonheur Market · Bonheur AI Studio — monde entier', foot2:'WhatsApp +225 07 49 42 99 23 · Livraison à Abidjan · Paiement à la livraison', dlvTitle:'Livraisons & clients heureux', dlvSub:'Commandez en ligne, recevez chez vous, suivez votre colis.', d1t:'Livré à domicile', d1p:'Le vendeur expédie, le colis arrive à votre porte.', d2t:'Le plaisir du déballage', d2p:'Des articles bien notés par des milliers d’acheteurs.', d3t:'Suivi en temps réel', d3p:'Numéro de suivi fourni par le vendeur, partout dans le monde.', ugcP:'📸 Vous avez reçu votre commande ? Envoyez-nous la photo de votre colis : nous publierons les plus belles ici (avec votre accord).', ugcB:'Envoyer ma photo', dlvNote:'Illustrations. Les photos de vrais clients seront ajoutées uniquement avec leur accord.', fabT:'Partager', tick:['👗 Nouvelle collection Mode Abidjan','💬 Prix sur WhatsApp en un clic','🚚 Livraison 24–48 h à Abidjan','💵 Paiement à la livraison','🎄 Idées cadeaux pour les fêtes','🧒 Mode enfants filles & garçons'], bfT:'🖤 Black Friday dans', bfOn:'🖤 C’est le Black Friday ! Profitez-en', bfB:'Voir les offres', cdL:['j','h','min','s'], sound:'🔊 Son', live:'VIDÉO', },
+  en: { navDeals:'Deals', navSvc:'Services', navFaq:'FAQ', tHome:'Home', tShare:'Share', searchBtn:'Search', searchPh:'Watch, earbuds, beauty, gift…',
+    quick:['Gift ideas','Watches','Earbuds','Beauty','Home','Baby'],
+    catNames:{all:'All', tech:'Tech', gift:'Gifts', beauty:'Beauty', home:'Home', mode:'Fashion', other:'Baby & more', svc:'Services'},
+    b1t:'Abidjan Fashion · new collection', b1p:'Jeans, tees, sets, dresses, kids, slides… Price on WhatsApp, fast delivery.', b1b:'See the collection →',
+    b2t:'AI Studio · 24 h', b2p:'Translation, CVs, websites, 3D ads…', b3t:'Pay your way', b3p:'Mobile Money or card, worldwide',
+    trust:[['💬','Price on WhatsApp','Fast reply'],['🚚','Delivery in Abidjan','24 to 48 h'],['💵','Cash on delivery','Or Mobile Money'],['✨','New items weekly','Come back often']],
+    topTitle:'Best sellers', topSub:'The most purchased items in our selection.',
+    dealsTitle:'Deals of the moment', dealsSub:(n)=>`${n} item${n>1?'s':''} selected`, noRes:'No matching item. Try another word.',
+    isNew:'NEW', hot:'TOP', sold:'sold', dealBtn:'See deal', watch:'Video', chip:'Ships worldwide', mchip:{world:'Ships worldwide', ci:'Delivered in Côte d’Ivoire', eu:'Ships in Europe'}, mkts:[['all','🛍️ All'],['world','🌍 World'],['ci','🇨🇮 Côte d’Ivoire'],['eu','🇪🇺 Europe']],
+    dealsNote:'Affiliate links: if you buy through them, we earn a small commission at no extra cost to you. Prices noted on the day added; they vary by country and over time. Sold and shipped by AliExpress sellers.',
+    svcTitle:'Studio services', svcSub:'AI-powered, human-checked. Free preview, delivered in 24 h.', from:'from', buy:'Order',
+    svc:[['Translation','EN, FR, ES. Websites, documents, subtitles.','$8','/1,000 words'],['Articles & SEO','Blog posts, product pages, newsletters.','$15','/1,000 words'],['CV & cover letter','A sharp, modern CV.','$15',''],['Excel & Sheets','Formulas, cleanup, dashboards.','$10',''],['Code & automation','Scripts, bug fixes, bots.','$20',''],['Websites','Landing pages and business sites.','$40',''],['3D ads & posters','Eye-catching visuals and videos.','$5','']],
+    howTitle:'How it works',
+    steps:[['Choose','An item from the Abidjan Fashion collection.'],['Ask the price','One tap: the photo reaches our WhatsApp.'],['Buy and receive','Confirm the item, we deliver to your door.']],
+    faqTitle:'FAQ',
+    faq:[['How do I get the price?','Tap “Ask the price” under the item: the photo and reference reach our WhatsApp and we reply quickly.'],['How do I buy?','Once the price is agreed, tap “Buy this item”, add your size and area: the detailed order is sent on WhatsApp.'],['Where do you deliver?','All areas of Abidjan, in 24 to 48 h. Fee depends on the area, given before shipping.'],['How do I pay?','Cash on delivery, or Mobile Money.'],['How do I pay for a studio service?','By card or Mobile Money on our secure Chariow shop, from any country.']],
+    shareTitle:'Share the collection 🎁', shareSub:'Tell friends and family about Bonheur Market, in one tap.', copy:'Copy link', copied:'Link copied ✓',
+    shareText:'Abidjan fashion: jeans, tees, sets, dresses, kids… price on WhatsApp 👉', foot:'© Bonheur Market · Bonheur AI Studio — worldwide', foot2:'WhatsApp +225 07 49 42 99 23 · Delivery in Abidjan · Cash on delivery', dlvTitle:'Deliveries & happy customers', dlvSub:'Order online, get it at home, track your parcel.', d1t:'Delivered to your door', d1p:'The seller ships, the parcel comes to you.', d2t:'The joy of unboxing', d2p:'Items rated highly by thousands of buyers.', d3t:'Real-time tracking', d3p:'Tracking number from the seller, worldwide.', ugcP:'📸 Got your order? Send us a photo of your parcel: we will share the best ones here (with your permission).', ugcB:'Send my photo', dlvNote:'Illustrations. Real customer photos will only be added with their consent.', fabT:'Share', tick:['👗 New Abidjan Fashion collection','💬 Price on WhatsApp in one tap','🚚 24–48 h delivery in Abidjan','💵 Cash on delivery','🎄 Holiday gift ideas','🧒 Kids fashion for girls & boys'], bfT:'🖤 Black Friday in', bfOn:'🖤 It’s Black Friday! Grab the deals', bfB:'See deals', cdL:['d','h','min','s'], sound:'🔊 Sound', live:'VIDEO', },
+};
+let lang = 'fr', cat = 'all', query = '', mkt = 'all';
+try { const s = localStorage.getItem('lang'); lang = s || ((navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr'); } catch (e) {}
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = new Date();
+const isNew = (d) => (today - new Date(d)) / 864e5 < 3;
+const pic = (x) => (x.img && (x.img.startsWith('data:') || x.img.startsWith('img/'))) ? x.img : (PICS[x.pic] || '');
+const soldN = (s) => parseInt(String(s).replace(/\D/g, ''), 10) || 0;
+const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const SYN = { cadeaux:'cadeau', idees:'idee', montres:'montre', watches:'watch', ecouteurs:'ecouteur', earbuds:'earbud', gifts:'gift', ideas:'idea' };
+const img = (x) => { const p = pic(x); return p ? `<img src="${p}" alt="" loading="lazy">` : `<div class="ph0" style="--pg:${PH[x.cat] || PH.other}">${(CATS.find((c) => c.k === x.cat) || CATS[6]).e}</div>`; };
+const price = (p) => { const m = String(p).match(/^([\d\s.,]+)\s*\$$/); return m ? `<small>$</small>${esc(m[1].trim())}` : esc(p); };
+const HOT = new Set([]); const _HOT0 = ([...DEALS].sort((a, b) => soldN(b.sold) - soldN(a.sold)).slice(0, 3));
+
+const cmpHtml = (x) => { if (!Array.isArray(x.cmp) || x.cmp.length < 2) return ''; const n = (p) => parseFloat(String(p).replace(/[^\d,.]/g, '').replace(',', '.')) || 1e9; const best = Math.min(...x.cmp.map((c) => n(c.p))); return '<div class="cmp">' + x.cmp.map((c) => `<a href="${esc(c.u)}" target="_blank" rel="noopener sponsored" class="${n(c.p) === best ? 'win' : ''}"><b>${esc(c.s)}</b><span>${esc(c.p)}${n(c.p) === best ? ' ✓' : ''}</span></a>`).join('') + '</div>'; };
+
+function matches(x) {
+  if (mkt !== 'all' && (x.mkt || 'world') !== mkt) return false;
+  if (cat !== 'all' && (x.cat || 'other') !== cat) return false;
+  if (!query) return true;
+  const hay = norm(x.fr + ' ' + x.en + ' ' + ((T[lang].catNames[x.cat]) || ''));
+  return norm(query).split(/\s+/).filter(Boolean).every((w) => hay.includes(SYN[w] || w.replace(/s$/, '')));
+}
+
+function renderDeals() {
+  const t = T[lang];
+  const list = DEALS.filter(matches).slice(0, 40);
+  $('dealsSub').textContent = t.dealsSub(list.length);
+  $('deals').innerHTML = list.length ? list.map((x) => `<article class="card">
+      <div class="im" ${x.vfile ? `data-v="${esc(x.vfile)}" data-u="${esc(x.url)}"` : ''}>${img(x)}${x.vfile ? `<video class="pv" muted loop playsinline preload="none" poster="${pic(x)}" data-src="${esc(x.vfile)}"></video><span class="live">${t.live}</span>` : ''}<div class="badge">${isNew(x.d) ? `<span class="b-new">${t.isNew}</span>` : ''}${HOT.has(x) ? `<span class="b-hot">${t.hot}</span>` : ''}</div>${x.vfile ? `<button type="button" class="snd" aria-label="${t.sound}">${t.sound}</button>` : x.video ? `<a class="vid" href="${esc(x.video)}" target="_blank" rel="noopener">${t.watch}</a>` : ''}</div>
+      <div class="in"><h3>${esc(lang === 'fr' ? x.fr : x.en)}</h3>
+        <div class="pr">${price(x.price)}</div>
+        <div class="mt"><span class="st">★ ${esc(x.rating)}</span><span>${esc(x.sold)} ${t.sold}</span></div>
+        <span class="chip">${x.src ? '<b>' + esc(x.src) + '</b> · ' : ''}${t.mchip[x.mkt || 'world'] || t.chip}</span>${cmpHtml(x)}
+        <a class="buy" href="${esc(x.url)}" target="_blank" rel="noopener sponsored">${t.dealBtn}</a></div></article>`).join('') : `<div class="empty">${t.noRes}</div>`;
+  $('deals').querySelectorAll('.im[data-v]').forEach((b) => b.addEventListener('click', () => openVid(b.dataset.v, b.dataset.u)));
+  watchVids();
+}
+function openVid(src, url) {
+  const v = $('vplay'); $('vbox').classList.remove('end'); v.muted = false; v.src = src; $('vbuy').href = url; $('vbuy').textContent = T[lang].dealBtn;
+  $('vbox').classList.add('on'); try { const p = v.play(); if (p) p.catch(() => {}); } catch (e) {}
+}
+function closeVid() { const v = $('vplay'); try { v.pause(); } catch (e) {} v.removeAttribute('src'); v.load(); $('vbox').classList.remove('on'); }
+
+function renderCats() {
+  const t = T[lang];
+  $('cats').innerHTML = CATS.map((c) => `<button type="button" class="cat" data-c="${c.k}" aria-pressed="${c.k === cat}"><i style="--c:${c.c}">${c.e}</i>${t.catNames[c.k]}</button>`).join('');
+  $('cats').querySelectorAll('.cat').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.c === 'svc') { $('services').scrollIntoView({ behavior: 'smooth' }); return; }
+    cat = b.dataset.c; renderCats(); renderDeals(); $('bons-plans').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+}
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
+  $('b3').href = SHOP + TAG;
+  $('bnPics').innerHTML = MP.slice(0, 3).map((x) => `<img src="${x[2]}" alt="">`).join('');
+  $('tk').innerHTML = [...t.tick, ...t.tick].map((s) => `<span>${s}</span>`).join('');
+  $('fab').href = 'https://wa.me/?text=' + encodeURIComponent(t.shareText + ' ' + PAGE_URL);
+  $('trust').innerHTML = t.trust.map(([e, a, b]) => `<div><span><b>${a}</b>${b}</span></div>`).join('');
+  $('svcs').innerHTML = t.svc.map(([n, d, p, u], i) => `<article class="svc" style="--c:${SVC_C[i][0]};--bgc:${SVC_C[i][1]}"><div class="ic">${SVC_IC[i]}</div><h3>${n}</h3><p>${d}</p><div class="pr"><small>${t.from}</small>${p}<small>${u}</small></div><a class="buy" href="${LINKS[i]}" target="_blank" rel="noopener">${t.buy}</a></article>`).join('');
+  $('steps').innerHTML = t.steps.map(([a, b], i) => `<div class="step"><div class="n">${i + 1}</div><div><h3>${a}</h3><p>${b}</p></div></div>`).join('');
+  $('faqList').innerHTML = t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  const u = encodeURIComponent(PAGE_URL), tx = encodeURIComponent(t.shareText + ' ' + PAGE_URL);
+  $('shareRow').innerHTML = `<a class="wa" href="https://wa.me/?text=${tx}" target="_blank" rel="noopener">WhatsApp</a><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a><a class="x" href="https://twitter.com/intent/tweet?text=${tx}" target="_blank" rel="noopener">X</a><a class="tg" href="https://t.me/share/url?url=${u}&text=${encodeURIComponent(t.shareText)}" target="_blank" rel="noopener">Telegram</a><button type="button" id="copyBtn">${t.copy}</button>`;
+  $('copyBtn').addEventListener('click', () => { try { navigator.clipboard.writeText(PAGE_URL).then(() => toast(t.copied), () => toast(PAGE_URL)); } catch (e) { toast(PAGE_URL); } });
+  document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
+}
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); }
+
+document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.l; try { localStorage.setItem('lang', lang); } catch (e) {} render(); }));
+render();
+
+const MODE = [
+];
+const WA = '2250749429923';
+// Rayons de la collection Mode Abidjan (photos dans img/mode/)
+const MCATS = [{"k": "robes", "l": "Robes de soirée", "p": "RB", "g": "femme", "n": 7}, {"k": "brodes", "l": "Ensembles chemise brodée", "p": "EB", "g": "homme", "n": 12}, {"k": "chempant", "l": "Ensembles chemise & pantalon", "p": "CP", "g": "homme", "n": 9}, {"k": "colrond", "l": "Ensembles col rond", "p": "CR", "g": "homme", "n": 5}, {"k": "chemshort", "l": "Ensembles chemise & short", "p": "CS", "g": "homme", "n": 11}, {"k": "poloshort", "l": "Ensembles polo & short", "p": "PS", "g": "homme", "n": 11}, {"k": "teeshort", "l": "Ensembles t-shirt & short", "p": "TS", "g": "homme", "n": 8}, {"k": "surv", "l": "Survêtements", "p": "SV", "g": "homme", "n": 7}, {"k": "jeans", "l": "Jeans", "p": "JN", "g": "homme", "n": 58}, {"k": "pant", "l": "Pantalons", "p": "PT", "g": "homme", "n": 12}, {"k": "shorts", "l": "Shorts en jean", "p": "SJ", "g": "homme", "n": 25}, {"k": "chemises", "l": "Chemises à motifs", "p": "CH", "g": "homme", "n": 9}, {"k": "polos", "l": "Polos", "p": "PL", "g": "homme", "n": 13}, {"k": "polozip", "l": "Polos tricot zippés", "p": "PZ", "g": "homme", "n": 7}, {"k": "tshirts", "l": "T-shirts", "p": "TE", "g": "homme", "n": 57}, {"k": "debardeurs", "l": "Débardeurs", "p": "DB", "g": "homme", "n": 35}, {"k": "pulls", "l": "Pulls", "p": "PU", "g": "homme", "n": 13}, {"k": "vestes", "l": "Vestes & blousons", "p": "VB", "g": "homme", "n": 31}, {"k": "enfants", "l": "Enfants (filles & garçons)", "p": "EN", "g": "enfant", "n": 52}, {"k": "claquettes", "l": "Claquettes", "p": "CL", "g": "chaussures", "n": 12}];
+// Boutiques partenaires validées (ajoutées après accord) : {id, name, ville, pays, desc, logo}
+const SHOPS_EXTRA = [
+];
+// Articles des boutiques partenaires : [idBoutique, rayon, référence, image]
+const SHOP_ITEMS = [
+];
+const SHOPS = [{ id: 'bonheur', name: 'Bonheur Market', kick: 'Boutique officielle', sub: 'Collection Mode Abidjan', logo: 'B', verified: true, place: 'Abidjan · livraison 24–48 h' }]
+  .concat(SHOPS_EXTRA.map((x) => ({ id: x.id, name: x.name, kick: 'BOUTIQUE PARTENAIRE', sub: x.desc || '', logo: (x.logo || x.name || '?').slice(0, 1).toUpperCase(), verified: false, place: [x.ville, x.pays].filter(Boolean).join(' · ') })));
+let curShop = 'bonheur';
+const shopOf = (id) => SHOPS.find((s) => s.id === id) || SHOPS[0];
+const MGROUPS = [['all','✨ Tout'],['femme','👗 Femmes'],['homme','👔 Hommes'],['enfant','🧒 Enfants'],['chaussures','👟 Chaussures']];
+let mGroup = 'all', lbList = [], lbI = 0;
+const absUrl = (p) => { try { return new URL(p, location.href).href; } catch (e) { return p; } };
+const catOf = (k) => MCATS.find((c) => c.k === k) || { l: 'Mode', g: 'homme' };
+const WAI = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8.5c0 3.5 2.6 6.5 6.4 6.6l.9-1.5-1.8-.9-.8.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.8-.9-1.8L9 8.5Z" fill="currentColor"/></svg>';
+const waLink = (msg) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+function priceMsg(it) {
+  const c = catOf(it[0]);
+  return `Bonjour Bonheur Market 👋\nPuis-je avoir le prix svp ?\n\n🏬 Boutique : ${shopOf(it[6] || 'bonheur').name}\n🧾 Article : ${c.l} – réf. ${it[1]}\n📸 Photo : ${absUrl(it[2])}`;
+}
+function allItems(shop) {
+  const id = shop || curShop;
+  if (id !== 'bonheur') return SHOP_ITEMS.filter((x) => x[0] === id).map((x) => [x[1], x[2], x[3], 0, 0, null, id]);
+  const extra = MODE.map((x, i) => ['nv', x.ref || ('NV-' + (i + 1)), x.img, 0, 0, x]);
+  return MP.concat(extra);
+}
+function renderShops() {
+  const cards = SHOPS.map((sh) => {
+    const it = allItems(sh.id); const pics = [it.find((x) => x[0] === 'robes'), it.find((x) => x[0] === 'brodes'), it.find((x) => x[0] === 'enfants')].filter(Boolean);
+    const cv = (pics.length ? pics : it.slice(0, 3)).map((x) => `<img src="${esc(x[2])}" alt="" loading="lazy">`).join('');
+    return `<button type="button" class="shop" data-s="${esc(sh.id)}"><div class="cv">${cv}</div><div class="bd"><span class="lg">${esc(sh.logo)}</span><div><h3>${esc(sh.name)}${sh.verified ? '<span class="vf">Officielle</span>' : ''}</h3><div class="mt">${esc(sh.place)}</div></div></div><span class="go">Visiter la boutique →</span></button>`;
+  }).join('');
+  $('shopGrid').innerHTML = cards + `<button type="button" class="shop new" id="newShopBtn"><span class="pl">+</span><h3>Créez votre boutique</h3><p>Vous vendez des vêtements, chaussures, beauté, maison… ? Ouvrez votre boutique sur Bonheur Market, où que vous soyez dans le monde.</p><span class="go">+ Créer ma boutique</span></button>`;
+  $('shopGrid').querySelectorAll('.shop[data-s]').forEach((b) => b.addEventListener('click', () => { curShop = b.dataset.s; mGroup = 'all'; renderMode(); $('mode').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $('newShopBtn').addEventListener('click', openNewShop);
+}
+function openNewShop() { $('newShop').classList.add('on'); setTimeout(() => { try { $('nsF').boutique.focus(); } catch (e) {} }, 60); }
+function renderMode() {
+  const items = allItems(); const sh = shopOf(curShop);
+  $('mLogo').textContent = sh.logo; $('mKick').textContent = sh.kick; $('mTitle').textContent = sh.name; $('mSub').textContent = sh.sub;
+  const present = new Set(items.map((x) => x[0]));
+  const cats = MCATS.map((c) => Object.assign({}, c, { n: items.filter((x) => x[0] === c.k).length })).filter((c) => present.has(c.k)).concat(curShop === 'bonheur' && MODE.length ? [{ k: 'nv', l: 'Nouveautés vendeurs', g: 'all', n: MODE.length }] : []);
+  const shown = cats.filter((c) => mGroup === 'all' || c.g === mGroup || c.g === 'all');
+  $('mCount').innerHTML = `<span>Prix sur WhatsApp</span><span>Paiement à la livraison</span><span>Livraison 24–48 h</span>`;
+  $('mStack').innerHTML = (curShop === 'bonheur' ? [MP.find((x) => x[0] === 'robes'), MP.find((x) => x[0] === 'brodes'), MP.find((x) => x[0] === 'enfants')] : items.slice(0, 3)).filter(Boolean).map((x) => `<img src="${x[2]}" alt="">`).join('');
+  $('mGroups').innerHTML = MGROUPS.map(([k, l]) => `<button type="button" data-g="${k}" aria-pressed="${k === mGroup}">${l}</button>`).join('');
+  $('mGroups').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { mGroup = b.dataset.g; renderMode(); $('mode').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $('mCats').innerHTML = shown.map((c) => `<a href="#mc-${c.k}">${esc(c.l)}<small>${c.n}</small></a>`).join('');
+  $('mBody').innerHTML = shown.map((c) => {
+    const list = items.filter((x) => x[0] === c.k);
+    return `<div class="mcat" id="mc-${c.k}"><h3>${esc(c.l)}<i>${list.length}</i></h3><div class="mgrid4">` + list.map((x) => {
+      const n = items.indexOf(x);
+      return `<article class="mp"><button type="button" class="ph" data-n="${n}" aria-label="Agrandir ${esc(c.l)} ${esc(x[1])}"><img src="${esc(x[2])}" alt="${esc(c.l)} réf. ${esc(x[1])}" loading="lazy" decoding="async"${x[3] ? ` width="${x[3]}" height="${x[4]}"` : ''}><span class="rf">${esc(x[1])}</span><span class="zm">🔍</span></button>
+        <div class="bt">${selBtn(x, n)}<a class="bp" href="${waLink(priceMsg(x))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" data-n="${n}">Acheter</button></div></article>`;
+    }).join('') + '</div></div>';
+  }).join('');
+  lbList = items;
+  $('mBody').querySelectorAll('.ph').forEach((b) => b.addEventListener('click', () => openLb(+b.dataset.n)));
+  $('mBody').querySelectorAll('.bb').forEach((b) => b.addEventListener('click', () => openOrd(+b.dataset.n)));
+}
+function openLb(n) {
+  lbI = (n + lbList.length) % lbList.length; const it = lbList[lbI], c = catOf(it[0]);
+  $('lbImg').src = it[2]; $('lbImg').alt = c.l + ' réf. ' + it[1];
+  $('lbT').textContent = c.l; $('lbR').textContent = 'Réf. ' + it[1];
+  $('lbB').innerHTML = selBtn(it, lbI) + `<a class="bp" href="${waLink(priceMsg(it))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" id="lbBuy">Acheter</button>`;
+  $('lbBuy').addEventListener('click', () => { closeLb(); openOrd(lbI); });
+  $('lbx').classList.add('on');
+}
+function closeLb() { $('lbx').classList.remove('on'); }
+let ordIt = null;
+function openOrd(n) {
+  ordIt = lbList[n]; const c = catOf(ordIt[0]);
+  $('ordImg').src = ordIt[2]; $('ordD').textContent = c.l + ' · réf. ' + ordIt[1];
+  $('ord').classList.add('on');
+  setTimeout(() => { try { $('ordF').taille.focus(); } catch (e) {} }, 60);
+}
+function closeOrd() { $('ord').classList.remove('on'); }
+$('ordF').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!ordIt) return;
+  const f = $('ordF'), c = catOf(ordIt[0]), v = (k) => (f[k].value || '').trim();
+  const lines = [
+    'Bonjour Bonheur Market 👋',
+    'Je veux ACHETER cet article :', '',
+    `🏬 Boutique : ${shopOf(ordIt[6] || 'bonheur').name}`,
+    `🗂️ Catégorie : ${c.l}`,
+    `🧾 Référence : ${ordIt[1]}`,
+    `📸 Photo : ${absUrl(ordIt[2])}`,
+    v('prix') ? `💰 Prix convenu : ${v('prix')}` : null,
+    `📏 Taille / pointure : ${v('taille') || 'à préciser'}`,
+    v('couleur') ? `🎨 Couleur : ${v('couleur')}` : null,
+    `🔢 Quantité : ${v('qte') || '1'}`,
+    v('nom') ? `👤 Nom : ${v('nom')}` : null,
+    `📍 Commune de livraison : ${v('commune') || 'à préciser'}`, '',
+    'Merci de confirmer la commande et les frais de livraison 🙏',
+  ].filter((x) => x !== null);
+  const a = document.createElement('a'); a.href = waLink(lines.join('\n')); a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  closeOrd();
+});
+$('lbX').addEventListener('click', closeLb);
+$('lbP').addEventListener('click', () => openLb(lbI - 1));
+$('lbN').addEventListener('click', () => openLb(lbI + 1));
+$('lbx').addEventListener('click', (e) => { if (e.target.id === 'lbx') closeLb(); });
+$('ordX').addEventListener('click', closeOrd);
+$('ord').addEventListener('click', (e) => { if (e.target.id === 'ord') closeOrd(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLb(); closeOrd(); $('newShop').classList.remove('on'); } if ($('lbx').classList.contains('on')) { if (e.key === 'ArrowLeft') openLb(lbI - 1); if (e.key === 'ArrowRight') openLb(lbI + 1); } });
+$('mBack').hidden = false;
+$('mBack').addEventListener('click', () => $('boutiques').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+$('nsX').addEventListener('click', () => $('newShop').classList.remove('on'));
+$('newShop').addEventListener('click', (e) => { if (e.target.id === 'newShop') $('newShop').classList.remove('on'); });
+$('nsF').addEventListener('submit', (e) => {
+  e.preventDefault(); const f = $('nsF'), v = (k) => (f[k].value || '').trim();
+  const cats = [...f.querySelectorAll('input[name=cat]:checked')].map((x) => x.value).join(', ');
+  const lines = ['Bonjour Bonheur Market 👋', 'Je souhaite CRÉER MA BOUTIQUE sur votre site :', '',
+    `🏪 Boutique : ${v('boutique')}`, `👤 Responsable : ${v('nom')}`, `📱 WhatsApp : ${v('wa')}`, `📍 Ville / pays : ${v('ville')}, ${v('pays')}`,
+    cats ? `🗂️ Je vends : ${cats}` : null, v('nb') ? `🔢 Nombre d’articles : ${v('nb')}` : null, v('liv') ? `🚚 Livraison : ${v('liv')}` : null,
+    v('desc') ? `📝 Présentation : ${v('desc')}` : null, '', '✅ Je certifie vendre des articles légaux et avoir le droit d’utiliser mes photos.',
+    'Je vous envoie maintenant les photos de mes articles dans cette conversation.'].filter((x) => x !== null);
+  const a = document.createElement('a'); a.href = waLink(lines.join('\n')); a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove(); $('newShop').classList.remove('on'); toast('Demande prête dans WhatsApp ✓');
+});
+renderShops();
+// ===== Panier =====
+let CART = [];
+try { CART = JSON.parse(localStorage.getItem('bm_cart') || '[]'); if (!Array.isArray(CART)) CART = []; } catch (e) { CART = []; }
+const cKey = (it) => (it[6] || 'bonheur') + '|' + it[1];
+const inCart = (it) => CART.some((x) => x.k === cKey(it));
+function saveCart() { try { localStorage.setItem('bm_cart', JSON.stringify(CART)); } catch (e) {} }
+function toggleCart(it) {
+  const k = cKey(it);
+  if (inCart(it)) { CART = CART.filter((x) => x.k !== k); toast('Retiré du panier'); }
+  else { CART.push({ k, s: it[6] || 'bonheur', c: catOf(it[0]).l, r: it[1], i: it[2], q: 1 }); toast('Ajouté au panier ✓'); bump(); }
+  saveCart(); paintCart();
+}
+function bump() { const f = $('cFab'); f.classList.remove('bump'); void f.offsetWidth; f.classList.add('bump'); }
+function selBtn(it, n) { const on = inCart(it); return `<button type="button" class="bs${on ? ' on' : ''}" data-n="${n}" aria-pressed="${on}">${on ? '✓ Sélectionné' : 'Sélectionner'}</button>`; }
+function paintCart() {
+  const n = CART.reduce((a, x) => a + x.q, 0);
+  $('cFabN').textContent = n; $('cFab').classList.toggle('has', n > 0);
+  const hb = document.getElementById('hdrCartN'); if (hb) { hb.textContent = n; hb.parentNode.classList.toggle('has', n > 0); }
+  $('cSub').textContent = n + (n > 1 ? ' articles' : ' article');
+  $('cList').innerHTML = CART.length ? CART.map((x, i) => `<div class="cit"><img src="${esc(x.i)}" alt=""><div class="cin"><b>${esc(x.c)}</b><span>Réf. ${esc(x.r)} · ${esc(shopOf(x.s).name)}</span><div class="cq"><button type="button" data-a="-" data-i="${i}" aria-label="Moins">−</button><output>${x.q}</output><button type="button" data-a="+" data-i="${i}" aria-label="Plus">+</button></div></div><button type="button" class="crm" data-a="x" data-i="${i}" aria-label="Retirer">×</button></div>`).join('')
+    : '<div class="cemp"><span class="bag"></span><b>Votre panier est vide</b><p>Touchez « Sélectionner » sous un article pour l’ajouter ici.</p></div>';
+  $('cF').hidden = !CART.length;
+  document.querySelectorAll('.bs').forEach((b) => { const it = lbList[+b.dataset.n]; if (!it) return; const on = inCart(it); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Sélectionné' : 'Sélectionner'; });
+}
+$('cList').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b) return; const i = +b.dataset.i, x = CART[i]; if (!x) return;
+  if (b.dataset.a === '+') x.q = Math.min(99, x.q + 1); else if (b.dataset.a === '-') x.q = Math.max(1, x.q - 1); else CART.splice(i, 1);
+  saveCart(); paintCart();
+});
+function cartLines() { return CART.map((x, i) => `${i + 1}) ${x.c} – réf. ${x.r} × ${x.q}${x.s !== 'bonheur' ? ' (' + shopOf(x.s).name + ')' : ''}\n   📸 ${absUrl(x.i)}`); }
+function sendWa(msg) { const a = document.createElement('a'); a.href = waLink(msg); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+$('cPrice').addEventListener('click', () => { if (!CART.length) return; sendWa(['Bonjour Bonheur Market 👋', 'Puis-je avoir le prix de ces articles svp ?', '', ...cartLines()].join('\n')); });
+$('cF').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!CART.length) return; const f = $('cF'), v = (k) => (f[k].value || '').trim();
+  const n = CART.reduce((a, x) => a + x.q, 0);
+  sendWa(['Bonjour Bonheur Market 👋', `🛒 COMMANDE PANIER (${n} article${n > 1 ? 's' : ''}) :`, '', ...cartLines(), '', `👤 Nom : ${v('nom')}`, `📍 Ville / commune : ${v('ville')}`, v('note') ? `📝 Précisions : ${v('note')}` : null, '', 'Merci de me confirmer le total et la livraison.'].filter((x) => x !== null).join('\n'));
+  toast('Commande prête dans WhatsApp ✓');
+});
+$('cClr').addEventListener('click', () => { CART = []; saveCart(); paintCart(); });
+const openCart = () => { paintCart(); $('cart').classList.add('on'); };
+const closeCart = () => $('cart').classList.remove('on');
+$('cFab').addEventListener('click', openCart);
+$('cX').addEventListener('click', closeCart);
+$('cart').addEventListener('click', (e) => { if (e.target.id === 'cart') closeCart(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('.bs'); if (!b) return; const it = lbList[+b.dataset.n]; if (it) toggleCart(it); });
+
+paintCart();
+(function hdr() { const h = document.querySelector('.top'); const set = () => document.documentElement.style.setProperty('--hdr', (h ? h.offsetHeight : 100) + 'px'); set(); addEventListener('resize', set); })();
+renderMode();
+
+var vio = null;
+function watchVids() {
+  const vids = document.querySelectorAll('video.pv');
+  if (!('IntersectionObserver' in window)) { vids.forEach((v) => { v.src = v.dataset.src; v.play().catch(() => {}); }); return; }
+  if (vio) vio.disconnect();
+  vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); } else { try { v.pause(); } catch (er) {} } }), { threshold: 0.35 });
+  vids.forEach((v) => vio.observe(v));
+}
+addEventListener('scroll', () => { const h = document.documentElement; $('prog').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; }, { passive: true });
+if ('IntersectionObserver' in window) {
+  const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.sec, .banners, .trust, .share').forEach((el) => { el.classList.add('rv'); ro.observe(el); });
+}
+</script>
+</body>
+</html>
+
+</body></html>
