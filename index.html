@@ -647,27 +647,593 @@ footer{color:var(--taupe);text-align:center;letter-spacing:.04em}
 @media (max-width:700px){.h2bg{height:clamp(230px,36vh,320px)}.h2bg figure{flex-basis:28vw!important}.h2bg figure.c{flex-basis:34vw!important}}
 .bp{letter-spacing:.06em!important;gap:5px!important}
 .h2bg{overflow:hidden}
+/* bouton retour */
+.backb{position:fixed;left:14px;top:calc(84px + env(safe-area-inset-top,0px));z-index:46;display:flex;align-items:center;gap:6px;padding:9px 14px 9px 10px;border:1px solid var(--ln);background:rgba(255,253,248,.95);backdrop-filter:blur(8px);color:var(--ink);font:700 11px "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px -16px rgba(20,18,16,.6);opacity:0;pointer-events:none;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.backb.on{opacity:1;pointer-events:auto;transform:none}
+.backb svg{width:16px;height:16px}
+.backb:hover{background:var(--ink);color:var(--goldl)}
+/* voitures */
+.car-wrap{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--ln);background:var(--paper)}
+@media (min-width:900px){.car-wrap{grid-template-columns:1fr 1.25fr}}
+.car-hero{background:linear-gradient(160deg,#141210,#2A241D);color:#EFE7D6;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.car-hero::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border:1px solid rgba(217,191,140,.3);border-radius:50%}
+.car-hero h3{margin:14px 0 18px;font-size:clamp(30px,4vw,44px);line-height:1.05;color:#fff}
+.car-hero h3 em{color:var(--goldl);font-style:italic}
+.car-pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#D9D0BE}
+.car-pts li{padding-left:22px;position:relative}.car-pts li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:1px;background:var(--gold)}
+.car-panel{padding:clamp(18px,3vw,32px)}
+.car-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--ln);margin-bottom:16px}
+.car-tabs button{border:0;background:none;padding:12px 14px;font:700 11px "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.car-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.car-f{display:flex;flex-direction:column;gap:10px}
+.car-f label{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);min-width:0}
+.car-f input,.car-f select{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;padding:11px 12px;border:1px solid var(--ln);border-radius:0;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;min-width:0}
+.car-f small{color:var(--taupe);font-size:12.5px}
+.car-f [hidden]{display:none!important}
+/* vivriers */
+.viv-cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.viv-cats button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--paper);padding:10px 14px;font:700 12px "Manrope",sans-serif;color:var(--ink);cursor:pointer}
+.viv-cats button span{font-size:18px}
+.viv-cats button[aria-pressed="true"]{background:var(--ink);color:var(--goldl);border-color:var(--ink)}
+.viv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.viv{background:var(--paper);border:1px solid var(--ln);padding:16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;transition:border-color .2s,box-shadow .2s}
+.viv.on{border-color:var(--gold);box-shadow:0 16px 30px -24px rgba(20,18,16,.6)}
+.viv .vi{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 30% 30%,#FFF8E6,#EFE3C6);margin-bottom:6px}
+.viv b{font-family:"Playfair",serif;font-weight:500;font-size:17px}
+.viv span{font-size:11px;color:var(--taupe);letter-spacing:.04em}
+.viv .cq{display:flex;align-items:center;gap:10px;margin-top:8px}
+.viv .cq button{width:30px;height:30px;border:1px solid var(--ln);background:#fff;font-weight:700;cursor:pointer}
+.viv .cq output{min-width:20px;font-weight:800}
+.viv-bar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--ink);color:var(--goldl);z-index:5}
+@media (min-width:900px){.viv-bar{bottom:16px}}
+.viv-bar .ord-go{background:var(--gold)!important;color:#fff!important;padding:11px 16px}
+.viv-bar[hidden]{display:none!important}
+@media (max-width:899px){.backb{top:auto;bottom:calc(140px + env(safe-area-inset-bottom,0px));left:14px;padding:10px;border-radius:50%}.backb span{display:none}}
 
+/* ===== Orange · Blanc · Vert — orange dominant, finition luxe ===== */
+:root{--or:#E8650A;--or2:#FF8A1F;--or3:#B84A00;--orl:#FFE6CF;--gr:#0F7A46;--gr2:#19A35F;--wh:#FFFFFF;--ink:#24140A;--gold:#E8650A;--goldl:#FFD3A6;--ivory:#FFF8F1;--paper:#FFFFFF;--ln:#F3DCC6;--taupe:#7A5A45;--bg:#FFF8F1}
+body{background:#FFF8F1!important}
+.top{background:linear-gradient(90deg,#B84A00,#E8650A 55%,#FF8A1F)!important;border-bottom:0!important;box-shadow:0 10px 30px -18px rgba(184,74,0,.8)!important}
+.top .logo,.top .logo>span:last-child{color:#fff!important}
+.logo .mk{background:#fff!important;color:var(--or)!important;border:2px solid #fff!important}
+.logo small{color:#FFE6CF!important}
+.nav a{color:#fff!important}.nav a:hover{color:#FFE6CF!important}
+.lang{border-color:rgba(255,255,255,.5)!important}.lang button{color:#FFE6CF!important}.lang button[aria-pressed="true"]{background:#fff!important;color:var(--or)!important}
+.hcart{border-color:rgba(255,255,255,.6)!important;color:#fff!important}.hcart i{background:var(--gr)!important}
+.ticker{background:var(--gr)!important;color:#fff!important}
+.prog{background:var(--gr2)!important}
+/* héros */
+.hero2{background:radial-gradient(70% 60% at 50% 35%,#FFFFFF 0%,#FFF1E3 55%,#FFDDBC 100%)!important}
+.hero2::before{background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(232,101,10,.12) 119px 120px)!important}
+.h2k{color:var(--gr)!important}
+.hero2 h1{color:var(--ink)!important}
+.hero2 h1 em{background:linear-gradient(100deg,#B84A00 0%,#E8650A 35%,#FFB25C 50%,#E8650A 65%,#B84A00 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.h2line::before,.h2line::after{background:var(--or)!important}.h2line i{border-color:var(--gr)!important}
+.h2bg figure{border-color:rgba(232,101,10,.6)!important}
+.h2bg::after{background:linear-gradient(180deg,transparent 55%,#FFF8F1 100%)!important}
+.h2g{background:linear-gradient(135deg,#FF8A1F,#E8650A)!important;color:#fff!important;box-shadow:0 14px 30px -14px rgba(232,101,10,.9)}
+.h2g:hover{background:var(--gr)!important}
+.h2o{border-color:var(--gr)!important;color:var(--gr)!important;background:#fff!important}
+.h2o:hover{background:var(--gr)!important;color:#fff!important}
+.h2st li{color:var(--or3)!important}.h2st li+li{border-left-color:var(--or)!important}
+.sh>div::before{background:var(--or)!important}
+.trust{border-color:var(--ln)!important;background:#fff}
+/* boutique & cartes */
+.mhero{background:radial-gradient(120% 140% at 0% 0%,#FF8A1F 0%,#E8650A 45%,#B84A00 100%)!important}
+.mhero h2,.mh-sub{color:#fff!important}.mh-k{color:#FFE6CF!important}#mDesc{color:#FFE6CF!important}
+.mh-n span{border-color:rgba(255,255,255,.55)!important;color:#fff!important}
+.mh-logo{border-color:#fff!important;color:#fff!important}
+.mh-stack img{border-color:#fff!important}
+.shop .lg,.shop .go{background:var(--or)!important;color:#fff!important}
+.shop .vf{color:var(--gr)!important;border-color:var(--gr)!important}
+.shop.new{border-color:var(--or)!important}.shop.new .pl{border-color:var(--or)!important;color:var(--or)!important}
+#mGroups button[aria-pressed="true"]{color:var(--or)!important;border-bottom-color:var(--or)!important}
+.mcat h3::after{background:linear-gradient(90deg,var(--or),var(--gr2),transparent)!important}
+.mp{border-color:#F6E3D2!important}
+.bb{background:var(--or)!important;border-color:var(--or)!important;color:#fff!important}
+.bb:hover{background:var(--or3)!important}
+.bp{border-color:var(--gr)!important;color:var(--gr)!important}.bp:hover{background:var(--gr)!important;color:#fff!important}
+.bs{border-color:var(--or)!important;color:var(--or3)!important;background:#fff!important}
+.bs.on{background:var(--gr)!important;border-color:var(--gr)!important;color:#fff!important}
+.ord-go{background:linear-gradient(135deg,#FF8A1F,#E8650A)!important;color:#fff!important}
+.cfab{background:var(--or)!important;color:#fff!important}.cfab i{background:var(--gr)!important;color:#fff!important}
+.tabbar a.on,.tabbar a[aria-current]{color:var(--or)!important}
+.fab{background:var(--gr)!important;color:#fff!important}
+.share{background:linear-gradient(120deg,#B84A00,#E8650A 60%,#FF8A1F)!important}
+.toast{background:var(--gr)!important;color:#fff!important}
+.backb:hover{background:var(--or)!important;color:#fff!important}
+
+/* ===== En-têtes centrés des pôles ===== */
+.bx-head{text-align:center;display:flex;flex-direction:column;align-items:center;padding:clamp(34px,6vw,64px) 18px clamp(26px,4vw,40px);margin:0 0 22px;position:relative;overflow:hidden;background:radial-gradient(80% 90% at 50% 0%,#FFFFFF 0%,#FFF1E3 60%,#FFE2C6 100%);border:1px solid var(--ln)}
+.bx-head::before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,101,10,.28);pointer-events:none}
+.bx-k{font:800 10.5px "Manrope",sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gr)}
+.bx-t{margin:14px 0 0!important;font-family:"Playfair",Georgia,serif!important;font-weight:400!important;font-size:clamp(40px,8vw,84px)!important;line-height:.95;color:var(--ink)!important;display:block!important}
+.bx-t em{font-style:italic;font-weight:500;background:linear-gradient(100deg,#B84A00,#E8650A 40%,#FFB25C 55%,#E8650A 70%,#B84A00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bx-t b{font:800 .32em "Manrope",sans-serif;letter-spacing:.2em;vertical-align:.9em;margin-left:.3em;color:#fff;background:var(--gr);padding:.25em .5em}
+.bx-p{max-width:62ch;margin:0;font-size:clamp(15px,1.9vw,17.5px);line-height:1.7;color:#4A3426}
+.bx-p strong{color:var(--or3)}
+.bx-pts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0;padding:0}
+.bx-pts li{font:800 10.5px "Manrope",sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;background:#fff;border:1px solid var(--ln);color:var(--or3)}
+.bx-pts li::before{content:"●";color:var(--gr2);margin-right:7px}
+.bx-head.dark{background:radial-gradient(90% 100% at 50% 0%,#3A2414 0%,#1E120A 70%);border-color:#3a2414}
+.bx-head.dark::before{border-color:rgba(255,138,31,.4)}
+.bx-head.dark .bx-t{color:#fff!important}.bx-head.dark .bx-p{color:#F1DCC8}.bx-head.dark .bx-k{color:#FFB25C}
+.credits{font-size:10.5px;color:#A08672;text-align:center;margin:14px auto 0;max-width:90ch;line-height:1.5}
+
+/* ===== Vivriers : cartes 3D ===== */
+.vivx .viv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;perspective:1100px}
+.vcard{background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:0 18px 30px -26px rgba(120,50,0,.55)}
+.vcard:hover{transform:translateY(-6px) rotateX(6deg) rotateY(-4deg);box-shadow:0 34px 46px -28px rgba(184,74,0,.65)}
+.vcard.on{border-color:var(--gr);box-shadow:0 0 0 2px var(--gr),0 26px 40px -28px rgba(15,122,70,.7)}
+.v3{position:relative;aspect-ratio:1;overflow:hidden;background:#FFF1E3}
+.v3 img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1s}
+.vcard:hover .v3 img{transform:scale(1.09)}
+.v3::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35) 0%,transparent 35%,transparent 70%,rgba(60,25,0,.28) 100%);pointer-events:none}
+.vcard .vb{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;flex:1}
+.vcard h3{margin:0;font-size:17px!important;line-height:1.15}
+.vcard .vb>span{font-size:11px;color:var(--taupe);letter-spacing:.04em}
+.vopt{display:flex;gap:6px}.vopt button{border:1px solid var(--ln);background:#fff;padding:5px 10px;font:700 11px "Manrope",sans-serif;cursor:pointer}
+.vopt button[aria-pressed="true"]{background:var(--gr);border-color:var(--gr);color:#fff}
+.vcard .cq{display:flex;align-items:center;gap:10px}.vcard .cq button{width:30px;height:30px;border:1px solid var(--ln);background:#fff;font-weight:800;cursor:pointer}.vcard .cq output{min-width:18px;font-weight:800}
+.vsel{margin-top:auto;width:100%;border:1px solid var(--or);background:#fff;color:var(--or3);padding:10px 6px;font:800 10.5px "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.vsel.on{background:var(--gr);border-color:var(--gr);color:#fff}
+.viv-bar{position:sticky!important;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:6;margin-top:18px;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;background:linear-gradient(90deg,#B84A00,#E8650A);box-shadow:0 18px 40px -20px rgba(120,50,0,.9)}
+@media (min-width:900px){.viv-bar{bottom:14px}}
+.vb-cart{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;padding:10px 12px;font:800 11px "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.vb-cart .i{width:18px;height:18px}.vb-cart i{font-style:normal;background:var(--gr);min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;letter-spacing:0}
+.vb-acts{display:flex;flex-wrap:wrap;gap:8px;flex:1;justify-content:flex-end}
+.vb-b{border:1px solid #fff;background:#fff;color:var(--or3);padding:10px 12px;font:800 10.5px "Manrope",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.vb-go{background:var(--gr);border-color:var(--gr);color:#fff}
+@media (max-width:560px){.vb-acts{justify-content:stretch}.vb-b{flex:1 1 30%;padding:10px 6px;font-size:9.5px}}
+.viv-list{margin-top:10px;background:#fff;border:1px solid var(--ln);padding:12px}
+.viv-list h4{margin:0 0 8px;font-family:"Playfair",serif;font-weight:500;font-size:20px}
+.vl{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #F6E8DA}
+.vl img{width:44px;height:44px;object-fit:cover}.vl b{flex:1;font-size:14px}.vl span{font-weight:800;color:var(--or3)}
+.vl button{border:0;background:none;font-size:20px;cursor:pointer;color:#A08672}
+/* ===== Bonheur Motor ===== */
+.mt-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.mt-b{border:1px solid var(--or2);background:linear-gradient(135deg,#FF8A1F,#E8650A);color:#fff;padding:14px 24px;font:800 11.5px "Manrope",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -16px rgba(255,138,31,.9)}
+.mt-b.alt{background:transparent;color:#fff;border-color:#fff}
+.mt-cta.sm{margin-top:10px}.mt-cta.sm .mt-b{padding:10px 12px;font-size:10px}.mt-cta.sm .mt-b.alt{color:var(--or3);border-color:var(--or)}
+.veh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.veh{background:#fff;border:1px solid var(--ln)}.veh .v3{aspect-ratio:4/3}.veh .vb{padding:14px;text-align:center}
+.veh h3{margin:0;font-size:20px!important}.veh .vb>span{font-size:12px;color:var(--taupe)}
+.veh-empty{grid-column:1/-1;text-align:center;padding:26px 16px;border:1px dashed var(--or);background:#fff;display:flex;flex-direction:column;gap:6px}
+.veh-empty b{font-family:"Playfair",serif;font-weight:500;font-size:22px}.veh-empty span{color:var(--taupe)}
+/* ===== Bonheur Livraison ===== */
+.liv-gal{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+@media (min-width:800px){.liv-gal{grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr}.liv-gal .lg-a{grid-row:1/3}}
+.liv-gal figure{margin:0;position:relative;overflow:hidden;min-height:220px;box-shadow:0 24px 40px -30px rgba(80,30,0,.8)}
+.liv-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.liv-gal figure:hover img{transform:scale(1.05)}
+.liv-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(30,12,0,.82));color:#fff;font:800 11px "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.liv-gal figcaption::before{content:"";display:inline-block;width:18px;height:2px;background:var(--or2);vertical-align:middle;margin-right:8px}
+.livx .d3-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.livx .st3{background:#fff!important;border:1px solid var(--ln)!important;border-top:3px solid var(--or)!important;padding:16px!important;display:flex;flex-direction:column;gap:6px}
+.livx .st3:nth-child(even){border-top-color:var(--gr)!important}
+.livx .st3 b{font-family:"Playfair",serif;font-weight:500;font-size:18px}
+.livx .st3 span{font-size:13.5px;color:#5A4232}
+@media (max-width:899px){
+ .viv-bar{bottom:calc(126px + env(safe-area-inset-bottom,0px));padding:6px;gap:5px;flex-wrap:nowrap}
+ .vb-cart{padding:8px;font-size:0;gap:4px}.vb-cart span{display:none}
+ .vb-acts{flex-wrap:nowrap;gap:5px}
+ .vb-b{flex:1 1 0;padding:9px 4px;font-size:9px;letter-spacing:.04em;line-height:1.2}
+ .backb{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:900px){.viv-bar{margin-right:110px}}
+@media (max-width:899px){.vb-cart i{font-size:11px}}
+/* ===== vivriers v2 : catégories + panier intégré ===== */
+.viv-cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:6px 0 4px;scrollbar-width:none;scroll-margin-top:80px}
+.viv-cats::-webkit-scrollbar{display:none}
+.viv-cats button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:#fff;color:var(--ink);font:700 13px/1 Manrope,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.viv-cats button[aria-pressed="true"]{background:linear-gradient(135deg,var(--or2),var(--or));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(232,101,10,.3)}
+.viv-cat{margin:14px 0 22px}
+.vc-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:"Playfair",serif;font-weight:500;font-size:24px;color:var(--ink)}
+.vc-h span{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#FFF3E8;font-size:19px}
+.vc-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--or),transparent)}
+.vivx .viv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.v-ph{display:grid;place-items:center;width:100%;height:100%;font-size:54px;background:radial-gradient(circle at 35% 30%,#fff,#FFE9D6 60%,#F8D2B0)}
+.viv-panel{margin-top:12px;background:#fff;border:1px solid var(--ln);border-top:4px solid var(--or);box-shadow:0 18px 40px rgba(36,20,10,.10);display:grid;gap:0}
+@media (min-width:900px){.viv-panel{grid-template-columns:1.1fr 1fr}}
+.vp-list{padding:14px 16px}
+.vp-list h4{margin:0 0 8px;font-family:"Playfair",serif;font-weight:500;font-size:21px}
+.vp-empty{color:var(--taupe);margin:4px 0}
+.vl .v-ph{width:44px;height:44px;font-size:22px;flex:none}
+.vl b small{display:block;font-weight:500;color:var(--taupe);font-size:11.5px}
+.vl .q{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:999px;overflow:hidden}
+.vl .q button{width:30px;height:30px;font-size:17px;color:var(--or3)}.vl .q i{font-style:normal;min-width:22px;text-align:center;font-weight:800}
+.vp-form{padding:14px 16px;background:linear-gradient(180deg,#FFF8F1,#fff);display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--ln)}
+.vp-form label{display:flex;flex-direction:column;gap:4px;font:700 12.5px Manrope,sans-serif;color:var(--ink)}
+.vp-form input{font:500 15px Manrope,sans-serif;padding:11px 12px;border:1px solid #EBCFB4;background:#fff;border-radius:10px;outline:none}
+.vp-form input:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(232,101,10,.15)}
+.vp-bud input{font-size:18px;font-weight:800;color:var(--or3)}
+.vp-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.vp-2{grid-template-columns:1fr}}
+.vp-msg{margin:0;color:#B42318;font-weight:700;font-size:13px;min-height:0}
+.vp-msg:empty{display:none}
+.vp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.vp-acts .vb-b{flex:1 1 auto}
+.vp-acts .vb-b:not(.vb-go){background:#fff;color:var(--or3);border:1px solid var(--or)}
+/* ===== Motor v2 ===== */
+.veh-n{text-align:center;color:var(--taupe);font-size:13px;margin:-4px 0 12px}
+.veh .vgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:#111}
+.veh .vgal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.veh .vb{display:flex;flex-direction:column;gap:6px;align-items:center}
+.veh .vof{font-weight:800;color:var(--gr)!important;font-size:12px!important;text-transform:uppercase;letter-spacing:.08em}
+.veh.on{outline:3px solid var(--gr);outline-offset:-3px}
+.veh.hid{opacity:.5}
+.veh-add{grid-column:1/-1;background:#fff;border:2px dashed var(--or);padding:16px;display:flex;flex-direction:column;gap:10px}
+.veh-add h4{margin:0;font-family:"Playfair",serif;font-weight:500;font-size:20px}
+/* ===== Article vendu / administratrice ===== */
+.mp.sold .ph img{filter:grayscale(.85) brightness(.85)}
+.mp.sold .ph::after{content:"VENDU";position:absolute;inset:auto 0 42%;text-align:center;font:800 18px/1 Manrope,sans-serif;letter-spacing:.3em;color:#fff;background:rgba(184,74,0,.88);padding:9px 0;transform:rotate(-8deg)}
+.mp .ph{position:relative}
+.vendu{display:block;text-align:center;font-weight:800;color:#8A6B55;background:#F6EEE6;padding:9px;border-radius:999px;font-size:13px}
+.adm-sold,.adm-b{border:1px dashed var(--or3);background:#FFF3E8;color:var(--or3);font:800 12px Manrope,sans-serif;padding:7px 10px;border-radius:999px;cursor:pointer}
+.adm-sold{width:100%;margin-top:4px}
+.adm-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+/* ===== Espace vendeur ===== */
+.acct-btn{position:fixed;left:12px;bottom:84px;z-index:60;display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 14px;font:800 12.5px Manrope,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:pointer}
+.acct-btn svg{width:18px;height:18px}
+@media (min-width:900px){.acct-btn{bottom:22px}}
+.acct-in{max-width:620px;max-height:90vh;overflow:auto}
+.acct h3{font-family:"Playfair",serif;font-weight:500;font-size:26px;margin:0 0 6px}
+.acct h4{margin:0 0 8px;font-size:16px}.acct h4 small{font-weight:600;color:var(--gr);font-size:12px;margin-left:6px}
+.ac-s{color:var(--taupe);font-size:13.5px;margin:0 0 10px}
+.ac-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ac-alt{border:1px solid var(--or);background:#fff;color:var(--or3);font:800 13px Manrope,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer}
+.ac-msg{margin:6px 0 0;font-weight:700;font-size:13px;color:var(--or3)}.ac-msg:empty{display:none}
+.ac-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ac-box{border:1px solid var(--ln);padding:12px;margin:10px 0;background:#fff}
+.ac-ul{margin:0;padding-left:18px;font-size:13.5px}
+.ac-sh{border-top:1px solid #F6E8DA;padding:8px 0}.ac-sh span{display:block;font-size:12px;color:var(--taupe)}.ac-sh p{margin:4px 0;font-size:13px}
+.ac-pr{display:flex;align-items:center;gap:8px;border-top:1px solid #F6E8DA;padding:8px 0;flex-wrap:wrap}
+.ac-pr img{width:52px;height:52px;object-fit:cover}.ac-pr>div{flex:1;min-width:120px}.ac-pr span{display:block;font-size:12px;color:var(--taupe)}
+.ac-pr.sold img{filter:grayscale(1)}
+.acct-in{width:min(620px,100%)!important}
+.car-f textarea{font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--ln);background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
+.acct .ord-2,.veh-add .ord-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.acct .ord-2,.veh-add .ord-2{grid-template-columns:1fr}}
+.ns-ok{flex-direction:row!important;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
+.ns-ok input{width:auto!important}
+.acct-btn[hidden]{display:none!important}
+.cred-d{text-align:center;font-size:11px;color:#A08672;margin-top:10px}
+.cred-d summary{cursor:pointer;list-style:none;opacity:.7}
+.cred-d summary::-webkit-details-marker{display:none}
+.liv-gal.pub{grid-template-columns:1fr!important;grid-template-rows:none!important}
+@media (min-width:800px){.liv-gal.pub{grid-template-columns:1fr 1fr!important}.liv-gal.pub .lg-a{grid-column:1/3;grid-row:auto}}
+.liv-gal.pub figure{min-height:0;aspect-ratio:3/2;border-radius:14px}
+.liv-gal.pub img{object-fit:contain;background:#fff}
+.liv-gal.pub figure:hover img{transform:none}
+.ac-stats .st-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.ac-stats .st-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ac-stats .st-k div{background:#0C0B0A;color:#fff;border-radius:10px;padding:10px}
+.ac-stats .st-k b{display:block;font:800 24px "Manrope",sans-serif;color:#F7D88A}
+.ac-stats .st-k span{display:block;font-size:12px;color:#e6dccb}.ac-stats .st-k i{display:block;font-style:normal;font-size:11px;color:#b9ad97;margin-top:2px}
+.st-bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:12px}
+.st-bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.st-bars i{width:100%;background:linear-gradient(180deg,#F7D88A,#C8932E);border-radius:4px 4px 0 0;min-height:2px}
+.st-bars span{font-size:10px;color:#7a6d5a;margin-top:3px}
+
+</style>
+<style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
+:root{--k:#0C0B0A;--k2:#17140F;--k3:#221D15;--gd:#E3B24F;--gd2:#F7D88A;--gd3:#A87A22;--ggr:linear-gradient(180deg,#F9DE92,#E3B24F 55%,#C8932E);--paper:#fff;--bg:#F6F3EE;
+ --or:#C8932E;--or2:#E3B24F;--or3:#8A6416;--gr:#17140F;--gr2:#2A241B;--gold:#C8932E;--goldl:#F7D88A;--ln:#E9E1D3;--ink:#14110C}
+html{scroll-padding-top:130px}
+body{background:var(--bg)!important;color:var(--ink)}
+header.top,.ticker,.backb,nav.tabbar:not(.bmtab),.hero2{display:none!important}
+.wrap2{max-width:1320px;margin:0 auto}
+/* ---- en-tête ---- */
+.bmh{position:sticky;top:0;z-index:60;background:var(--k);color:#fff;box-shadow:0 10px 30px -18px #000}
+.bmh-top{display:flex;align-items:center;gap:22px;max-width:1320px;margin:0 auto;padding:12px 20px}
+.bmh-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:none}
+.bmh-logo .bag{width:54px;height:54px}
+.bmh-logo b{display:block;font:700 30px/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+.bmh-logo b em{font-style:normal;background:var(--ggr);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bmh-logo small{display:block;margin-top:5px;font:italic 500 12.5px "Manrope",sans-serif;color:#E9E1D3;letter-spacing:.02em}
+.bmh-s{flex:1;display:flex;max-width:470px;margin:0 auto;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.bmh-s input{flex:1;min-width:0;border:0;outline:0;padding:12px 20px;font:500 15px "Manrope",sans-serif;color:var(--ink);background:transparent}
+.bmh-s button{border:0;background:var(--ggr);width:64px;display:grid;place-items:center;cursor:pointer;color:var(--k)}
+.bmh-s button svg{width:22px;height:22px}
+.bmh-act{display:flex;align-items:center;gap:18px;flex:none}
+.ha{position:relative;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:600 13px/1.15 "Manrope",sans-serif;text-decoration:none;cursor:pointer;padding:4px}
+.ha svg{width:28px;height:28px}
+.ha span small{display:block;font-weight:500;color:#cfc6b6;font-size:12px}
+.ha i{position:absolute;top:-4px;left:18px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#D92D20;color:#fff;font:800 11px/19px "Manrope",sans-serif;text-align:center;font-style:normal}
+.ha i#favN:not(.has){display:none}
+.bmh .lang{display:flex;border:1px solid rgba(227,178,79,.5);border-radius:99px;overflow:hidden}
+.bmh .lang button{background:none;border:0;color:#E9E1D3;font:800 11px "Manrope",sans-serif;padding:6px 9px;cursor:pointer}
+.bmh .lang button[aria-pressed="true"],.bmh .lang button.on{background:var(--ggr);color:var(--k)}
+.bmh-nav{display:flex;align-items:stretch;border-top:1px solid #2a241b;background:linear-gradient(180deg,#14120f,#0C0B0A)}
+.bmh-nav .nv{flex:1;display:flex;align-items:stretch;max-width:1320px;margin:0 auto;padding:0 0 0 20px}
+.bmh-nav a,.bmh-nav .dd>a{display:flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font:700 15px "Manrope",sans-serif;padding:13px 20px;white-space:nowrap;transition:color .2s}
+.bmh-nav a:hover{color:var(--gd2)}
+.bmh-nav a.nh{background:var(--ggr);color:var(--k);border-radius:8px 8px 0 0;margin-top:4px;padding:9px 26px}
+.bmh-nav a.nh svg{width:20px;height:20px}
+.bmh-nav a.on:not(.nh){color:var(--gd2);box-shadow:inset 0 -3px 0 var(--gd)}
+body:not([data-page="accueil"]) .bmh-nav a.nh{background:none;color:#fff}
+.bmh-nav .dd{position:relative;display:flex}
+.bmh-nav .dd>a i{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:2px}
+.ddm{position:absolute;top:100%;left:8px;min-width:230px;background:#fff;border-radius:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);padding:8px;display:none;z-index:70}
+.ddm a{color:var(--ink)!important;font:600 14px "Manrope",sans-serif!important;padding:10px 12px!important;border-radius:7px}
+.ddm a:hover{background:#FBF3E2}
+.dd:hover .ddm,.dd:focus-within .ddm{display:block}
+.pay{flex:none;display:flex;align-items:center;gap:9px;background:var(--ggr);color:var(--k);font:800 14px "Manrope",sans-serif;padding:0 26px 0 34px;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}
+.pay svg{width:22px;height:22px;color:var(--k)}
+@media (max-width:1100px){.ha span{display:none}.bmh-logo small{display:none}.pay{display:none}}
+@media (max-width:760px){
+ .bmh-top{flex-wrap:wrap;gap:10px;padding:10px 14px}
+ .bmh-logo .bag{width:40px;height:40px}.bmh-logo b{font-size:23px}
+ .bmh-act{margin-left:auto;gap:8px}.ha svg{width:24px;height:24px}
+ .bmh-s{order:3;flex-basis:100%;max-width:none}.bmh-s input{padding:10px 16px}
+ .bmh-nav .nv{overflow-x:auto;scrollbar-width:none;padding-left:8px}.bmh-nav .nv::-webkit-scrollbar{display:none}
+ .bmh-nav a,.bmh-nav .dd>a{font-size:13.5px;padding:11px 12px}
+ .bmh-nav a.nh{padding:8px 14px}
+ .dd .ddm{display:none!important}.bmh-nav .dd>a i{display:none}
+ .bmh .lang{display:none}
+}
+/* ---- en-tête de page ---- */
+.pghead{max-width:1320px;margin:18px auto 6px;padding:0 4px}
+.pghead div{font:600 13px "Manrope",sans-serif;color:#8a7d68}
+.pghead div a{color:var(--gd3);text-decoration:none}
+.pghead h1{margin:4px 0 0;font:800 clamp(26px,3.4vw,38px)/1.1 "Manrope",sans-serif;color:var(--ink)}
+.pghead h1::after{content:"";display:block;width:70px;height:4px;border-radius:4px;background:var(--ggr);margin-top:10px}
+/* ---- bannière d'accueil ---- */
+.home{padding-top:0!important}
+main#top{max-width:1320px}
+.hb{position:relative;display:grid;grid-template-columns:1fr 1.15fr;min-height:330px;background:radial-gradient(120% 140% at 70% 30%,#3a2c18 0,#15110c 45%,#0a0908 80%);overflow:hidden;margin:0 -20px;color:#fff}
+@media (min-width:1360px){.hb{margin:0;border-radius:0 0 18px 18px}}
+.hb-sw{position:absolute;left:-120px;top:-40px;width:330px;height:460px;border-radius:50%;border-right:26px solid #E3B24F;opacity:.95;transform:rotate(18deg);filter:drop-shadow(0 0 18px rgba(227,178,79,.35))}
+.hb-t{position:relative;z-index:2;padding:40px 20px 40px 90px;display:flex;flex-direction:column;justify-content:center}
+.hb-t h1{margin:0;font:800 clamp(38px,5.2vw,68px)/1 "Manrope",sans-serif;letter-spacing:-.02em}
+.hb-t h1 em{font-style:normal;background:var(--ggr);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb-s{margin:10px 0 0;font:800 clamp(20px,2.4vw,32px)/1.15 "Manrope",sans-serif}
+.hb-p{margin:14px 0 22px;font:italic 500 clamp(15px,1.5vw,20px)/1.45 "Manrope",sans-serif;color:#EDE6D8}
+.gbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:var(--ggr);color:var(--k)!important;text-decoration:none;font:800 16px "Manrope",sans-serif;padding:14px 26px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(227,178,79,.8);transition:transform .2s}
+.gbtn:hover{transform:translateY(-2px)}.gbtn svg{width:22px;height:22px}
+.hb-pics{position:relative;min-height:330px}
+.hb-pics img{position:absolute;object-fit:cover;box-shadow:0 30px 50px -20px #000;border-radius:12px}
+.hb-pics .p1{left:4%;top:12%;width:30%;height:82%;object-position:top}
+.hb-pics .p2{left:30%;top:4%;width:30%;height:92%;object-position:top;z-index:2}
+.hb-pics .p3{right:3%;bottom:8%;width:46%;height:52%;z-index:3;border:3px solid rgba(227,178,79,.7)}
+.hb-script{position:absolute;right:5%;top:9%;z-index:4;font:italic 700 clamp(18px,2.2vw,30px)/1.15 "Playfair Display",serif;color:var(--gd2);transform:rotate(-8deg);text-align:right;text-shadow:0 4px 18px #000}
+@media (max-width:760px){.hb{grid-template-columns:1fr;margin:0 -16px}.hb-t{padding:30px 22px 10px 40px}.hb-sw{left:-210px}.hb-pics{min-height:250px;margin:0 10px 18px}.hb-script{display:none}}
+/* ---- tuiles catégories ---- */
+.tiles{display:grid;gap:12px;margin-top:12px}
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tiles.t2{grid-template-columns:1fr}}
+.tile{position:relative;display:block;height:150px;border-radius:10px;overflow:hidden;background:linear-gradient(110deg,#2b2116,#4a3a26 60%,#2b2116);text-decoration:none;color:#fff;box-shadow:0 18px 30px -22px rgba(0,0,0,.7)}
+.tile>img{position:absolute;left:0;top:0;width:48%;height:100%;object-fit:cover;object-position:top}
+.tile>span:last-child{position:absolute;right:0;top:0;bottom:0;width:56%;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 14px 0 26px;background:linear-gradient(90deg,transparent,rgba(20,15,10,.75) 22%,rgba(20,15,10,.92))}
+.tile b{font:800 clamp(17px,1.7vw,24px)/1.08 "Manrope",sans-serif}
+.tile small{font:600 13px/1.25 "Manrope",sans-serif;color:#EDE6D8}
+.tile i{align-self:flex-start;margin-top:8px;font:800 12.5px "Manrope",sans-serif;font-style:normal;background:var(--ggr);color:var(--k);padding:7px 14px;border-radius:999px}
+.tile:hover>img{transform:scale(1.05)}.tile>img{transition:transform .6s}
+.tile.wide{height:130px}
+.tile.wide>img{width:62%}
+.tile.car>img{left:auto;right:0;width:60%;object-position:center}
+.tile.car>span:last-child{left:0;right:auto;width:52%;padding:0 26px;background:linear-gradient(270deg,transparent,rgba(12,10,8,.75) 22%,rgba(12,10,8,.95))}
+.tile.viv{background:linear-gradient(110deg,#183a1c,#2f5a26)}
+.tile .vmix{position:absolute;left:0;top:0;bottom:0;width:62%;display:grid;grid-template-columns:repeat(4,1fr)}
+.tile .vmix img{width:100%;height:100%;object-fit:cover}
+.tile.viv>span:last-child{background:linear-gradient(90deg,transparent,rgba(18,40,16,.85) 22%,rgba(18,40,16,.96))}
+.tile.dlv>img{object-position:center}
+.tiles.sm .tile{height:110px}
+/* ---- produits en vedette & cartes ---- */
+.vd-h{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}
+.vd-h h2{display:flex;align-items:center;gap:8px;margin:0;font:800 clamp(20px,2.2vw,26px) "Manrope",sans-serif}
+.vd-h h2 svg{width:26px;height:26px}
+.vd-h a{font:700 14px "Manrope",sans-serif;color:var(--ink);text-decoration:none}
+.vd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.vd{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.vd{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.pc{position:relative;background:#fff;border:1px solid var(--ln);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pc .pi{display:block;aspect-ratio:1;background:#fff}
+.pc .pi img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+.pc .pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc h3{margin:0;font:700 14px/1.25 "Manrope",sans-serif;color:var(--ink)}
+.pc .pr{font:500 12px "Manrope",sans-serif;color:#7a6d5a}.pc .pr b{color:#C0392B;font-weight:800}
+.pcart{margin-top:auto;border:0;border-radius:7px;background:var(--ggr);color:var(--k);font:800 13px "Manrope",sans-serif;padding:10px 8px;cursor:pointer;box-shadow:0 6px 14px -8px rgba(168,122,34,.9)}
+.pcart.on{background:var(--k);color:var(--gd2)}
+.fav{position:absolute;top:8px;right:8px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+.fav svg{width:19px;height:19px;fill:none;stroke:#222;stroke-width:1.7}
+.fav.on svg{fill:#D92D20;stroke:#D92D20}
+.mp{position:relative}
+/* ---- barre de confiance ---- */
+.tbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--k);color:#fff;margin:40px 0 0;border-radius:12px;overflow:hidden}
+.tb{display:flex;align-items:center;gap:12px;padding:18px 20px;font:500 13px/1.3 "Manrope",sans-serif;color:#d9d0bf;border-right:1px solid #2c261c}
+.tb b{display:block;color:#fff;font-weight:800;font-size:14.5px}
+.tb svg{width:34px;height:34px;flex:none;color:var(--gd)}
+.tbb{background:var(--ggr);color:#3a2a10;border:0;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%);padding-left:34px}
+.tbb b{color:var(--k);font-size:19px}.tbb svg{color:var(--k);width:42px;height:42px}
+@media (max-width:1000px){.tbar{grid-template-columns:repeat(2,minmax(0,1fr))}.tbb{grid-column:1/-1;clip-path:none}}
+/* ---- pages ---- */
+.pg-empty{background:#fff;border:1px dashed var(--ln);border-radius:12px;padding:30px;text-align:center;color:#7a6d5a;font:500 15px "Manrope",sans-serif}
+.pg-sub{font:600 15px "Manrope",sans-serif;color:#5a4f40}
+.sr-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sr-cats a{background:var(--k);color:var(--gd2);text-decoration:none;font:700 13px "Manrope",sans-serif;padding:9px 14px;border-radius:999px}
+.ap{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+@media (max-width:800px){.ap{grid-template-columns:1fr}}
+.ap-t,.ap-c{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:26px}
+.ap-t h2{margin:0 0 12px;font:800 clamp(24px,2.6vw,32px)/1.15 "Manrope",sans-serif}.ap-t h2 em{font-style:normal;color:var(--gd3)}
+.ap-t p{font:500 16px/1.6 "Manrope",sans-serif;color:#3d352a}
+.ap-c{background:var(--k);color:#fff;border:0}.ap-c h3{margin:0 0 14px;font:800 24px "Manrope",sans-serif;color:var(--gd2)}
+.ap-c ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;font:500 14px "Manrope",sans-serif;color:#d9d0bf}
+.ap-c li b{display:block;color:#fff}.ap-c a:not(.gbtn){color:var(--gd2)}
+.gbtn.wa{font-size:15px}
+/* ---- sections existantes, aux couleurs noir & doré ---- */
+#mode.own .mhero{display:none}
+#mode .mnav .mg{display:none}
+.sec{padding-top:18px!important}
+.bx-head{background:linear-gradient(135deg,#15110c,#2a2117)!important;border:0!important;color:#fff}
+.bx-head::before,.bx-head::after{border-color:rgba(227,178,79,.35)!important}
+.bx-head .bx-t{color:#fff!important}.bx-head .bx-t em{background:var(--ggr)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.bx-head .bx-t b{background:var(--ggr)!important;color:var(--k)!important}
+.bx-head .bx-p,.bx-head .bx-k{color:#EDE6D8!important}.bx-head .bx-p b,.bx-head .bx-p strong{color:var(--gd2)!important}
+.bx-pts span{background:rgba(255,255,255,.06)!important;border-color:rgba(227,178,79,.4)!important;color:var(--gd2)!important}
+.viv-bar{background:linear-gradient(90deg,#0C0B0A,#2a2117)!important}
+.vb-b{background:#fff!important;color:var(--k)!important}.vb-go,.vb-b.vb-go{background:var(--ggr)!important;color:var(--k)!important}
+.vb-cart i{background:var(--gd)!important;color:var(--k)!important}
+.viv-cats button[aria-pressed="true"]{background:var(--k)!important;color:var(--gd2)!important}
+.vsel,.mt-b{border-color:var(--gd3)!important;color:var(--k)!important}
+.vsel.on{background:var(--k)!important;color:var(--gd2)!important}
+.vcard,.mp,.veh{border-radius:10px;overflow:hidden}
+.bs{background:var(--ggr)!important;color:var(--k)!important;border:0!important}
+.bs.on{background:var(--k)!important;color:var(--gd2)!important}
+.bp{background:#fff!important;color:#128C4B!important;border:1px solid #cfe9da!important}
+.bb{background:var(--k)!important;color:var(--gd2)!important}
+.vc-h span{background:#FBF3E2!important}.vc-h::after{background:linear-gradient(90deg,var(--gd),transparent)!important}
+.cfab{display:none!important}
+.fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+@media (min-width:900px){.fab{bottom:20px!important}}
+.acct-btn{display:none!important}
+footer.wrap{max-width:1320px}
+/* ---- barre du bas (mobile) ---- */
+.bmtab{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;justify-content:space-around;background:var(--k);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #2a241b}
+.bmtab a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#cfc6b6;text-decoration:none;font:700 10.5px "Manrope",sans-serif;padding:4px 6px}
+.bmtab a svg{width:23px;height:23px}.bmtab a.on{color:var(--gd2)}
+@media (max-width:899px){.bmtab{display:flex}body{padding-bottom:70px}}
+#mode.own .mback{display:none}
+.hb-sw{left:-190px!important}
+.tile.wide:not(.car)>img{width:50%}
+.tile .vmix{width:50%!important}
+.tile.wide:not(.car)>span:last-child{width:52%;background:linear-gradient(90deg,rgba(20,15,10,.0),rgba(20,15,10,.92) 14%,rgba(20,15,10,.97))}
+.tile.viv>span:last-child{background:linear-gradient(90deg,rgba(18,40,16,0),rgba(18,40,16,.94) 14%,rgba(18,40,16,.98))!important}
+.tile b,.tile small{opacity:1!important;color:#fff}
+.pc .pi{aspect-ratio:1/1!important;overflow:hidden;position:relative}
+.pc .pi img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important}
+.pc h3{font-family:"Manrope",sans-serif!important;font-weight:700!important}
+main>.trust{display:none!important}
+@media (max-width:600px){
+ .tiles.t4 .tile{height:230px}
+ .tiles.t4 .tile>img{width:100%;height:62%}
+ .tiles.t4 .tile>span:last-child{top:auto;left:0;width:100%;height:42%;padding:10px 12px;justify-content:flex-end;background:linear-gradient(180deg,rgba(20,15,10,0),rgba(20,15,10,.94) 22%)}
+ .tiles.t4 .tile b{font-size:16px}.tiles.t4 .tile small{display:none}
+ .tiles.t4 .tile i{margin-top:4px;padding:6px 11px;font-size:11.5px}
+ .tile.wide b{font-size:18px}
+ .vd-h a{font-size:12.5px}
+}
+.mt-b{background:var(--ggr)!important;color:var(--k)!important;border:0!important}
+.mt-b+.mt-b,.mt-b.alt{background:transparent!important;color:var(--gd2)!important;border:1px solid var(--gd)!important}
+.veh-empty{border-color:var(--ln)!important}
+/* ---- grille des catégories : simple et luxueuse ---- */
+.kcg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+@media (max-width:900px){.kcg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.kc{display:flex;flex-direction:column;background:#fff;border:1px solid #E7DCC6;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 18px 34px -26px rgba(60,40,10,.55);transition:transform .25s,box-shadow .25s}
+.kc:hover{transform:translateY(-3px);box-shadow:0 26px 40px -24px rgba(60,40,10,.6)}
+.kc .kc-i{display:block;aspect-ratio:4/3;background:#fff;position:relative;overflow:hidden}
+.kc .kc-i>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+.kc.cov .kc-i>img{object-fit:cover;padding:0}
+.kc .kc-mix{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.kc .kc-mix img{width:100%;height:100%;object-fit:cover}
+.kc .kc-b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;background:linear-gradient(180deg,#17130E,#0C0B0A);color:#fff;border-top:2px solid var(--gd)}
+.kc .kc-b b{display:block;font:800 16px/1.2 "Manrope",sans-serif}
+.kc .kc-b small{display:block;margin-top:2px;font:500 12px "Manrope",sans-serif;color:#d9cfbd}
+.kc .kc-b i{flex:none;font-style:normal;white-space:nowrap;background:var(--ggr);color:var(--k);font:800 12px "Manrope",sans-serif;padding:8px 12px;border-radius:999px}
+@media (max-width:600px){.kc .kc-b{flex-direction:column;align-items:flex-start;padding:10px 11px}.kc .kc-b b{font-size:14.5px}.kc .kc-b small{display:none}.kc .kc-b i{padding:6px 11px;font-size:11.5px}}
+/* ---- cartes produits : mêmes boutons que la collection ---- */
+.pc .pbt{display:grid;gap:6px;margin-top:auto}
+.pc .pbt .pcart{margin-top:0}
+.pc .pwa{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cfe9da;border-radius:7px;color:#128C4B;background:#fff;font:800 12.5px "Manrope",sans-serif;padding:9px 6px;text-decoration:none}
+.pc .pwa .i{width:16px;height:16px}
+.pc .pbuy{border:0;border-radius:7px;background:var(--k);color:var(--gd2);font:800 12.5px "Manrope",sans-serif;padding:10px 6px;cursor:pointer}
+.hb-pics img{background:#fff}
+.bmh-nav .nv{min-width:0;overflow-x:auto;scrollbar-width:none}.bmh-nav .nv::-webkit-scrollbar{display:none}
+@media (max-width:1250px){.bmh-nav a,.bmh-nav .dd>a{padding:13px 12px;font-size:14px}}
+@media (min-width:761px){.dd:hover .ddm,.dd:focus-within .ddm{display:block;position:fixed;top:auto;left:auto}}
+.hb{margin:0!important;border-radius:0 0 16px 16px}
+body{overflow-x:clip}
+.kc .kc-b{flex:1;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
+.kc .kc-b small{min-height:0}
+.kc .kc-i{flex:none}
+@media (max-width:1250px){.hb-sw{display:none}.hb-t{padding-left:44px!important}}
+/* ---- accueil complet : articles, vivriers, voitures ---- */
+#modeT{display:none;margin-bottom:14px}
+body[data-page="accueil"] #modeT{display:block}
+#mode .mnav .mg{display:flex!important}
+body:not([data-page="accueil"]):not([data-page="vetements"]):not([data-page="boutique"]) #mode .mnav .mg{display:none!important}
+#mode .mnav{position:sticky;top:var(--hh,124px);z-index:40;background:rgba(246,243,238,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E7DCC6;margin:0 -4px;padding:8px 4px}
+#mode .mnav .mg button{border-radius:999px!important}
+#mode .mnav .mg button[aria-pressed="true"]{background:var(--k)!important;color:var(--gd2)!important;border-color:var(--k)!important}
+#mode .mnav .mc a{white-space:nowrap}
+html{scroll-padding-top:calc(var(--hh,124px) + 70px)}
+body[data-page="accueil"] #vivriers,body[data-page="accueil"] #voitures,body[data-page="accueil"] #livraisons{margin-top:34px}
+.rv,.rv.in{opacity:1!important;transform:none!important}
+.veh .vgal{aspect-ratio:3/4!important;background:#0C0B0A}
+.veh .vgal video{flex:none;width:100%;height:100%;object-fit:contain;background:#0C0B0A;scroll-snap-align:start}
+.veh .vgal img{object-fit:cover}
+.veh-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
+.veh h3{font-family:"Manrope",sans-serif!important;font-weight:800!important}
 </style>
 </head>
 <body>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div><div class="prog" id="prog"></div>
 
-<header class="top">
-  <div class="wrap">
-    <div class="bar">
-      <a class="logo" href="#top"><span class="mk">B</span><span>Bonheur Market<small>MODE ABIDJAN · STUDIO IA</small></span></a>
-      <nav class="nav" aria-label="Menu"><a href="#boutiques">Boutiques</a><a href="#mode">Mode Abidjan</a><a href="#livraisons">Livraison</a><a href="#services" data-t="navSvc"></a><a href="#faq" data-t="navFaq"></a></nav>
-      <button type="button" class="hcart" onclick="document.getElementById('cFab').click()" aria-label="Panier"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><i id="hdrCartN">0</i></button><div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+<header class="bmh" id="bmh">
+  <div class="bmh-top">
+    <a class="bmh-logo" href="#accueil" aria-label="Bonheur Market, accueil">
+      <svg class="bag" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gbag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8DE8E"/><stop offset=".5" stop-color="#D9A93F"/><stop offset="1" stop-color="#A8761C"/></linearGradient></defs><path d="M22 22v-4a10 10 0 0 1 20 0v4" fill="none" stroke="url(#gbag)" stroke-width="4" stroke-linecap="round"/><path d="M12 22h40l-3 32H15z" fill="url(#gbag)"/><path d="M32 46c-6-4-9-7-9-10.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C41 39 38 42 32 46z" fill="#16110A"/><path d="M4 50c14 8 40 8 56-6" fill="none" stroke="url(#gbag)" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Bonheur <em>Market</em></b><small>Achetez • Vendez • Louez en toute confiance</small></span>
+    </a>
+    <form class="bmh-s" id="bmhS" role="search"><input id="bmhQ" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article" autocomplete="off" maxlength="60"><button type="submit" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>
+    <div class="bmh-act">
+      <button type="button" class="ha" id="bmhAcct"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Mon compte<small>Connexion</small></span></button>
+      <a class="ha" href="#favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Mes favoris</span><i id="favN">0</i></a>
+      <button type="button" class="ha" onclick="document.getElementById('cFab').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg><span>Mon panier</span><i id="hdrCartN">0</i></button>
+      <div id="tk" hidden></div><div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
     </div>
-    
   </div>
-  <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+  <nav class="bmh-nav" aria-label="Menu principal">
+    <div class="nv">
+      <a href="#accueil" data-p="accueil" class="nh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>Accueil</a>
+      <div class="dd"><a href="#vetements" data-p="vetements">Vêtements<i></i></a><div class="ddm"><a href="#hommes">Hommes</a><a href="#femmes">Femmes</a><a href="#enfants">Enfants</a><a href="#vetements">Tous les vêtements</a></div></div>
+      <a href="#chaussures" data-p="chaussures">Chaussures</a>
+      <div class="dd"><a href="#vivriers" data-p="vivriers">Produits vivriers<i></i></a><div class="ddm"><a href="#vivriers" data-vc="tub">Tubercules &amp; féculents</a><a href="#vivriers" data-vc="cer">Céréales &amp; farines</a><a href="#vivriers" data-vc="leg">Légumes</a><a href="#vivriers" data-vc="fru">Fruits</a><a href="#vivriers" data-vc="pro">Poissons &amp; viandes</a><a href="#vivriers" data-vc="epi">Huiles &amp; condiments</a></div></div>
+      <div class="dd"><a href="#voitures" data-p="voitures">Voitures<i></i></a><div class="ddm"><a href="#voitures">Achat</a><a href="#voitures">Location</a></div></div>
+      <a href="#boutiques" data-p="boutiques">Boutiques</a>
+      <a href="#livraison" data-p="livraison">Livraison</a>
+      <a href="#apropos" data-p="apropos">À propos</a>
+      <a href="#contact" data-p="contact">Contact</a>
+    </div>
+    <span class="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#16110A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paiement à la livraison</span>
+  </nav>
 </header>
+
 
 <main id="top" class="wrap">
   
+
+  <div class="pghead" id="pghead" hidden><div><a href="#accueil">Accueil</a><span id="pgCrumb"></span></div><h1 id="pgTitle"></h1></div>
+<section class="home" id="accueil" aria-labelledby="hmT">
+  <div class="hb">
+    <div class="hb-sw" aria-hidden="true"></div>
+    <div class="hb-t">
+      <h1 id="hmT">Bonheur <em>Market</em></h1>
+      <p class="hb-s">Votre bonheur, notre priorité !</p>
+      <p class="hb-p">Mode, produits frais, voitures…<br>Tout au même endroit !</p>
+      <a class="gbtn" href="#vetements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>Acheter maintenant <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hb-pics" aria-hidden="true">
+      <img class="p1" src="img/mode/brodes-04.jpg" alt="">
+      <img class="p2" src="img/mode/robes-05.jpg" alt="">
+      <img class="p3" src="img/car-1.jpg" alt="">
+      <span class="hb-script">Le choix idéal,<br>en toute confiance !</span>
+    </div>
+  </div>
+  <div class="kcg">
+    <a class="kc" href="#hommes"><span class="kc-i"><img src="img/mode/brodes-02.jpg" alt="Vêtements hommes"></span><span class="kc-b"><span><b>Vêtements Hommes</b><small>Ensembles, jeans, polos…</small></span><i>Voir plus →</i></span></a>
+    <a class="kc" href="#femmes"><span class="kc-i"><img src="img/mode/robes-03.jpg" alt="Vêtements femmes"></span><span class="kc-b"><span><b>Vêtements Femmes</b><small>Robes de soirée</small></span><i>Voir plus →</i></span></a>
+    <a class="kc" href="#enfants"><span class="kc-i"><img src="img/mode/enfants-01.jpg" alt="Vêtements enfants"></span><span class="kc-b"><span><b>Vêtements Enfants</b><small>Filles et garçons</small></span><i>Voir plus →</i></span></a>
+    <a class="kc" href="#chaussures"><span class="kc-i"><img src="img/mode/claquettes-04.jpg" alt="Chaussures"></span><span class="kc-b"><span><b>Chaussures</b><small>Hommes, femmes, enfants</small></span><i>Voir plus →</i></span></a>
+    <a class="kc cov" href="#vivriers"><span class="kc-i"><span class="kc-mix"><img src="img/tomate.jpg" alt=""><img src="img/ananas.jpg" alt=""><img src="img/piment-frais.jpg" alt=""><img src="img/igname.jpg" alt=""></span></span><span class="kc-b"><span><b>Produits Vivriers</b><small>Frais, direct des villages</small></span><i>Voir plus →</i></span></a>
+    <a class="kc cov" href="#voitures"><span class="kc-i"><img src="img/car-1.jpg" alt="Voitures"></span><span class="kc-b"><span><b>Voitures</b><small>Achat et location</small></span><i>Voir plus →</i></span></a>
+    <a class="kc" href="#boutiques"><span class="kc-i"><img src="img/mode/vestes-04.jpg" alt="Boutiques"></span><span class="kc-b"><span><b>Boutiques</b><small>Créez la vôtre</small></span><i>Voir plus →</i></span></a>
+    <a class="kc cov" href="#livraison"><span class="kc-i"><img src="img/liv-pub-2.jpg" alt="Bonheur Livraison"></span><span class="kc-b"><span><b>Bonheur Livraison</b><small>Payez à la réception</small></span><i>Voir plus →</i></span></a>
+  </div>
+</section>
 
   <section class="hero2" aria-labelledby="h2t">
     <div class="h2bg" aria-hidden="true">
@@ -693,7 +1259,7 @@ footer{color:var(--taupe);text-align:center;letter-spacing:.04em}
       <div class="pics" id="bnPics" aria-hidden="true"></div>
     </a>
     <div class="side">
-      <a class="bn b2" href="#services"><h2 data-t="b2t"></h2><p data-t="b2p"></p></a>
+      
       <a class="bn b3" id="b3" target="_blank" rel="noopener"><h2 data-t="b3t"></h2><p data-t="b3p"></p></a>
     </div>
   </div>
@@ -728,6 +1294,7 @@ footer{color:var(--taupe);text-align:center;letter-spacing:.04em}
 </div>
 
   <section class="sec" id="mode">
+    <div class="bx-head mode-t" id="modeT"><span class="bx-k">Hommes · Femmes · Enfants · Chaussures</span><h2 class="bx-t">Nos <em>articles</em></h2><span class="h2line" aria-hidden="true"><i></i></span><p class="bx-p">Choisissez un rayon : toutes les photos sont là. Touchez <b>Sélectionner</b>, <b>Prix sur WhatsApp</b> ou <b>Acheter</b>.</p></div>
     <div class="mhero">
       <div class="mh-t">
         <div class="mh-shop"><span class="mh-logo" id="mLogo">B</span><div><span class="mh-k" id="mKick">BOUTIQUE OFFICIELLE ✓</span><h2 id="mTitle">Bonheur Market</h2></div></div>
@@ -768,50 +1335,51 @@ footer{color:var(--taupe);text-align:center;letter-spacing:.04em}
 </div>
 
 
-  <section class="sec" id="livraisons">
-    <div class="sh"><div><h2><span class="ico" style="background:linear-gradient(135deg,#16A34A,#84CC16)">📦</span>Livraison à Abidjan</h2><p>Commandez sur WhatsApp, on vous livre à domicile en 24 à 48 h. Paiement à la livraison.</p></div></div>
-    <div class="d3">
-      <div class="d3-view" aria-hidden="true">
-        <div class="d3-sky"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i></div>
-        <div class="d3-world">
-          <div class="d3-ground">
-            <i class="rd rd-x"></i><i class="rd rd-y"></i><i class="lane"></i>
-            <i class="grass g1"></i><i class="grass g2"></i>
-            <div class="bx win" style="--x:22px;--y:22px;--w:70px;--d:60px;--h:120px;--c:#CBD5E1"><i class="t"></i><i class="f"></i><i class="s"></i></div>
-            <div class="bx win" style="--x:104px;--y:30px;--w:54px;--d:52px;--h:84px;--c:#FDBA74"><i class="t"></i><i class="f"></i><i class="s"></i></div>
-            <div class="bx win" style="--x:22px;--y:96px;--w:56px;--d:58px;--h:66px;--c:#A5B4FC"><i class="t"></i><i class="f"></i><i class="s"></i></div>
-            <div class="bx win" style="--x:244px;--y:26px;--w:84px;--d:56px;--h:150px;--c:#94A3B8"><i class="t"></i><i class="f"></i><i class="s"></i></div>
-            <div class="bx win" style="--x:250px;--y:244px;--w:76px;--d:76px;--h:96px;--c:#FCA5A5"><i class="t"></i><i class="f"></i><i class="s"></i></div>
-            <div class="bx home" style="--x:30px;--y:246px;--w:76px;--d:70px;--h:52px;--c:#FAF5E8"><i class="t"></i><i class="f"></i><i class="s"></i></div>
-            <div class="bx" style="--x:26px;--y:242px;--w:84px;--d:78px;--h:12px;--c:#C2410C;transform:translateZ(52px)"><i class="t"></i><i class="f"></i><i class="s"></i></div>
-            <div class="tree" style="--x:120px;--y:262px"><i></i></div>
-            <div class="tree" style="--x:126px;--y:300px"><i></i></div>
-            <div class="tree" style="--x:330px;--y:120px"><i></i></div>
-            <div class="bill pin" style="--x:62px;--y:282px;--z:110px">📍</div>
-            <div class="van">
-              <div class="bx" style="--x:0px;--y:0px;--w:54px;--d:30px;--h:30px;--c:#B8935A"><i class="t"></i><i class="f logo"></i><i class="s"></i></div>
-              <div class="bx" style="--x:54px;--y:2px;--w:20px;--d:26px;--h:20px;--c:#FFFFFF"><i class="t"></i><i class="f glass"></i><i class="s glass"></i></div>
-              <i class="vsh"></i>
-            </div>
-          </div>
-        </div>
-        <div class="cube" aria-hidden="true"><div class="cb"><i class="c-f">B</i><i class="c-b">B</i><i class="c-r"></i><i class="c-l"></i><i class="c-t"></i><i class="c-d"></i></div><span class="csh"></span></div>
+  <section class="sec vivx" id="vivriers">
+    <div class="bx-head">
+      <span class="bx-k">Du village à votre cuisine</span>
+      <h2 class="bx-t">Bonheur <em>Vivriers</em> <b>CI</b></h2>
+      <span class="h2line" aria-hidden="true"><i></i></span>
+      <p class="bx-p">Le marché d’Abidjan est cher pour vous ? <strong>Confiez-nous votre marché.</strong> Nous achetons directement chez les producteurs, dans les villages, au juste prix : des produits frais, bien choisis, livrés chez vous. Vous économisez, les producteurs gagnent mieux, et vous serez satisfait.</p>
+      <ul class="bx-pts"><li>Prix producteur</li><li>Fraîcheur garantie</li><li>Livraison à domicile</li></ul>
+    </div>
+    <div class="viv-cats" id="vivCats" role="group" aria-label="Catégories de produits vivriers"></div>
+    <div id="vivGrid"></div>
+    <div class="viv-bar" id="vivBar">
+      <button type="button" class="vb-cart" id="vivCartBtn" aria-expanded="false" aria-controls="vivPanel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Mon panier</span><i id="vivN">0</i></button>
+      <div class="vb-acts">
+        <button type="button" class="vb-b" id="vivBudget">Mon budget pour cette sélection</button>
+        <button type="button" class="vb-b" id="vivPrix">Prix</button>
+        <button type="button" class="vb-b vb-go" id="vivGo">Valider l’achat</button>
       </div>
-      <div class="d3-steps">
-        <article class="st3"><div class="i3">💬</div><b>1. Demandez le prix</b><span>La photo de l’article arrive sur notre WhatsApp en un clic.</span></article>
-        <article class="st3"><div class="i3">✅</div><b>2. Confirmez l’achat</b><span>Taille, couleur, commune : votre commande part détaillée.</span></article>
-        <article class="st3"><div class="i3">🛵</div><b>3. Livraison 24–48 h</b><span>Dans toutes les communes d’Abidjan, suivi par WhatsApp.</span></article>
-        <article class="st3"><div class="i3">💵</div><b>4. Payez à la livraison</b><span>Espèces ou Mobile Money, à la réception du colis.</span></article>
+    </div>
+    <div class="viv-panel" id="vivPanel" hidden>
+      <div class="vp-list" id="vivList"></div>
+      <div class="vp-form">
+        <label class="vp-bud">Mon budget pour cette sélection (FCFA)<input id="vivBud" inputmode="numeric" maxlength="12" placeholder="Ex. : 15 000"></label>
+        <div class="vp-2"><label>Nom<input id="vivNom" maxlength="60" autocomplete="name" placeholder="Votre nom"></label><label>Commune / quartier<input id="vivLieu" maxlength="80" placeholder="Ex. : Yopougon, Cocody…"></label></div>
+        <label>Précisions (facultatif)<input id="vivNote" maxlength="160" placeholder="Jour de livraison, quantité exacte…"></label>
+        <p class="vp-msg" id="vivMsg" role="status"></p>
+        <div class="vp-acts"><button type="button" class="vb-b" data-go="budget">Envoyer mon budget</button><button type="button" class="vb-b" data-go="prix">Demander le prix</button><button type="button" class="vb-b vb-go" data-go="achat">Valider l’achat sur WhatsApp</button></div>
       </div>
     </div>
   </section>
 
-
-
-  <section class="sec" id="services">
-    <div class="sh"><div><h2><span class="ico" style="background:linear-gradient(135deg,#1E1B18,#8C6D3F)">✨</span><span data-t="svcTitle"></span></h2><p data-t="svcSub"></p></div></div>
-    <div class="svcs" id="svcs"></div>
+  <section class="sec motor" id="voitures">
+    <div class="bx-head dark">
+      <span class="bx-k">Vente &amp; location de véhicules</span>
+      <h2 class="bx-t">Bonheur <em>Motor</em></h2>
+      <span class="h2line" aria-hidden="true"><i></i></span>
+      <p class="bx-p">Des véhicules sélectionnés et vérifiés par Bonheur Market, à vendre ou à louer — à la journée, à la semaine ou au mois, avec ou sans chauffeur.</p>
+      <div class="mt-cta"><button type="button" class="mt-b" data-k="location">Prix de location</button><button type="button" class="mt-b alt" data-k="vente">Prix de vente</button></div>
+    </div>
+    <p class="veh-n" id="vehN"></p>
+    <div class="veh-grid" id="vehGrid"></div>
   </section>
+
+
+
+  
 
   <section class="sec">
     <div class="sh"><h2><span class="ico" style="background:linear-gradient(135deg,#0EA5A4,#2563EB)">✓</span><span data-t="howTitle"></span></h2></div>
@@ -827,6 +1395,50 @@ footer{color:var(--taupe);text-align:center;letter-spacing:.04em}
     <h2 data-t="shareTitle"></h2><p data-t="shareSub"></p>
     <div class="btns" id="shareRow"></div>
   </div>
+<section class="sec livx" id="livraisons">
+    <div class="bx-head">
+      <span class="bx-k">Partout à Abidjan, en Côte d’Ivoire et au-delà</span>
+      <h2 class="bx-t">Bonheur <em>Livraison</em></h2>
+      <span class="h2line" aria-hidden="true"><i></i></span>
+      <p class="bx-p">Mode, vivriers ou véhicules : vous commandez sur WhatsApp, nous livrons à domicile. Paiement à la livraison.</p>
+    </div>
+    <div class="liv-gal pub">
+      <figure class="lg-a"><img src="img/liv-pub-1.jpg" alt="Bonheur Livraison : livreuse à moto et camionnette aux couleurs Bonheur Livraison" loading="lazy"></figure>
+      <figure class="lg-b"><img src="img/liv-pub-2.jpg" alt="Un livreur Bonheur Livraison remet un colis à une cliente devant chez elle" loading="lazy"></figure>
+      <figure class="lg-c"><img src="img/liv-pub-3.jpg" alt="Livreur Bonheur Livraison avec un panier de produits frais au marché" loading="lazy"></figure>
+    </div>
+    <div class="d3-steps">
+      <article class="st3"><b>01 · Commandez</b><span>Un clic : votre sélection arrive sur notre WhatsApp.</span></article>
+      <article class="st3"><b>02 · Confirmez</b><span>Prix, taille, quantité, adresse : tout est validé avec vous.</span></article>
+      <article class="st3"><b>03 · Livraison 24–48 h</b><span>À domicile, suivie par WhatsApp. Vivriers livrés frais.</span></article>
+      <article class="st3"><b>04 · Payez à réception</b><span>Espèces ou Mobile Money, à la livraison.</span></article>
+    </div>
+  </section>
+
+<section class="sec pg" id="favoris"><div class="pg-empty" id="favEmpty">Aucun favori pour l’instant. Touchez le cœur ♡ sur un article pour le retrouver ici.</div><div class="vd" id="favGrid"></div></section>
+<section class="sec pg" id="recherche"><p class="pg-sub" id="srInfo"></p><div class="sr-cats" id="srCats"></div><div class="vd" id="srGrid"></div></section>
+<section class="sec pg" id="apropos">
+  <div class="ap">
+    <div class="ap-t">
+      <h2>Bonheur Market, <em>le bonheur à portée de clic</em></h2>
+      <p>Bonheur Market réunit en un seul endroit la mode (hommes, femmes, enfants, chaussures), les produits vivriers achetés directement chez les producteurs des villages, la vente et la location de voitures, et la livraison à domicile.</p>
+      <p>Vous choisissez sur le site, vous recevez le prix sur WhatsApp, et vous payez à la livraison ou par Mobile Money. Vous êtes vendeur ? Ouvrez votre boutique et vendez partout dans le monde.</p>
+    </div>
+    <div class="ap-c" id="contact">
+      <h3>Contact</h3>
+      <a class="gbtn wa" href="https://wa.me/2250749429923" target="_blank" rel="noopener">WhatsApp : +225 07 49 42 99 23</a>
+      <ul><li><b>Livraison</b> Toutes les communes d’Abidjan, 24 à 48 h</li><li><b>Paiement</b> À la livraison ou Mobile Money</li><li><b>Boutiques</b> <a href="#boutiques">Créer ma boutique →</a></li></ul>
+    </div>
+  </div>
+</section>
+<div class="tbar" id="tbar">
+  <div class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6" cy="17" r="2" fill="currentColor"/><circle cx="16.5" cy="17" r="2" fill="currentColor"/></svg><span><b>Livraison rapide</b>Abidjan et partout</span></div>
+  <div class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Paiement sécurisé</b>À la livraison ou Mobile Money</span></div>
+  <div class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/></svg><span><b>Service client</b>À votre écoute sur WhatsApp</span></div>
+  <div class="tb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 9h18M9 3l3 18 3-18" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span><b>Qualité garantie</b>Articles vérifiés</span></div>
+  <div class="tb tbb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/><path d="M7.5 14c2.4 3 6.6 3 9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Bonheur Market</b>Le bonheur à portée de clic !</span></div>
+</div>
+
 </main>
 <button type="button" class="cfab" id="cFab" aria-label="Ouvrir le panier"><span class="ci"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>Panier</b><i id="cFabN">0</i></button>
 <div class="cdr" id="cart" role="dialog" aria-modal="true" aria-labelledby="cT">
@@ -842,22 +1454,47 @@ footer{color:var(--taupe);text-align:center;letter-spacing:.04em}
   </div>
 </div>
 
+<button type="button" class="acct-btn" id="acctBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c1.6-4 4.6-6 8-6s6.4 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="acctLbl">Espace vendeur</span></button>
+<div class="ord acct" id="acct" role="dialog" aria-modal="true" aria-labelledby="acT">
+  <div class="ord-in acct-in">
+    <button type="button" class="lb-x" id="acX" aria-label="Fermer">×</button>
+    <div id="acLogin">
+      <h3 id="acT">Mon compte</h3>
+      <p class="ac-s">Inscrivez-vous avec votre numéro et un mot de passe. Votre compte vous permet de créer et gérer <b>votre</b> boutique : personne d’autre ne peut la contrôler.</p>
+      <form id="acF" class="car-f">
+        <label>Numéro de téléphone (WhatsApp)<input type="tel" name="phone" required autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ex. : 07 49 42 99 23"></label>
+        <label>Mot de passe (8 caractères minimum)<input type="password" name="pw" required minlength="8" autocomplete="current-password" maxlength="72"></label>
+        <label class="ac-nm" hidden>Votre nom (pour l’inscription)<input type="text" name="nm" maxlength="60" autocomplete="name"></label>
+        <div class="ac-row"><button type="submit" class="ord-go">Se connecter</button><button type="button" class="ac-alt" id="acSignup">Créer un compte</button></div>
+        <p class="ac-msg" id="acMsg" role="status"></p>
+      </form>
+    </div>
+    <div id="acDash" hidden>
+      <div class="ac-head"><h3 id="acHello">Mon espace</h3><button type="button" class="ac-alt" id="acOut">Se déconnecter</button></div>
+      <div id="acAdmin" hidden></div>
+      <div id="acShop"></div>
+    </div>
+  </div>
+</div>
 
-<footer class="wrap"><div data-t="foot"></div><div data-t="foot2"></div></footer>
 
-<nav class="tabbar" aria-label="Navigation">
-  <a href="#top" class="on"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></span><b data-t="tHome"></b></a>
-  <a href="#boutiques"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1-4H5L4 9Zm1 0v11h14V9M10 20v-6h4v6"/></svg></span><b>Boutiques</b></a><a href="#mode"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6l-1 4 4 13H6l4-13-1-4Z"/></svg></span><b>Mode</b></a>
-  <a href="#livraisons"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4M12 11v10"/></svg></span><b>Livraison</b></a>
-  <a href="#partager"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v7h14v-7"/></svg></span><b data-t="tShare"></b></a>
+<footer class="wrap"><div data-t="foot"></div><div data-t="foot2"></div><details class="cred-d"><summary>Mentions &amp; crédits photos</summary>Photos vivriers : Wikimedia Commons — Rukkyah, V. Argenberg, Dadrik, B. Tarpenning, S. Bauer, G. Green, L. E. Clark &amp; T. C. H. Sunderland, Samsule2, Uthman Salma, D. Paullll, Popo le Chien, T. K. Naliaka, M. Pilachowski, Wilfredor, Sarah and Jason, Zmu’az4Z, BishopNana, B. Balusamy, Llez, daSupremo, BeraDigle, DenesFeri, JoabJacob, Takeaway, R. Gairshail, Sznu, S. Acharya, Abisoye81, Kritzolina, G. Chernilevsky, Aastha12gogo, B722N, Fir0002, I. Leidus, R. N. Nacor, K. Nathan, M. Kozlenko, Jacoma226, Rubel Das, Lexlex et autres contributeurs (CC BY / CC BY-SA / CC0 / domaine public).</details></footer>
+
+<nav class="bmtab" aria-label="Navigation">
+  <a href="#accueil" data-p="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><b>Accueil</b></a>
+  <a href="#vetements" data-p="vetements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 2-2 3-4 3s-3.5-1-4-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Vêtements</b></a>
+  <a href="#vivriers" data-p="vivriers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7c0-2 1-3.5 3-4M12 7c-1.5-1.8-3.5-2-5-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b>Vivriers</b></a>
+  <a href="#voitures" data-p="voitures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3l2-5h14l2 5v3zM3 15v3h3v-3m12 0v3h3v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="13" r="1.2" fill="currentColor"/><circle cx="16.5" cy="13" r="1.2" fill="currentColor"/></svg><b>Voitures</b></a>
+  <a href="#favoris" data-p="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>Favoris</b></a>
 </nav>
+
 
 <a class="fab" id="fab" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8.5c0 3.5 2.6 6.5 6.4 6.6l.9-1.5-1.8-.9-.8.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.8-.9-1.8L9 8.5Z" fill="currentColor"/></svg> <span data-t="fabT"></span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // Lien public de la page (pour le partage)
-const MP = [["robes", "RB-01", "img/mode/robes-01.jpg", 529, 800], ["robes", "RB-02", "img/mode/robes-02.jpg", 535, 800], ["robes", "RB-03", "img/mode/robes-03.jpg", 528, 800], ["robes", "RB-04", "img/mode/robes-04.jpg", 534, 800], ["robes", "RB-05", "img/mode/robes-05.jpg", 522, 800], ["robes", "RB-06", "img/mode/robes-06.jpg", 526, 800], ["robes", "RB-07", "img/mode/robes-07.jpg", 640, 797], ["brodes", "EB-01", "img/mode/brodes-01.jpg", 602, 800], ["brodes", "EB-02", "img/mode/brodes-02.jpg", 607, 800], ["brodes", "EB-03", "img/mode/brodes-03.jpg", 600, 800], ["brodes", "EB-04", "img/mode/brodes-04.jpg", 603, 800], ["brodes", "EB-05", "img/mode/brodes-05.jpg", 607, 800], ["brodes", "EB-06", "img/mode/brodes-06.jpg", 600, 800], ["brodes", "EB-07", "img/mode/brodes-07.jpg", 608, 800], ["brodes", "EB-08", "img/mode/brodes-08.jpg", 600, 800], ["brodes", "EB-09", "img/mode/brodes-09.jpg", 576, 800], ["brodes", "EB-10", "img/mode/brodes-10.jpg", 576, 800], ["brodes", "EB-11", "img/mode/brodes-11.jpg", 576, 800], ["brodes", "EB-12", "img/mode/brodes-12.jpg", 576, 800], ["chempant", "CP-01", "img/mode/chempant-01.jpg", 640, 774], ["chempant", "CP-02", "img/mode/chempant-02.jpg", 640, 746], ["chempant", "CP-03", "img/mode/chempant-03.jpg", 640, 744], ["chempant", "CP-04", "img/mode/chempant-04.jpg", 640, 800], ["chempant", "CP-05", "img/mode/chempant-05.jpg", 640, 749], ["chempant", "CP-06", "img/mode/chempant-06.jpg", 600, 800], ["chempant", "CP-07", "img/mode/chempant-07.jpg", 600, 800], ["chempant", "CP-08", "img/mode/chempant-08.jpg", 600, 800], ["chempant", "CP-09", "img/mode/chempant-09.jpg", 600, 800], ["colrond", "CR-01", "img/mode/colrond-01.jpg", 533, 800], ["colrond", "CR-02", "img/mode/colrond-02.jpg", 533, 800], ["colrond", "CR-03", "img/mode/colrond-03.jpg", 533, 800], ["colrond", "CR-04", "img/mode/colrond-04.jpg", 533, 800], ["colrond", "CR-05", "img/mode/colrond-05.jpg", 533, 800], ["chemshort", "CS-01", "img/mode/chemshort-01.jpg", 544, 800], ["chemshort", "CS-02", "img/mode/chemshort-02.jpg", 534, 800], ["chemshort", "CS-03", "img/mode/chemshort-03.jpg", 539, 800], ["chemshort", "CS-04", "img/mode/chemshort-04.jpg", 544, 800], ["chemshort", "CS-05", "img/mode/chemshort-05.jpg", 516, 800], ["chemshort", "CS-06", "img/mode/chemshort-06.jpg", 640, 749], ["chemshort", "CS-07", "img/mode/chemshort-07.jpg", 536, 800], ["chemshort", "CS-08", "img/mode/chemshort-08.jpg", 628, 800], ["chemshort", "CS-09", "img/mode/chemshort-09.jpg", 640, 766], ["chemshort", "CS-10", "img/mode/chemshort-10.jpg", 600, 800], ["chemshort", "CS-11", "img/mode/chemshort-11.jpg", 640, 700], ["poloshort", "PS-01", "img/mode/poloshort-01.jpg", 601, 800], ["poloshort", "PS-02", "img/mode/poloshort-02.jpg", 601, 800], ["poloshort", "PS-03", "img/mode/poloshort-03.jpg", 601, 800], ["poloshort", "PS-04", "img/mode/poloshort-04.jpg", 601, 800], ["poloshort", "PS-05", "img/mode/poloshort-05.jpg", 601, 800], ["poloshort", "PS-06", "img/mode/poloshort-06.jpg", 601, 800], ["poloshort", "PS-07", "img/mode/poloshort-07.jpg", 601, 800], ["poloshort", "PS-08", "img/mode/poloshort-08.jpg", 601, 800], ["poloshort", "PS-09", "img/mode/poloshort-09.jpg", 602, 800], ["poloshort", "PS-10", "img/mode/poloshort-10.jpg", 601, 800], ["poloshort", "PS-11", "img/mode/poloshort-11.jpg", 601, 800], ["teeshort", "TS-01", "img/mode/teeshort-01.jpg", 600, 800], ["teeshort", "TS-02", "img/mode/teeshort-02.jpg", 532, 800], ["teeshort", "TS-03", "img/mode/teeshort-03.jpg", 600, 800], ["teeshort", "TS-04", "img/mode/teeshort-04.jpg", 600, 800], ["teeshort", "TS-05", "img/mode/teeshort-05.jpg", 594, 800], ["teeshort", "TS-06", "img/mode/teeshort-06.jpg", 520, 800], ["teeshort", "TS-07", "img/mode/teeshort-07.jpg", 596, 800], ["teeshort", "TS-08", "img/mode/teeshort-08.jpg", 600, 800], ["surv", "SV-01", "img/mode/surv-01.jpg", 600, 800], ["surv", "SV-02", "img/mode/surv-02.jpg", 600, 800], ["surv", "SV-03", "img/mode/surv-03.jpg", 601, 800], ["surv", "SV-04", "img/mode/surv-04.jpg", 600, 800], ["surv", "SV-05", "img/mode/surv-05.jpg", 600, 800], ["surv", "SV-06", "img/mode/surv-06.jpg", 600, 800], ["surv", "SV-07", "img/mode/surv-07.jpg", 600, 800], ["jeans", "JN-01", "img/mode/jeans-01.jpg", 600, 800], ["jeans", "JN-02", "img/mode/jeans-02.jpg", 600, 800], ["jeans", "JN-03", "img/mode/jeans-03.jpg", 600, 800], ["jeans", "JN-04", "img/mode/jeans-04.jpg", 600, 800], ["jeans", "JN-05", "img/mode/jeans-05.jpg", 600, 800], ["jeans", "JN-06", "img/mode/jeans-06.jpg", 600, 800], ["jeans", "JN-07", "img/mode/jeans-07.jpg", 600, 800], ["jeans", "JN-08", "img/mode/jeans-08.jpg", 600, 800], ["jeans", "JN-09", "img/mode/jeans-09.jpg", 600, 800], ["jeans", "JN-10", "img/mode/jeans-10.jpg", 600, 800], ["jeans", "JN-11", "img/mode/jeans-11.jpg", 600, 800], ["jeans", "JN-12", "img/mode/jeans-12.jpg", 600, 800], ["jeans", "JN-13", "img/mode/jeans-13.jpg", 600, 800], ["jeans", "JN-14", "img/mode/jeans-14.jpg", 600, 800], ["jeans", "JN-15", "img/mode/jeans-15.jpg", 600, 800], ["jeans", "JN-16", "img/mode/jeans-16.jpg", 600, 800], ["jeans", "JN-17", "img/mode/jeans-17.jpg", 600, 800], ["jeans", "JN-18", "img/mode/jeans-18.jpg", 600, 800], ["jeans", "JN-19", "img/mode/jeans-19.jpg", 600, 800], ["jeans", "JN-20", "img/mode/jeans-20.jpg", 600, 800], ["jeans", "JN-21", "img/mode/jeans-21.jpg", 600, 800], ["jeans", "JN-22", "img/mode/jeans-22.jpg", 600, 800], ["jeans", "JN-23", "img/mode/jeans-23.jpg", 600, 800], ["jeans", "JN-24", "img/mode/jeans-24.jpg", 600, 800], ["jeans", "JN-25", "img/mode/jeans-25.jpg", 600, 800], ["jeans", "JN-26", "img/mode/jeans-26.jpg", 600, 800], ["jeans", "JN-27", "img/mode/jeans-27.jpg", 600, 800], ["jeans", "JN-28", "img/mode/jeans-28.jpg", 640, 640], ["jeans", "JN-29", "img/mode/jeans-29.jpg", 640, 650], ["jeans", "JN-30", "img/mode/jeans-30.jpg", 505, 800], ["jeans", "JN-31", "img/mode/jeans-31.jpg", 640, 581], ["jeans", "JN-32", "img/mode/jeans-32.jpg", 640, 640], ["jeans", "JN-33", "img/mode/jeans-33.jpg", 443, 800], ["jeans", "JN-34", "img/mode/jeans-34.jpg", 640, 640], ["jeans", "JN-35", "img/mode/jeans-35.jpg", 640, 640], ["jeans", "JN-36", "img/mode/jeans-36.jpg", 640, 647], ["jeans", "JN-37", "img/mode/jeans-37.jpg", 640, 640], ["jeans", "JN-38", "img/mode/jeans-38.jpg", 640, 647], ["jeans", "JN-39", "img/mode/jeans-39.jpg", 533, 800], ["jeans", "JN-40", "img/mode/jeans-40.jpg", 640, 585], ["jeans", "JN-41", "img/mode/jeans-41.jpg", 597, 800], ["jeans", "JN-42", "img/mode/jeans-42.jpg", 640, 640], ["jeans", "JN-43", "img/mode/jeans-43.jpg", 533, 800], ["jeans", "JN-44", "img/mode/jeans-44.jpg", 640, 640], ["jeans", "JN-45", "img/mode/jeans-45.jpg", 640, 640], ["jeans", "JN-46", "img/mode/jeans-46.jpg", 597, 800], ["jeans", "JN-47", "img/mode/jeans-47.jpg", 640, 640], ["jeans", "JN-48", "img/mode/jeans-48.jpg", 640, 640], ["jeans", "JN-49", "img/mode/jeans-49.jpg", 640, 640], ["jeans", "JN-50", "img/mode/jeans-50.jpg", 640, 640], ["jeans", "JN-51", "img/mode/jeans-51.jpg", 640, 640], ["jeans", "JN-52", "img/mode/jeans-52.jpg", 640, 640], ["jeans", "JN-53", "img/mode/jeans-53.jpg", 640, 640], ["jeans", "JN-54", "img/mode/jeans-54.jpg", 640, 640], ["jeans", "JN-55", "img/mode/jeans-55.jpg", 640, 640], ["jeans", "JN-56", "img/mode/jeans-56.jpg", 640, 640], ["jeans", "JN-57", "img/mode/jeans-57.jpg", 640, 640], ["jeans", "JN-58", "img/mode/jeans-58.jpg", 640, 640], ["pant", "PT-01", "img/mode/pant-01.jpg", 640, 640], ["pant", "PT-02", "img/mode/pant-02.jpg", 640, 640], ["pant", "PT-03", "img/mode/pant-03.jpg", 640, 640], ["pant", "PT-04", "img/mode/pant-04.jpg", 575, 800], ["pant", "PT-05", "img/mode/pant-05.jpg", 601, 800], ["pant", "PT-06", "img/mode/pant-06.jpg", 584, 800], ["pant", "PT-07", "img/mode/pant-07.jpg", 600, 800], ["pant", "PT-08", "img/mode/pant-08.jpg", 640, 640], ["pant", "PT-09", "img/mode/pant-09.jpg", 640, 640], ["pant", "PT-10", "img/mode/pant-10.jpg", 640, 640], ["pant", "PT-11", "img/mode/pant-11.jpg", 640, 640], ["pant", "PT-12", "img/mode/pant-12.jpg", 450, 800], ["shorts", "SJ-01", "img/mode/shorts-01.jpg", 640, 650], ["shorts", "SJ-02", "img/mode/shorts-02.jpg", 640, 647], ["shorts", "SJ-03", "img/mode/shorts-03.jpg", 640, 644], ["shorts", "SJ-04", "img/mode/shorts-04.jpg", 640, 633], ["shorts", "SJ-05", "img/mode/shorts-05.jpg", 640, 640], ["shorts", "SJ-06", "img/mode/shorts-06.jpg", 640, 640], ["shorts", "SJ-07", "img/mode/shorts-07.jpg", 640, 638], ["shorts", "SJ-08", "img/mode/shorts-08.jpg", 640, 640], ["shorts", "SJ-09", "img/mode/shorts-09.jpg", 640, 640], ["shorts", "SJ-10", "img/mode/shorts-10.jpg", 640, 640], ["shorts", "SJ-11", "img/mode/shorts-11.jpg", 640, 640], ["shorts", "SJ-12", "img/mode/shorts-12.jpg", 640, 640], ["shorts", "SJ-13", "img/mode/shorts-13.jpg", 510, 800], ["shorts", "SJ-14", "img/mode/shorts-14.jpg", 530, 800], ["shorts", "SJ-15", "img/mode/shorts-15.jpg", 520, 800], ["shorts", "SJ-16", "img/mode/shorts-16.jpg", 547, 800], ["shorts", "SJ-17", "img/mode/shorts-17.jpg", 600, 800], ["shorts", "SJ-18", "img/mode/shorts-18.jpg", 519, 800], ["shorts", "SJ-19", "img/mode/shorts-19.jpg", 600, 800], ["shorts", "SJ-20", "img/mode/shorts-20.jpg", 556, 800], ["shorts", "SJ-21", "img/mode/shorts-21.jpg", 510, 800], ["shorts", "SJ-22", "img/mode/shorts-22.jpg", 539, 800], ["shorts", "SJ-23", "img/mode/shorts-23.jpg", 544, 800], ["shorts", "SJ-24", "img/mode/shorts-24.jpg", 530, 800], ["shorts", "SJ-25", "img/mode/shorts-25.jpg", 510, 800], ["chemises", "CH-01", "img/mode/chemises-01.jpg", 640, 640], ["chemises", "CH-02", "img/mode/chemises-02.jpg", 640, 640], ["chemises", "CH-03", "img/mode/chemises-03.jpg", 640, 640], ["chemises", "CH-04", "img/mode/chemises-04.jpg", 640, 640], ["chemises", "CH-05", "img/mode/chemises-05.jpg", 640, 640], ["chemises", "CH-06", "img/mode/chemises-06.jpg", 640, 640], ["chemises", "CH-07", "img/mode/chemises-07.jpg", 640, 640], ["chemises", "CH-08", "img/mode/chemises-08.jpg", 640, 640], ["chemises", "CH-09", "img/mode/chemises-09.jpg", 640, 640], ["polos", "PL-01", "img/mode/polos-01.jpg", 640, 800], ["polos", "PL-02", "img/mode/polos-02.jpg", 640, 706], ["polos", "PL-03", "img/mode/polos-03.jpg", 640, 706], ["polos", "PL-04", "img/mode/polos-04.jpg", 640, 726], ["polos", "PL-05", "img/mode/polos-05.jpg", 640, 794], ["polos", "PL-06", "img/mode/polos-06.jpg", 533, 800], ["polos", "PL-07", "img/mode/polos-07.jpg", 533, 800], ["polos", "PL-08", "img/mode/polos-08.jpg", 533, 800], ["polos", "PL-09", "img/mode/polos-09.jpg", 640, 769], ["polos", "PL-10", "img/mode/polos-10.jpg", 533, 800], ["polos", "PL-11", "img/mode/polos-11.jpg", 533, 800], ["polos", "PL-12", "img/mode/polos-12.jpg", 600, 800], ["polos", "PL-13", "img/mode/polos-13.jpg", 640, 585], ["polozip", "PZ-01", "img/mode/polozip-01.jpg", 640, 472], ["polozip", "PZ-02", "img/mode/polozip-02.jpg", 640, 499], ["polozip", "PZ-03", "img/mode/polozip-03.jpg", 640, 503], ["polozip", "PZ-04", "img/mode/polozip-04.jpg", 640, 493], ["polozip", "PZ-05", "img/mode/polozip-05.jpg", 640, 580], ["polozip", "PZ-06", "img/mode/polozip-06.jpg", 640, 585], ["polozip", "PZ-07", "img/mode/polozip-07.jpg", 640, 450], ["tshirts", "TE-01", "img/mode/tshirts-01.jpg", 599, 800], ["tshirts", "TE-02", "img/mode/tshirts-02.jpg", 599, 800], ["tshirts", "TE-03", "img/mode/tshirts-03.jpg", 599, 800], ["tshirts", "TE-04", "img/mode/tshirts-04.jpg", 480, 800], ["tshirts", "TE-05", "img/mode/tshirts-05.jpg", 503, 800], ["tshirts", "TE-06", "img/mode/tshirts-06.jpg", 446, 800], ["tshirts", "TE-07", "img/mode/tshirts-07.jpg", 461, 800], ["tshirts", "TE-08", "img/mode/tshirts-08.jpg", 451, 800], ["tshirts", "TE-09", "img/mode/tshirts-09.jpg", 470, 800], ["tshirts", "TE-10", "img/mode/tshirts-10.jpg", 600, 800], ["tshirts", "TE-11", "img/mode/tshirts-11.jpg", 471, 800], ["tshirts", "TE-12", "img/mode/tshirts-12.jpg", 451, 800], ["tshirts", "TE-13", "img/mode/tshirts-13.jpg", 469, 800], ["tshirts", "TE-14", "img/mode/tshirts-14.jpg", 470, 800], ["tshirts", "TE-15", "img/mode/tshirts-15.jpg", 461, 800], ["tshirts", "TE-16", "img/mode/tshirts-16.jpg", 471, 800], ["tshirts", "TE-17", "img/mode/tshirts-17.jpg", 454, 800], ["tshirts", "TE-18", "img/mode/tshirts-18.jpg", 600, 800], ["tshirts", "TE-19", "img/mode/tshirts-19.jpg", 447, 800], ["tshirts", "TE-20", "img/mode/tshirts-20.jpg", 461, 800], ["tshirts", "TE-21", "img/mode/tshirts-21.jpg", 486, 800], ["tshirts", "TE-22", "img/mode/tshirts-22.jpg", 447, 800], ["tshirts", "TE-23", "img/mode/tshirts-23.jpg", 459, 800], ["tshirts", "TE-24", "img/mode/tshirts-24.jpg", 457, 800], ["tshirts", "TE-25", "img/mode/tshirts-25.jpg", 600, 800], ["tshirts", "TE-26", "img/mode/tshirts-26.jpg", 600, 800], ["tshirts", "TE-27", "img/mode/tshirts-27.jpg", 640, 671], ["tshirts", "TE-28", "img/mode/tshirts-28.jpg", 601, 800], ["tshirts", "TE-29", "img/mode/tshirts-29.jpg", 601, 800], ["tshirts", "TE-30", "img/mode/tshirts-30.jpg", 601, 800], ["tshirts", "TE-31", "img/mode/tshirts-31.jpg", 601, 800], ["tshirts", "TE-32", "img/mode/tshirts-32.jpg", 640, 611], ["tshirts", "TE-33", "img/mode/tshirts-33.jpg", 600, 800], ["tshirts", "TE-34", "img/mode/tshirts-34.jpg", 600, 800], ["tshirts", "TE-35", "img/mode/tshirts-35.jpg", 640, 640], ["tshirts", "TE-36", "img/mode/tshirts-36.jpg", 640, 640], ["tshirts", "TE-37", "img/mode/tshirts-37.jpg", 640, 700], ["tshirts", "TE-38", "img/mode/tshirts-38.jpg", 640, 640], ["tshirts", "TE-39", "img/mode/tshirts-39.jpg", 640, 700], ["tshirts", "TE-40", "img/mode/tshirts-40.jpg", 640, 700], ["tshirts", "TE-41", "img/mode/tshirts-41.jpg", 640, 700], ["tshirts", "TE-42", "img/mode/tshirts-42.jpg", 640, 700], ["tshirts", "TE-43", "img/mode/tshirts-43.jpg", 640, 700], ["tshirts", "TE-44", "img/mode/tshirts-44.jpg", 640, 700], ["tshirts", "TE-45", "img/mode/tshirts-45.jpg", 640, 700], ["tshirts", "TE-46", "img/mode/tshirts-46.jpg", 640, 700], ["tshirts", "TE-47", "img/mode/tshirts-47.jpg", 640, 700], ["tshirts", "TE-48", "img/mode/tshirts-48.jpg", 640, 700], ["tshirts", "TE-49", "img/mode/tshirts-49.jpg", 640, 700], ["tshirts", "TE-50", "img/mode/tshirts-50.jpg", 640, 700], ["tshirts", "TE-51", "img/mode/tshirts-51.jpg", 640, 640], ["tshirts", "TE-52", "img/mode/tshirts-52.jpg", 640, 700], ["tshirts", "TE-53", "img/mode/tshirts-53.jpg", 640, 640], ["tshirts", "TE-54", "img/mode/tshirts-54.jpg", 640, 640], ["tshirts", "TE-55", "img/mode/tshirts-55.jpg", 640, 640], ["tshirts", "TE-56", "img/mode/tshirts-56.jpg", 478, 800], ["tshirts", "TE-57", "img/mode/tshirts-57.jpg", 640, 640], ["debardeurs", "DB-01", "img/mode/debardeurs-01.jpg", 640, 514], ["debardeurs", "DB-02", "img/mode/debardeurs-02.jpg", 640, 514], ["debardeurs", "DB-03", "img/mode/debardeurs-03.jpg", 640, 514], ["debardeurs", "DB-04", "img/mode/debardeurs-04.jpg", 640, 514], ["debardeurs", "DB-05", "img/mode/debardeurs-05.jpg", 640, 514], ["debardeurs", "DB-06", "img/mode/debardeurs-06.jpg", 640, 514], ["debardeurs", "DB-07", "img/mode/debardeurs-07.jpg", 640, 514], ["debardeurs", "DB-08", "img/mode/debardeurs-08.jpg", 640, 514], ["debardeurs", "DB-09", "img/mode/debardeurs-09.jpg", 640, 514], ["debardeurs", "DB-10", "img/mode/debardeurs-10.jpg", 640, 514], ["debardeurs", "DB-11", "img/mode/debardeurs-11.jpg", 640, 514], ["debardeurs", "DB-12", "img/mode/debardeurs-12.jpg", 640, 514], ["debardeurs", "DB-13", "img/mode/debardeurs-13.jpg", 640, 514], ["debardeurs", "DB-14", "img/mode/debardeurs-14.jpg", 640, 514], ["debardeurs", "DB-15", "img/mode/debardeurs-15.jpg", 640, 514], ["debardeurs", "DB-16", "img/mode/debardeurs-16.jpg", 640, 514], ["debardeurs", "DB-17", "img/mode/debardeurs-17.jpg", 640, 514], ["debardeurs", "DB-18", "img/mode/debardeurs-18.jpg", 640, 514], ["debardeurs", "DB-19", "img/mode/debardeurs-19.jpg", 640, 514], ["debardeurs", "DB-20", "img/mode/debardeurs-20.jpg", 640, 514], ["debardeurs", "DB-21", "img/mode/debardeurs-21.jpg", 640, 647], ["debardeurs", "DB-22", "img/mode/debardeurs-22.jpg", 640, 514], ["debardeurs", "DB-23", "img/mode/debardeurs-23.jpg", 640, 652], ["debardeurs", "DB-24", "img/mode/debardeurs-24.jpg", 640, 631], ["debardeurs", "DB-25", "img/mode/debardeurs-25.jpg", 640, 637], ["debardeurs", "DB-26", "img/mode/debardeurs-26.jpg", 640, 674], ["debardeurs", "DB-27", "img/mode/debardeurs-27.jpg", 640, 645], ["debardeurs", "DB-28", "img/mode/debardeurs-28.jpg", 640, 658], ["debardeurs", "DB-29", "img/mode/debardeurs-29.jpg", 640, 640], ["debardeurs", "DB-30", "img/mode/debardeurs-30.jpg", 640, 665], ["debardeurs", "DB-31", "img/mode/debardeurs-31.jpg", 640, 656], ["debardeurs", "DB-32", "img/mode/debardeurs-32.jpg", 640, 651], ["debardeurs", "DB-33", "img/mode/debardeurs-33.jpg", 640, 514], ["debardeurs", "DB-34", "img/mode/debardeurs-34.jpg", 640, 514], ["debardeurs", "DB-35", "img/mode/debardeurs-35.jpg", 640, 636], ["pulls", "PU-01", "img/mode/pulls-01.jpg", 640, 615], ["pulls", "PU-02", "img/mode/pulls-02.jpg", 640, 529], ["pulls", "PU-03", "img/mode/pulls-03.jpg", 640, 594], ["pulls", "PU-04", "img/mode/pulls-04.jpg", 640, 583], ["pulls", "PU-05", "img/mode/pulls-05.jpg", 640, 567], ["pulls", "PU-06", "img/mode/pulls-06.jpg", 640, 617], ["pulls", "PU-07", "img/mode/pulls-07.jpg", 640, 590], ["pulls", "PU-08", "img/mode/pulls-08.jpg", 640, 588], ["pulls", "PU-09", "img/mode/pulls-09.jpg", 640, 635], ["pulls", "PU-10", "img/mode/pulls-10.jpg", 640, 599], ["pulls", "PU-11", "img/mode/pulls-11.jpg", 640, 602], ["pulls", "PU-12", "img/mode/pulls-12.jpg", 640, 617], ["pulls", "PU-13", "img/mode/pulls-13.jpg", 640, 590], ["vestes", "VB-01", "img/mode/vestes-01.jpg", 590, 800], ["vestes", "VB-02", "img/mode/vestes-02.jpg", 640, 766], ["vestes", "VB-03", "img/mode/vestes-03.jpg", 632, 800], ["vestes", "VB-04", "img/mode/vestes-04.jpg", 617, 800], ["vestes", "VB-05", "img/mode/vestes-05.jpg", 586, 800], ["vestes", "VB-06", "img/mode/vestes-06.jpg", 640, 776], ["vestes", "VB-07", "img/mode/vestes-07.jpg", 603, 800], ["vestes", "VB-08", "img/mode/vestes-08.jpg", 595, 800], ["vestes", "VB-09", "img/mode/vestes-09.jpg", 626, 800], ["vestes", "VB-10", "img/mode/vestes-10.jpg", 629, 800], ["vestes", "VB-11", "img/mode/vestes-11.jpg", 600, 800], ["vestes", "VB-12", "img/mode/vestes-12.jpg", 600, 800], ["vestes", "VB-13", "img/mode/vestes-13.jpg", 640, 800], ["vestes", "VB-14", "img/mode/vestes-14.jpg", 640, 773], ["vestes", "VB-15", "img/mode/vestes-15.jpg", 609, 800], ["vestes", "VB-16", "img/mode/vestes-16.jpg", 600, 800], ["vestes", "VB-17", "img/mode/vestes-17.jpg", 639, 800], ["vestes", "VB-18", "img/mode/vestes-18.jpg", 640, 779], ["vestes", "VB-19", "img/mode/vestes-19.jpg", 615, 800], ["vestes", "VB-20", "img/mode/vestes-20.jpg", 640, 785], ["vestes", "VB-21", "img/mode/vestes-21.jpg", 604, 800], ["vestes", "VB-22", "img/mode/vestes-22.jpg", 624, 800], ["vestes", "VB-23", "img/mode/vestes-23.jpg", 621, 800], ["vestes", "VB-24", "img/mode/vestes-24.jpg", 599, 800], ["vestes", "VB-25", "img/mode/vestes-25.jpg", 600, 800], ["vestes", "VB-26", "img/mode/vestes-26.jpg", 640, 791], ["vestes", "VB-27", "img/mode/vestes-27.jpg", 575, 800], ["vestes", "VB-28", "img/mode/vestes-28.jpg", 601, 800], ["vestes", "VB-29", "img/mode/vestes-29.jpg", 632, 800], ["vestes", "VB-30", "img/mode/vestes-30.jpg", 634, 800], ["vestes", "VB-31", "img/mode/vestes-31.jpg", 626, 800], ["enfants", "EN-01", "img/mode/enfants-01.jpg", 640, 700], ["enfants", "EN-02", "img/mode/enfants-02.jpg", 640, 700], ["enfants", "EN-03", "img/mode/enfants-03.jpg", 600, 800], ["enfants", "EN-04", "img/mode/enfants-04.jpg", 600, 800], ["enfants", "EN-05", "img/mode/enfants-05.jpg", 600, 800], ["enfants", "EN-06", "img/mode/enfants-06.jpg", 600, 800], ["enfants", "EN-07", "img/mode/enfants-07.jpg", 600, 800], ["enfants", "EN-08", "img/mode/enfants-08.jpg", 600, 800], ["enfants", "EN-09", "img/mode/enfants-09.jpg", 600, 800], ["enfants", "EN-10", "img/mode/enfants-10.jpg", 600, 800], ["enfants", "EN-11", "img/mode/enfants-11.jpg", 600, 800], ["enfants", "EN-12", "img/mode/enfants-12.jpg", 600, 800], ["enfants", "EN-13", "img/mode/enfants-13.jpg", 600, 800], ["enfants", "EN-14", "img/mode/enfants-14.jpg", 600, 800], ["enfants", "EN-15", "img/mode/enfants-15.jpg", 640, 651], ["enfants", "EN-16", "img/mode/enfants-16.jpg", 592, 800], ["enfants", "EN-17", "img/mode/enfants-17.jpg", 634, 800], ["enfants", "EN-18", "img/mode/enfants-18.jpg", 640, 665], ["enfants", "EN-19", "img/mode/enfants-19.jpg", 640, 782], ["enfants", "EN-20", "img/mode/enfants-20.jpg", 640, 756], ["enfants", "EN-21", "img/mode/enfants-21.jpg", 640, 744], ["enfants", "EN-22", "img/mode/enfants-22.jpg", 640, 632], ["enfants", "EN-23", "img/mode/enfants-23.jpg", 640, 636], ["enfants", "EN-24", "img/mode/enfants-24.jpg", 640, 648], ["enfants", "EN-25", "img/mode/enfants-25.jpg", 640, 661], ["enfants", "EN-26", "img/mode/enfants-26.jpg", 612, 800], ["enfants", "EN-27", "img/mode/enfants-27.jpg", 640, 653], ["enfants", "EN-28", "img/mode/enfants-28.jpg", 640, 468], ["enfants", "EN-29", "img/mode/enfants-29.jpg", 640, 555], ["enfants", "EN-30", "img/mode/enfants-30.jpg", 640, 640], ["enfants", "EN-31", "img/mode/enfants-31.jpg", 577, 800], ["enfants", "EN-32", "img/mode/enfants-32.jpg", 482, 485], ["enfants", "EN-33", "img/mode/enfants-33.jpg", 600, 800], ["enfants", "EN-34", "img/mode/enfants-34.jpg", 640, 553], ["enfants", "EN-35", "img/mode/enfants-35.jpg", 640, 545], ["enfants", "EN-36", "img/mode/enfants-36.jpg", 640, 554], ["enfants", "EN-37", "img/mode/enfants-37.jpg", 640, 640], ["enfants", "EN-38", "img/mode/enfants-38.jpg", 616, 800], ["enfants", "EN-39", "img/mode/enfants-39.jpg", 512, 800], ["enfants", "EN-40", "img/mode/enfants-40.jpg", 640, 663], ["enfants", "EN-41", "img/mode/enfants-41.jpg", 520, 800], ["enfants", "EN-42", "img/mode/enfants-42.jpg", 640, 604], ["enfants", "EN-43", "img/mode/enfants-43.jpg", 542, 800], ["enfants", "EN-44", "img/mode/enfants-44.jpg", 640, 663], ["enfants", "EN-45", "img/mode/enfants-45.jpg", 640, 640], ["enfants", "EN-46", "img/mode/enfants-46.jpg", 640, 652], ["enfants", "EN-47", "img/mode/enfants-47.jpg", 640, 799], ["enfants", "EN-48", "img/mode/enfants-48.jpg", 621, 800], ["enfants", "EN-49", "img/mode/enfants-49.jpg", 640, 640], ["enfants", "EN-50", "img/mode/enfants-50.jpg", 606, 800], ["enfants", "EN-51", "img/mode/enfants-51.jpg", 640, 640], ["enfants", "EN-52", "img/mode/enfants-52.jpg", 600, 800], ["claquettes", "CL-01", "img/mode/claquettes-01.jpg", 640, 676], ["claquettes", "CL-02", "img/mode/claquettes-02.jpg", 640, 745], ["claquettes", "CL-03", "img/mode/claquettes-03.jpg", 640, 666], ["claquettes", "CL-04", "img/mode/claquettes-04.jpg", 640, 738], ["claquettes", "CL-05", "img/mode/claquettes-05.jpg", 640, 753], ["claquettes", "CL-06", "img/mode/claquettes-06.jpg", 640, 694], ["claquettes", "CL-07", "img/mode/claquettes-07.jpg", 640, 750], ["claquettes", "CL-08", "img/mode/claquettes-08.jpg", 640, 686], ["claquettes", "CL-09", "img/mode/claquettes-09.jpg", 640, 712], ["claquettes", "CL-10", "img/mode/claquettes-10.jpg", 640, 726], ["claquettes", "CL-11", "img/mode/claquettes-11.jpg", 640, 679], ["claquettes", "CL-12", "img/mode/claquettes-12.jpg", 640, 741]];
+const MP = [["robes", "RB-01", "img/mode/robes-01.jpg", 529, 800], ["robes", "RB-02", "img/mode/robes-02.jpg", 535, 800], ["robes", "RB-03", "img/mode/robes-03.jpg", 528, 800], ["robes", "RB-04", "img/mode/robes-04.jpg", 534, 800], ["robes", "RB-05", "img/mode/robes-05.jpg", 522, 800], ["robes", "RB-06", "img/mode/robes-06.jpg", 526, 800], ["robes", "RB-07", "img/mode/robes-07.jpg", 640, 797], ["brodes", "EB-01", "img/mode/brodes-01.jpg", 602, 800], ["brodes", "EB-02", "img/mode/brodes-02.jpg", 607, 800], ["brodes", "EB-03", "img/mode/brodes-03.jpg", 600, 800], ["brodes", "EB-04", "img/mode/brodes-04.jpg", 603, 800], ["brodes", "EB-05", "img/mode/brodes-05.jpg", 607, 800], ["brodes", "EB-06", "img/mode/brodes-06.jpg", 600, 800], ["brodes", "EB-07", "img/mode/brodes-07.jpg", 608, 800], ["brodes", "EB-08", "img/mode/brodes-08.jpg", 600, 800], ["brodes", "EB-09", "img/mode/brodes-09.jpg", 576, 800], ["brodes", "EB-10", "img/mode/brodes-10.jpg", 576, 800], ["brodes", "EB-11", "img/mode/brodes-11.jpg", 576, 800], ["brodes", "EB-12", "img/mode/brodes-12.jpg", 576, 800], ["chempant", "CP-01", "img/mode/chempant-01.jpg", 640, 774], ["chempant", "CP-02", "img/mode/chempant-02.jpg", 640, 746], ["chempant", "CP-03", "img/mode/chempant-03.jpg", 640, 744], ["chempant", "CP-04", "img/mode/chempant-04.jpg", 640, 800], ["chempant", "CP-05", "img/mode/chempant-05.jpg", 640, 749], ["chempant", "CP-06", "img/mode/chempant-06.jpg", 600, 800], ["chempant", "CP-07", "img/mode/chempant-07.jpg", 600, 800], ["chempant", "CP-08", "img/mode/chempant-08.jpg", 600, 800], ["chempant", "CP-09", "img/mode/chempant-09.jpg", 600, 800], ["colrond", "CR-01", "img/mode/colrond-01.jpg", 533, 800], ["colrond", "CR-02", "img/mode/colrond-02.jpg", 533, 800], ["colrond", "CR-03", "img/mode/colrond-03.jpg", 533, 800], ["colrond", "CR-04", "img/mode/colrond-04.jpg", 533, 800], ["colrond", "CR-05", "img/mode/colrond-05.jpg", 533, 800], ["chemshort", "CS-01", "img/mode/chemshort-01.jpg", 544, 800], ["chemshort", "CS-02", "img/mode/chemshort-02.jpg", 534, 800], ["chemshort", "CS-03", "img/mode/chemshort-03.jpg", 539, 800], ["chemshort", "CS-04", "img/mode/chemshort-04.jpg", 544, 800], ["chemshort", "CS-05", "img/mode/chemshort-05.jpg", 516, 800], ["chemshort", "CS-06", "img/mode/chemshort-06.jpg", 640, 749], ["chemshort", "CS-07", "img/mode/chemshort-07.jpg", 536, 800], ["chemshort", "CS-08", "img/mode/chemshort-08.jpg", 628, 800], ["chemshort", "CS-09", "img/mode/chemshort-09.jpg", 640, 766], ["chemshort", "CS-10", "img/mode/chemshort-10.jpg", 600, 800], ["chemshort", "CS-11", "img/mode/chemshort-11.jpg", 640, 700], ["poloshort", "PS-01", "img/mode/poloshort-01.jpg", 601, 800], ["poloshort", "PS-02", "img/mode/poloshort-02.jpg", 601, 800], ["poloshort", "PS-03", "img/mode/poloshort-03.jpg", 601, 800], ["poloshort", "PS-04", "img/mode/poloshort-04.jpg", 601, 800], ["poloshort", "PS-05", "img/mode/poloshort-05.jpg", 601, 800], ["poloshort", "PS-06", "img/mode/poloshort-06.jpg", 601, 800], ["poloshort", "PS-07", "img/mode/poloshort-07.jpg", 601, 800], ["poloshort", "PS-08", "img/mode/poloshort-08.jpg", 601, 800], ["poloshort", "PS-09", "img/mode/poloshort-09.jpg", 602, 800], ["poloshort", "PS-10", "img/mode/poloshort-10.jpg", 601, 800], ["poloshort", "PS-11", "img/mode/poloshort-11.jpg", 601, 800], ["teeshort", "TS-01", "img/mode/teeshort-01.jpg", 600, 800], ["teeshort", "TS-02", "img/mode/teeshort-02.jpg", 532, 800], ["teeshort", "TS-03", "img/mode/teeshort-03.jpg", 600, 800], ["teeshort", "TS-04", "img/mode/teeshort-04.jpg", 600, 800], ["teeshort", "TS-05", "img/mode/teeshort-05.jpg", 594, 800], ["teeshort", "TS-06", "img/mode/teeshort-06.jpg", 520, 800], ["teeshort", "TS-07", "img/mode/teeshort-07.jpg", 596, 800], ["teeshort", "TS-08", "img/mode/teeshort-08.jpg", 600, 800], ["surv", "SV-01", "img/mode/surv-01.jpg", 600, 800], ["surv", "SV-02", "img/mode/surv-02.jpg", 600, 800], ["surv", "SV-03", "img/mode/surv-03.jpg", 601, 800], ["surv", "SV-04", "img/mode/surv-04.jpg", 600, 800], ["surv", "SV-05", "img/mode/surv-05.jpg", 600, 800], ["surv", "SV-06", "img/mode/surv-06.jpg", 600, 800], ["surv", "SV-07", "img/mode/surv-07.jpg", 600, 800], ["jeans", "JN-01", "img/mode/jeans-01.jpg", 600, 800], ["jeans", "JN-02", "img/mode/jeans-02.jpg", 600, 800], ["jeans", "JN-03", "img/mode/jeans-03.jpg", 600, 800], ["jeans", "JN-04", "img/mode/jeans-04.jpg", 600, 800], ["jeans", "JN-05", "img/mode/jeans-05.jpg", 600, 800], ["jeans", "JN-06", "img/mode/jeans-06.jpg", 600, 800], ["jeans", "JN-07", "img/mode/jeans-07.jpg", 600, 800], ["jeans", "JN-08", "img/mode/jeans-08.jpg", 600, 800], ["jeans", "JN-09", "img/mode/jeans-09.jpg", 600, 800], ["jeans", "JN-10", "img/mode/jeans-10.jpg", 600, 800], ["jeans", "JN-11", "img/mode/jeans-11.jpg", 600, 800], ["jeans", "JN-12", "img/mode/jeans-12.jpg", 600, 800], ["jeans", "JN-13", "img/mode/jeans-13.jpg", 600, 800], ["jeans", "JN-14", "img/mode/jeans-14.jpg", 600, 800], ["jeans", "JN-15", "img/mode/jeans-15.jpg", 600, 800], ["jeans", "JN-16", "img/mode/jeans-16.jpg", 600, 800], ["jeans", "JN-17", "img/mode/jeans-17.jpg", 600, 800], ["jeans", "JN-18", "img/mode/jeans-18.jpg", 600, 800], ["jeans", "JN-19", "img/mode/jeans-19.jpg", 600, 800], ["jeans", "JN-20", "img/mode/jeans-20.jpg", 600, 800], ["jeans", "JN-21", "img/mode/jeans-21.jpg", 600, 800], ["jeans", "JN-22", "img/mode/jeans-22.jpg", 600, 800], ["jeans", "JN-23", "img/mode/jeans-23.jpg", 600, 800], ["jeans", "JN-24", "img/mode/jeans-24.jpg", 600, 800], ["jeans", "JN-25", "img/mode/jeans-25.jpg", 600, 800], ["jeans", "JN-26", "img/mode/jeans-26.jpg", 600, 800], ["jeans", "JN-27", "img/mode/jeans-27.jpg", 600, 800], ["jeans", "JN-28", "img/mode/jeans-28.jpg", 640, 640], ["jeans", "JN-29", "img/mode/jeans-29.jpg", 640, 650], ["jeans", "JN-30", "img/mode/jeans-30.jpg", 505, 800], ["jeans", "JN-31", "img/mode/jeans-31.jpg", 640, 581], ["jeans", "JN-32", "img/mode/jeans-32.jpg", 640, 640], ["jeans", "JN-33", "img/mode/jeans-33.jpg", 443, 800], ["jeans", "JN-34", "img/mode/jeans-34.jpg", 640, 640], ["jeans", "JN-35", "img/mode/jeans-35.jpg", 640, 640], ["jeans", "JN-36", "img/mode/jeans-36.jpg", 640, 647], ["jeans", "JN-37", "img/mode/jeans-37.jpg", 640, 640], ["jeans", "JN-38", "img/mode/jeans-38.jpg", 640, 647], ["jeans", "JN-39", "img/mode/jeans-39.jpg", 533, 800], ["jeans", "JN-40", "img/mode/jeans-40.jpg", 640, 585], ["jeans", "JN-41", "img/mode/jeans-41.jpg", 597, 800], ["jeans", "JN-42", "img/mode/jeans-42.jpg", 640, 640], ["jeans", "JN-43", "img/mode/jeans-43.jpg", 533, 800], ["jeans", "JN-44", "img/mode/jeans-44.jpg", 640, 640], ["jeans", "JN-45", "img/mode/jeans-45.jpg", 640, 640], ["jeans", "JN-46", "img/mode/jeans-46.jpg", 597, 800], ["jeans", "JN-47", "img/mode/jeans-47.jpg", 640, 640], ["jeans", "JN-48", "img/mode/jeans-48.jpg", 640, 640], ["jeans", "JN-49", "img/mode/jeans-49.jpg", 640, 640], ["jeans", "JN-50", "img/mode/jeans-50.jpg", 640, 640], ["jeans", "JN-51", "img/mode/jeans-51.jpg", 640, 640], ["jeans", "JN-52", "img/mode/jeans-52.jpg", 640, 640], ["jeans", "JN-53", "img/mode/jeans-53.jpg", 640, 640], ["jeans", "JN-54", "img/mode/jeans-54.jpg", 640, 640], ["jeans", "JN-55", "img/mode/jeans-55.jpg", 640, 640], ["jeans", "JN-56", "img/mode/jeans-56.jpg", 640, 640], ["jeans", "JN-57", "img/mode/jeans-57.jpg", 640, 640], ["jeans", "JN-58", "img/mode/jeans-58.jpg", 640, 640], ["pant", "PT-01", "img/mode/pant-01.jpg", 640, 640], ["pant", "PT-02", "img/mode/pant-02.jpg", 640, 640], ["pant", "PT-03", "img/mode/pant-03.jpg", 640, 640], ["pant", "PT-04", "img/mode/pant-04.jpg", 575, 800], ["pant", "PT-05", "img/mode/pant-05.jpg", 601, 800], ["pant", "PT-06", "img/mode/pant-06.jpg", 584, 800], ["pant", "PT-07", "img/mode/pant-07.jpg", 600, 800], ["pant", "PT-08", "img/mode/pant-08.jpg", 640, 640], ["pant", "PT-09", "img/mode/pant-09.jpg", 640, 640], ["pant", "PT-10", "img/mode/pant-10.jpg", 640, 640], ["pant", "PT-11", "img/mode/pant-11.jpg", 640, 640], ["pant", "PT-12", "img/mode/pant-12.jpg", 450, 800], ["pant", "PT-13", "img/mode/pant-13.jpg", 560, 640], ["pant", "PT-14", "img/mode/pant-14.jpg", 560, 675], ["pant", "PT-15", "img/mode/pant-15.jpg", 560, 654], ["pant", "PT-16", "img/mode/pant-16.jpg", 560, 633], ["pant", "PT-17", "img/mode/pant-17.jpg", 560, 676], ["pant", "PT-18", "img/mode/pant-18.jpg", 560, 629], ["pant", "PT-19", "img/mode/pant-19.jpg", 560, 682], ["shorts", "SJ-01", "img/mode/shorts-01.jpg", 640, 650], ["shorts", "SJ-02", "img/mode/shorts-02.jpg", 640, 647], ["shorts", "SJ-03", "img/mode/shorts-03.jpg", 640, 644], ["shorts", "SJ-04", "img/mode/shorts-04.jpg", 640, 633], ["shorts", "SJ-05", "img/mode/shorts-05.jpg", 640, 640], ["shorts", "SJ-06", "img/mode/shorts-06.jpg", 640, 640], ["shorts", "SJ-07", "img/mode/shorts-07.jpg", 640, 638], ["shorts", "SJ-08", "img/mode/shorts-08.jpg", 640, 640], ["shorts", "SJ-09", "img/mode/shorts-09.jpg", 640, 640], ["shorts", "SJ-10", "img/mode/shorts-10.jpg", 640, 640], ["shorts", "SJ-11", "img/mode/shorts-11.jpg", 640, 640], ["shorts", "SJ-12", "img/mode/shorts-12.jpg", 640, 640], ["shorts", "SJ-13", "img/mode/shorts-13.jpg", 510, 800], ["shorts", "SJ-14", "img/mode/shorts-14.jpg", 530, 800], ["shorts", "SJ-15", "img/mode/shorts-15.jpg", 520, 800], ["shorts", "SJ-16", "img/mode/shorts-16.jpg", 547, 800], ["shorts", "SJ-17", "img/mode/shorts-17.jpg", 600, 800], ["shorts", "SJ-18", "img/mode/shorts-18.jpg", 519, 800], ["shorts", "SJ-19", "img/mode/shorts-19.jpg", 600, 800], ["shorts", "SJ-20", "img/mode/shorts-20.jpg", 556, 800], ["shorts", "SJ-21", "img/mode/shorts-21.jpg", 510, 800], ["shorts", "SJ-22", "img/mode/shorts-22.jpg", 539, 800], ["shorts", "SJ-23", "img/mode/shorts-23.jpg", 544, 800], ["shorts", "SJ-24", "img/mode/shorts-24.jpg", 530, 800], ["shorts", "SJ-25", "img/mode/shorts-25.jpg", 510, 800], ["chemises", "CH-01", "img/mode/chemises-01.jpg", 640, 640], ["chemises", "CH-02", "img/mode/chemises-02.jpg", 640, 640], ["chemises", "CH-03", "img/mode/chemises-03.jpg", 640, 640], ["chemises", "CH-04", "img/mode/chemises-04.jpg", 640, 640], ["chemises", "CH-05", "img/mode/chemises-05.jpg", 640, 640], ["chemises", "CH-06", "img/mode/chemises-06.jpg", 640, 640], ["chemises", "CH-07", "img/mode/chemises-07.jpg", 640, 640], ["chemises", "CH-08", "img/mode/chemises-08.jpg", 640, 640], ["chemises", "CH-09", "img/mode/chemises-09.jpg", 640, 640], ["polos", "PL-01", "img/mode/polos-01.jpg", 640, 800], ["polos", "PL-02", "img/mode/polos-02.jpg", 640, 706], ["polos", "PL-03", "img/mode/polos-03.jpg", 640, 706], ["polos", "PL-04", "img/mode/polos-04.jpg", 640, 726], ["polos", "PL-05", "img/mode/polos-05.jpg", 640, 794], ["polos", "PL-06", "img/mode/polos-06.jpg", 533, 800], ["polos", "PL-07", "img/mode/polos-07.jpg", 533, 800], ["polos", "PL-08", "img/mode/polos-08.jpg", 533, 800], ["polos", "PL-09", "img/mode/polos-09.jpg", 640, 769], ["polos", "PL-10", "img/mode/polos-10.jpg", 533, 800], ["polos", "PL-11", "img/mode/polos-11.jpg", 533, 800], ["polos", "PL-12", "img/mode/polos-12.jpg", 600, 800], ["polos", "PL-13", "img/mode/polos-13.jpg", 640, 585], ["polozip", "PZ-01", "img/mode/polozip-01.jpg", 640, 472], ["polozip", "PZ-02", "img/mode/polozip-02.jpg", 640, 499], ["polozip", "PZ-03", "img/mode/polozip-03.jpg", 640, 503], ["polozip", "PZ-04", "img/mode/polozip-04.jpg", 640, 493], ["polozip", "PZ-05", "img/mode/polozip-05.jpg", 640, 580], ["polozip", "PZ-06", "img/mode/polozip-06.jpg", 640, 585], ["polozip", "PZ-07", "img/mode/polozip-07.jpg", 640, 450], ["tshirts", "TE-01", "img/mode/tshirts-01.jpg", 599, 800], ["tshirts", "TE-02", "img/mode/tshirts-02.jpg", 599, 800], ["tshirts", "TE-03", "img/mode/tshirts-03.jpg", 599, 800], ["tshirts", "TE-04", "img/mode/tshirts-04.jpg", 480, 800], ["tshirts", "TE-05", "img/mode/tshirts-05.jpg", 503, 800], ["tshirts", "TE-06", "img/mode/tshirts-06.jpg", 446, 800], ["tshirts", "TE-07", "img/mode/tshirts-07.jpg", 461, 800], ["tshirts", "TE-08", "img/mode/tshirts-08.jpg", 451, 800], ["tshirts", "TE-09", "img/mode/tshirts-09.jpg", 470, 800], ["tshirts", "TE-10", "img/mode/tshirts-10.jpg", 600, 800], ["tshirts", "TE-11", "img/mode/tshirts-11.jpg", 471, 800], ["tshirts", "TE-12", "img/mode/tshirts-12.jpg", 451, 800], ["tshirts", "TE-13", "img/mode/tshirts-13.jpg", 469, 800], ["tshirts", "TE-14", "img/mode/tshirts-14.jpg", 470, 800], ["tshirts", "TE-15", "img/mode/tshirts-15.jpg", 461, 800], ["tshirts", "TE-16", "img/mode/tshirts-16.jpg", 471, 800], ["tshirts", "TE-17", "img/mode/tshirts-17.jpg", 454, 800], ["tshirts", "TE-18", "img/mode/tshirts-18.jpg", 600, 800], ["tshirts", "TE-19", "img/mode/tshirts-19.jpg", 447, 800], ["tshirts", "TE-20", "img/mode/tshirts-20.jpg", 461, 800], ["tshirts", "TE-21", "img/mode/tshirts-21.jpg", 486, 800], ["tshirts", "TE-22", "img/mode/tshirts-22.jpg", 447, 800], ["tshirts", "TE-23", "img/mode/tshirts-23.jpg", 459, 800], ["tshirts", "TE-24", "img/mode/tshirts-24.jpg", 457, 800], ["tshirts", "TE-25", "img/mode/tshirts-25.jpg", 600, 800], ["tshirts", "TE-26", "img/mode/tshirts-26.jpg", 600, 800], ["tshirts", "TE-27", "img/mode/tshirts-27.jpg", 640, 671], ["tshirts", "TE-28", "img/mode/tshirts-28.jpg", 601, 800], ["tshirts", "TE-29", "img/mode/tshirts-29.jpg", 601, 800], ["tshirts", "TE-30", "img/mode/tshirts-30.jpg", 601, 800], ["tshirts", "TE-31", "img/mode/tshirts-31.jpg", 601, 800], ["tshirts", "TE-32", "img/mode/tshirts-32.jpg", 640, 611], ["tshirts", "TE-33", "img/mode/tshirts-33.jpg", 600, 800], ["tshirts", "TE-34", "img/mode/tshirts-34.jpg", 600, 800], ["tshirts", "TE-35", "img/mode/tshirts-35.jpg", 640, 640], ["tshirts", "TE-36", "img/mode/tshirts-36.jpg", 640, 640], ["tshirts", "TE-37", "img/mode/tshirts-37.jpg", 640, 700], ["tshirts", "TE-38", "img/mode/tshirts-38.jpg", 640, 640], ["tshirts", "TE-39", "img/mode/tshirts-39.jpg", 640, 700], ["tshirts", "TE-40", "img/mode/tshirts-40.jpg", 640, 700], ["tshirts", "TE-41", "img/mode/tshirts-41.jpg", 640, 700], ["tshirts", "TE-42", "img/mode/tshirts-42.jpg", 640, 700], ["tshirts", "TE-43", "img/mode/tshirts-43.jpg", 640, 700], ["tshirts", "TE-44", "img/mode/tshirts-44.jpg", 640, 700], ["tshirts", "TE-45", "img/mode/tshirts-45.jpg", 640, 700], ["tshirts", "TE-46", "img/mode/tshirts-46.jpg", 640, 700], ["tshirts", "TE-47", "img/mode/tshirts-47.jpg", 640, 700], ["tshirts", "TE-48", "img/mode/tshirts-48.jpg", 640, 700], ["tshirts", "TE-49", "img/mode/tshirts-49.jpg", 640, 700], ["tshirts", "TE-50", "img/mode/tshirts-50.jpg", 640, 700], ["tshirts", "TE-51", "img/mode/tshirts-51.jpg", 640, 640], ["tshirts", "TE-52", "img/mode/tshirts-52.jpg", 640, 700], ["tshirts", "TE-53", "img/mode/tshirts-53.jpg", 640, 640], ["tshirts", "TE-54", "img/mode/tshirts-54.jpg", 640, 640], ["tshirts", "TE-55", "img/mode/tshirts-55.jpg", 640, 640], ["tshirts", "TE-56", "img/mode/tshirts-56.jpg", 478, 800], ["tshirts", "TE-57", "img/mode/tshirts-57.jpg", 640, 640], ["debardeurs", "DB-01", "img/mode/debardeurs-01.jpg", 640, 514], ["debardeurs", "DB-02", "img/mode/debardeurs-02.jpg", 640, 514], ["debardeurs", "DB-03", "img/mode/debardeurs-03.jpg", 640, 514], ["debardeurs", "DB-04", "img/mode/debardeurs-04.jpg", 640, 514], ["debardeurs", "DB-05", "img/mode/debardeurs-05.jpg", 640, 514], ["debardeurs", "DB-06", "img/mode/debardeurs-06.jpg", 640, 514], ["debardeurs", "DB-07", "img/mode/debardeurs-07.jpg", 640, 514], ["debardeurs", "DB-08", "img/mode/debardeurs-08.jpg", 640, 514], ["debardeurs", "DB-09", "img/mode/debardeurs-09.jpg", 640, 514], ["debardeurs", "DB-10", "img/mode/debardeurs-10.jpg", 640, 514], ["debardeurs", "DB-11", "img/mode/debardeurs-11.jpg", 640, 514], ["debardeurs", "DB-12", "img/mode/debardeurs-12.jpg", 640, 514], ["debardeurs", "DB-13", "img/mode/debardeurs-13.jpg", 640, 514], ["debardeurs", "DB-14", "img/mode/debardeurs-14.jpg", 640, 514], ["debardeurs", "DB-15", "img/mode/debardeurs-15.jpg", 640, 514], ["debardeurs", "DB-16", "img/mode/debardeurs-16.jpg", 640, 514], ["debardeurs", "DB-17", "img/mode/debardeurs-17.jpg", 640, 514], ["debardeurs", "DB-18", "img/mode/debardeurs-18.jpg", 640, 514], ["debardeurs", "DB-19", "img/mode/debardeurs-19.jpg", 640, 514], ["debardeurs", "DB-20", "img/mode/debardeurs-20.jpg", 640, 514], ["debardeurs", "DB-21", "img/mode/debardeurs-21.jpg", 640, 647], ["debardeurs", "DB-22", "img/mode/debardeurs-22.jpg", 640, 514], ["debardeurs", "DB-23", "img/mode/debardeurs-23.jpg", 640, 652], ["debardeurs", "DB-24", "img/mode/debardeurs-24.jpg", 640, 631], ["debardeurs", "DB-25", "img/mode/debardeurs-25.jpg", 640, 637], ["debardeurs", "DB-26", "img/mode/debardeurs-26.jpg", 640, 674], ["debardeurs", "DB-27", "img/mode/debardeurs-27.jpg", 640, 645], ["debardeurs", "DB-28", "img/mode/debardeurs-28.jpg", 640, 658], ["debardeurs", "DB-29", "img/mode/debardeurs-29.jpg", 640, 640], ["debardeurs", "DB-30", "img/mode/debardeurs-30.jpg", 640, 665], ["debardeurs", "DB-31", "img/mode/debardeurs-31.jpg", 640, 656], ["debardeurs", "DB-32", "img/mode/debardeurs-32.jpg", 640, 651], ["debardeurs", "DB-33", "img/mode/debardeurs-33.jpg", 640, 514], ["debardeurs", "DB-34", "img/mode/debardeurs-34.jpg", 640, 514], ["debardeurs", "DB-35", "img/mode/debardeurs-35.jpg", 640, 636], ["pulls", "PU-01", "img/mode/pulls-01.jpg", 640, 615], ["pulls", "PU-02", "img/mode/pulls-02.jpg", 640, 529], ["pulls", "PU-03", "img/mode/pulls-03.jpg", 640, 594], ["pulls", "PU-04", "img/mode/pulls-04.jpg", 640, 583], ["pulls", "PU-05", "img/mode/pulls-05.jpg", 640, 567], ["pulls", "PU-06", "img/mode/pulls-06.jpg", 640, 617], ["pulls", "PU-07", "img/mode/pulls-07.jpg", 640, 590], ["pulls", "PU-08", "img/mode/pulls-08.jpg", 640, 588], ["pulls", "PU-09", "img/mode/pulls-09.jpg", 640, 635], ["pulls", "PU-10", "img/mode/pulls-10.jpg", 640, 599], ["pulls", "PU-11", "img/mode/pulls-11.jpg", 640, 602], ["pulls", "PU-12", "img/mode/pulls-12.jpg", 640, 617], ["pulls", "PU-13", "img/mode/pulls-13.jpg", 640, 590], ["vestes", "VB-01", "img/mode/vestes-01.jpg", 590, 800], ["vestes", "VB-02", "img/mode/vestes-02.jpg", 640, 766], ["vestes", "VB-03", "img/mode/vestes-03.jpg", 632, 800], ["vestes", "VB-04", "img/mode/vestes-04.jpg", 617, 800], ["vestes", "VB-05", "img/mode/vestes-05.jpg", 586, 800], ["vestes", "VB-06", "img/mode/vestes-06.jpg", 640, 776], ["vestes", "VB-07", "img/mode/vestes-07.jpg", 603, 800], ["vestes", "VB-08", "img/mode/vestes-08.jpg", 595, 800], ["vestes", "VB-09", "img/mode/vestes-09.jpg", 626, 800], ["vestes", "VB-10", "img/mode/vestes-10.jpg", 629, 800], ["vestes", "VB-11", "img/mode/vestes-11.jpg", 600, 800], ["vestes", "VB-12", "img/mode/vestes-12.jpg", 600, 800], ["vestes", "VB-13", "img/mode/vestes-13.jpg", 640, 800], ["vestes", "VB-14", "img/mode/vestes-14.jpg", 640, 773], ["vestes", "VB-15", "img/mode/vestes-15.jpg", 609, 800], ["vestes", "VB-16", "img/mode/vestes-16.jpg", 600, 800], ["vestes", "VB-17", "img/mode/vestes-17.jpg", 639, 800], ["vestes", "VB-18", "img/mode/vestes-18.jpg", 640, 779], ["vestes", "VB-19", "img/mode/vestes-19.jpg", 615, 800], ["vestes", "VB-20", "img/mode/vestes-20.jpg", 640, 785], ["vestes", "VB-21", "img/mode/vestes-21.jpg", 604, 800], ["vestes", "VB-22", "img/mode/vestes-22.jpg", 624, 800], ["vestes", "VB-23", "img/mode/vestes-23.jpg", 621, 800], ["vestes", "VB-24", "img/mode/vestes-24.jpg", 599, 800], ["vestes", "VB-25", "img/mode/vestes-25.jpg", 600, 800], ["vestes", "VB-26", "img/mode/vestes-26.jpg", 640, 791], ["vestes", "VB-27", "img/mode/vestes-27.jpg", 575, 800], ["vestes", "VB-28", "img/mode/vestes-28.jpg", 601, 800], ["vestes", "VB-29", "img/mode/vestes-29.jpg", 632, 800], ["vestes", "VB-30", "img/mode/vestes-30.jpg", 634, 800], ["vestes", "VB-31", "img/mode/vestes-31.jpg", 626, 800], ["enfants", "EN-01", "img/mode/enfants-01.jpg", 640, 700], ["enfants", "EN-02", "img/mode/enfants-02.jpg", 640, 700], ["enfants", "EN-03", "img/mode/enfants-03.jpg", 600, 800], ["enfants", "EN-04", "img/mode/enfants-04.jpg", 600, 800], ["enfants", "EN-05", "img/mode/enfants-05.jpg", 600, 800], ["enfants", "EN-06", "img/mode/enfants-06.jpg", 600, 800], ["enfants", "EN-07", "img/mode/enfants-07.jpg", 600, 800], ["enfants", "EN-08", "img/mode/enfants-08.jpg", 600, 800], ["enfants", "EN-09", "img/mode/enfants-09.jpg", 600, 800], ["enfants", "EN-10", "img/mode/enfants-10.jpg", 600, 800], ["enfants", "EN-11", "img/mode/enfants-11.jpg", 600, 800], ["enfants", "EN-12", "img/mode/enfants-12.jpg", 600, 800], ["enfants", "EN-13", "img/mode/enfants-13.jpg", 600, 800], ["enfants", "EN-14", "img/mode/enfants-14.jpg", 600, 800], ["enfants", "EN-15", "img/mode/enfants-15.jpg", 640, 651], ["enfants", "EN-16", "img/mode/enfants-16.jpg", 592, 800], ["enfants", "EN-17", "img/mode/enfants-17.jpg", 634, 800], ["enfants", "EN-18", "img/mode/enfants-18.jpg", 640, 665], ["enfants", "EN-19", "img/mode/enfants-19.jpg", 640, 782], ["enfants", "EN-20", "img/mode/enfants-20.jpg", 640, 756], ["enfants", "EN-21", "img/mode/enfants-21.jpg", 640, 744], ["enfants", "EN-22", "img/mode/enfants-22.jpg", 640, 632], ["enfants", "EN-23", "img/mode/enfants-23.jpg", 640, 636], ["enfants", "EN-24", "img/mode/enfants-24.jpg", 640, 648], ["enfants", "EN-25", "img/mode/enfants-25.jpg", 640, 661], ["enfants", "EN-26", "img/mode/enfants-26.jpg", 612, 800], ["enfants", "EN-27", "img/mode/enfants-27.jpg", 640, 653], ["enfants", "EN-28", "img/mode/enfants-28.jpg", 640, 468], ["enfants", "EN-29", "img/mode/enfants-29.jpg", 640, 555], ["enfants", "EN-30", "img/mode/enfants-30.jpg", 640, 640], ["enfants", "EN-31", "img/mode/enfants-31.jpg", 577, 800], ["enfants", "EN-32", "img/mode/enfants-32.jpg", 482, 485], ["enfants", "EN-33", "img/mode/enfants-33.jpg", 600, 800], ["enfants", "EN-34", "img/mode/enfants-34.jpg", 640, 553], ["enfants", "EN-35", "img/mode/enfants-35.jpg", 640, 545], ["enfants", "EN-36", "img/mode/enfants-36.jpg", 640, 554], ["enfants", "EN-37", "img/mode/enfants-37.jpg", 640, 640], ["enfants", "EN-38", "img/mode/enfants-38.jpg", 616, 800], ["enfants", "EN-39", "img/mode/enfants-39.jpg", 512, 800], ["enfants", "EN-40", "img/mode/enfants-40.jpg", 640, 663], ["enfants", "EN-41", "img/mode/enfants-41.jpg", 520, 800], ["enfants", "EN-42", "img/mode/enfants-42.jpg", 640, 604], ["enfants", "EN-43", "img/mode/enfants-43.jpg", 542, 800], ["enfants", "EN-44", "img/mode/enfants-44.jpg", 640, 663], ["enfants", "EN-45", "img/mode/enfants-45.jpg", 640, 640], ["enfants", "EN-46", "img/mode/enfants-46.jpg", 640, 652], ["enfants", "EN-47", "img/mode/enfants-47.jpg", 640, 799], ["enfants", "EN-48", "img/mode/enfants-48.jpg", 621, 800], ["enfants", "EN-49", "img/mode/enfants-49.jpg", 640, 640], ["enfants", "EN-50", "img/mode/enfants-50.jpg", 606, 800], ["enfants", "EN-51", "img/mode/enfants-51.jpg", 640, 640], ["enfants", "EN-52", "img/mode/enfants-52.jpg", 600, 800], ["claquettes", "CL-01", "img/mode/claquettes-01.jpg", 640, 676], ["claquettes", "CL-02", "img/mode/claquettes-02.jpg", 640, 745], ["claquettes", "CL-03", "img/mode/claquettes-03.jpg", 640, 666], ["claquettes", "CL-04", "img/mode/claquettes-04.jpg", 640, 738], ["claquettes", "CL-05", "img/mode/claquettes-05.jpg", 640, 753], ["claquettes", "CL-06", "img/mode/claquettes-06.jpg", 640, 694], ["claquettes", "CL-07", "img/mode/claquettes-07.jpg", 640, 750], ["claquettes", "CL-08", "img/mode/claquettes-08.jpg", 640, 686], ["claquettes", "CL-09", "img/mode/claquettes-09.jpg", 640, 712], ["claquettes", "CL-10", "img/mode/claquettes-10.jpg", 640, 726], ["claquettes", "CL-11", "img/mode/claquettes-11.jpg", 640, 679], ["claquettes", "CL-12", "img/mode/claquettes-12.jpg", 640, 741], ["casq", "CQ-01", "img/mode/casq-01.jpg", 640, 640], ["casq", "CQ-02", "img/mode/casq-02.jpg", 640, 640], ["casq", "CQ-03", "img/mode/casq-03.jpg", 640, 640], ["casq", "CQ-04", "img/mode/casq-04.jpg", 640, 640], ["casq", "CQ-05", "img/mode/casq-05.jpg", 640, 640], ["casq", "CQ-06", "img/mode/casq-06.jpg", 640, 640], ["casq", "CQ-07", "img/mode/casq-07.jpg", 640, 640], ["casq", "CQ-08", "img/mode/casq-08.jpg", 640, 640], ["casq", "CQ-09", "img/mode/casq-09.jpg", 640, 640], ["casq", "CQ-10", "img/mode/casq-10.jpg", 640, 640], ["casq", "CQ-11", "img/mode/casq-11.jpg", 640, 640], ["casq", "CQ-12", "img/mode/casq-12.jpg", 640, 640], ["casq", "CQ-13", "img/mode/casq-13.jpg", 640, 640], ["casq", "CQ-14", "img/mode/casq-14.jpg", 640, 640], ["casq", "CQ-15", "img/mode/casq-15.jpg", 640, 640], ["casq", "CQ-16", "img/mode/casq-16.jpg", 640, 640], ["casq", "CQ-17", "img/mode/casq-17.jpg", 640, 640], ["casq", "CQ-18", "img/mode/casq-18.jpg", 640, 640], ["casq", "CQ-19", "img/mode/casq-19.jpg", 640, 640], ["casq", "CQ-20", "img/mode/casq-20.jpg", 640, 640], ["casq", "CQ-21", "img/mode/casq-21.jpg", 640, 640], ["casq", "CQ-22", "img/mode/casq-22.jpg", 640, 640]];
 const PAGE_URL = 'https://claude.ai/artifact/2fWCXLfFR4SkwHFLNvUBfe';
 // Paiement Chariow (carte + Mobile Money, monde entier)
 const SHOP = 'https://ojnoiikm.mychariow.com';
@@ -904,7 +1541,7 @@ const T = {
     faqTitle:'Questions fréquentes',
     faq:[['Comment connaître le prix ?','Touchez « Demander le prix » sous l’article : la photo et la référence arrivent sur notre WhatsApp et nous vous répondons rapidement.'],['Comment acheter ?','Une fois le prix confirmé, touchez « Acheter l’article », indiquez votre taille et votre commune : la commande détaillée part sur WhatsApp.'],['Où livrez-vous ?','Dans toutes les communes d’Abidjan, en 24 à 48 h. Frais selon la commune, annoncés avant l’envoi.'],['Comment payer ?','À la livraison, ou par Mobile Money.'],['Comment payer un service du studio ?','Par Mobile Money ou carte bancaire, sur notre boutique sécurisée Chariow, depuis n’importe quel pays.']],
     shareTitle:'Partagez la collection 🎁', shareSub:'Faites découvrir Bonheur Market à vos proches, en un clic.', copy:'Copier le lien', copied:'Lien copié ✓',
-    shareText:'Mode Abidjan : jeans, t-shirts, ensembles, robes, enfants… prix sur WhatsApp 👉', foot:'© Bonheur Market · Bonheur AI Studio — monde entier', foot2:'WhatsApp +225 07 49 42 99 23 · Livraison à Abidjan · Paiement à la livraison', dlvTitle:'Livraisons & clients heureux', dlvSub:'Commandez en ligne, recevez chez vous, suivez votre colis.', d1t:'Livré à domicile', d1p:'Le vendeur expédie, le colis arrive à votre porte.', d2t:'Le plaisir du déballage', d2p:'Des articles bien notés par des milliers d’acheteurs.', d3t:'Suivi en temps réel', d3p:'Numéro de suivi fourni par le vendeur, partout dans le monde.', ugcP:'📸 Vous avez reçu votre commande ? Envoyez-nous la photo de votre colis : nous publierons les plus belles ici (avec votre accord).', ugcB:'Envoyer ma photo', dlvNote:'Illustrations. Les photos de vrais clients seront ajoutées uniquement avec leur accord.', fabT:'Partager', tick:['👗 Nouvelle collection Mode Abidjan','💬 Prix sur WhatsApp en un clic','🚚 Livraison 24–48 h à Abidjan','💵 Paiement à la livraison','🎄 Idées cadeaux pour les fêtes','🧒 Mode enfants filles & garçons'], bfT:'🖤 Black Friday dans', bfOn:'🖤 C’est le Black Friday ! Profitez-en', bfB:'Voir les offres', cdL:['j','h','min','s'], sound:'🔊 Son', live:'VIDÉO', },
+    shareText:'Mode Abidjan : jeans, t-shirts, ensembles, robes, enfants… prix sur WhatsApp 👉', foot:'© Bonheur Market — Mode · Vivriers · Motor · Livraison — monde entier', foot2:'WhatsApp +225 07 49 42 99 23 · Livraison à Abidjan · Paiement à la livraison', dlvTitle:'Livraisons & clients heureux', dlvSub:'Commandez en ligne, recevez chez vous, suivez votre colis.', d1t:'Livré à domicile', d1p:'Le vendeur expédie, le colis arrive à votre porte.', d2t:'Le plaisir du déballage', d2p:'Des articles bien notés par des milliers d’acheteurs.', d3t:'Suivi en temps réel', d3p:'Numéro de suivi fourni par le vendeur, partout dans le monde.', ugcP:'📸 Vous avez reçu votre commande ? Envoyez-nous la photo de votre colis : nous publierons les plus belles ici (avec votre accord).', ugcB:'Envoyer ma photo', dlvNote:'Illustrations. Les photos de vrais clients seront ajoutées uniquement avec leur accord.', fabT:'Partager', tick:['👗 Nouvelle collection Mode Abidjan','💬 Prix sur WhatsApp en un clic','🚚 Livraison 24–48 h à Abidjan','💵 Paiement à la livraison','🎄 Idées cadeaux pour les fêtes','🧒 Mode enfants filles & garçons'], bfT:'🖤 Black Friday dans', bfOn:'🖤 C’est le Black Friday ! Profitez-en', bfB:'Voir les offres', cdL:['j','h','min','s'], sound:'🔊 Son', live:'VIDÉO', },
   en: { navDeals:'Deals', navSvc:'Services', navFaq:'FAQ', tHome:'Home', tShare:'Share', searchBtn:'Search', searchPh:'Watch, earbuds, beauty, gift…',
     quick:['Gift ideas','Watches','Earbuds','Beauty','Home','Baby'],
     catNames:{all:'All', tech:'Tech', gift:'Gifts', beauty:'Beauty', home:'Home', mode:'Fashion', other:'Baby & more', svc:'Services'},
@@ -922,10 +1559,10 @@ const T = {
     faqTitle:'FAQ',
     faq:[['How do I get the price?','Tap “Ask the price” under the item: the photo and reference reach our WhatsApp and we reply quickly.'],['How do I buy?','Once the price is agreed, tap “Buy this item”, add your size and area: the detailed order is sent on WhatsApp.'],['Where do you deliver?','All areas of Abidjan, in 24 to 48 h. Fee depends on the area, given before shipping.'],['How do I pay?','Cash on delivery, or Mobile Money.'],['How do I pay for a studio service?','By card or Mobile Money on our secure Chariow shop, from any country.']],
     shareTitle:'Share the collection 🎁', shareSub:'Tell friends and family about Bonheur Market, in one tap.', copy:'Copy link', copied:'Link copied ✓',
-    shareText:'Abidjan fashion: jeans, tees, sets, dresses, kids… price on WhatsApp 👉', foot:'© Bonheur Market · Bonheur AI Studio — worldwide', foot2:'WhatsApp +225 07 49 42 99 23 · Delivery in Abidjan · Cash on delivery', dlvTitle:'Deliveries & happy customers', dlvSub:'Order online, get it at home, track your parcel.', d1t:'Delivered to your door', d1p:'The seller ships, the parcel comes to you.', d2t:'The joy of unboxing', d2p:'Items rated highly by thousands of buyers.', d3t:'Real-time tracking', d3p:'Tracking number from the seller, worldwide.', ugcP:'📸 Got your order? Send us a photo of your parcel: we will share the best ones here (with your permission).', ugcB:'Send my photo', dlvNote:'Illustrations. Real customer photos will only be added with their consent.', fabT:'Share', tick:['👗 New Abidjan Fashion collection','💬 Price on WhatsApp in one tap','🚚 24–48 h delivery in Abidjan','💵 Cash on delivery','🎄 Holiday gift ideas','🧒 Kids fashion for girls & boys'], bfT:'🖤 Black Friday in', bfOn:'🖤 It’s Black Friday! Grab the deals', bfB:'See deals', cdL:['d','h','min','s'], sound:'🔊 Sound', live:'VIDEO', },
+    shareText:'Abidjan fashion: jeans, tees, sets, dresses, kids… price on WhatsApp 👉', foot:'© Bonheur Market — Fashion · Food · Motor · Delivery — worldwide', foot2:'WhatsApp +225 07 49 42 99 23 · Delivery in Abidjan · Cash on delivery', dlvTitle:'Deliveries & happy customers', dlvSub:'Order online, get it at home, track your parcel.', d1t:'Delivered to your door', d1p:'The seller ships, the parcel comes to you.', d2t:'The joy of unboxing', d2p:'Items rated highly by thousands of buyers.', d3t:'Real-time tracking', d3p:'Tracking number from the seller, worldwide.', ugcP:'📸 Got your order? Send us a photo of your parcel: we will share the best ones here (with your permission).', ugcB:'Send my photo', dlvNote:'Illustrations. Real customer photos will only be added with their consent.', fabT:'Share', tick:['👗 New Abidjan Fashion collection','💬 Price on WhatsApp in one tap','🚚 24–48 h delivery in Abidjan','💵 Cash on delivery','🎄 Holiday gift ideas','🧒 Kids fashion for girls & boys'], bfT:'🖤 Black Friday in', bfOn:'🖤 It’s Black Friday! Grab the deals', bfB:'See deals', cdL:['d','h','min','s'], sound:'🔊 Sound', live:'VIDEO', },
 };
 let lang = 'fr', cat = 'all', query = '', mkt = 'all';
-try { const s = localStorage.getItem('lang'); lang = s || ((navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr'); } catch (e) {}
+try { const s = localStorage.getItem('lang'); lang = s || 'fr'; } catch (e) {}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const today = new Date();
@@ -972,7 +1609,7 @@ function renderCats() {
   const t = T[lang];
   $('cats').innerHTML = CATS.map((c) => `<button type="button" class="cat" data-c="${c.k}" aria-pressed="${c.k === cat}"><i style="--c:${c.c}">${c.e}</i>${t.catNames[c.k]}</button>`).join('');
   $('cats').querySelectorAll('.cat').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.c === 'svc') { $('services').scrollIntoView({ behavior: 'smooth' }); return; }
+    
     cat = b.dataset.c; renderCats(); renderDeals(); $('bons-plans').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
 }
@@ -986,7 +1623,6 @@ function render() {
   $('tk').innerHTML = [...t.tick, ...t.tick].map((s) => `<span>${s}</span>`).join('');
   $('fab').href = 'https://wa.me/?text=' + encodeURIComponent(t.shareText + ' ' + PAGE_URL);
   $('trust').innerHTML = t.trust.map(([e, a, b]) => `<div><span><b>${a}</b>${b}</span></div>`).join('');
-  $('svcs').innerHTML = t.svc.map(([n, d, p, u], i) => `<article class="svc" style="--c:${SVC_C[i][0]};--bgc:${SVC_C[i][1]}"><div class="ic">${SVC_IC[i]}</div><h3>${n}</h3><p>${d}</p><div class="pr"><small>${t.from}</small>${p}<small>${u}</small></div><a class="buy" href="${LINKS[i]}" target="_blank" rel="noopener">${t.buy}</a></article>`).join('');
   $('steps').innerHTML = t.steps.map(([a, b], i) => `<div class="step"><div class="n">${i + 1}</div><div><h3>${a}</h3><p>${b}</p></div></div>`).join('');
   $('faqList').innerHTML = t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
   const u = encodeURIComponent(PAGE_URL), tx = encodeURIComponent(t.shareText + ' ' + PAGE_URL);
@@ -1003,13 +1639,14 @@ const MODE = [
 ];
 const WA = '2250749429923';
 // Rayons de la collection Mode Abidjan (photos dans img/mode/)
-const MCATS = [{"k": "robes", "l": "Robes de soirée", "p": "RB", "g": "femme", "n": 7}, {"k": "brodes", "l": "Ensembles chemise brodée", "p": "EB", "g": "homme", "n": 12}, {"k": "chempant", "l": "Ensembles chemise & pantalon", "p": "CP", "g": "homme", "n": 9}, {"k": "colrond", "l": "Ensembles col rond", "p": "CR", "g": "homme", "n": 5}, {"k": "chemshort", "l": "Ensembles chemise & short", "p": "CS", "g": "homme", "n": 11}, {"k": "poloshort", "l": "Ensembles polo & short", "p": "PS", "g": "homme", "n": 11}, {"k": "teeshort", "l": "Ensembles t-shirt & short", "p": "TS", "g": "homme", "n": 8}, {"k": "surv", "l": "Survêtements", "p": "SV", "g": "homme", "n": 7}, {"k": "jeans", "l": "Jeans", "p": "JN", "g": "homme", "n": 58}, {"k": "pant", "l": "Pantalons", "p": "PT", "g": "homme", "n": 12}, {"k": "shorts", "l": "Shorts en jean", "p": "SJ", "g": "homme", "n": 25}, {"k": "chemises", "l": "Chemises à motifs", "p": "CH", "g": "homme", "n": 9}, {"k": "polos", "l": "Polos", "p": "PL", "g": "homme", "n": 13}, {"k": "polozip", "l": "Polos tricot zippés", "p": "PZ", "g": "homme", "n": 7}, {"k": "tshirts", "l": "T-shirts", "p": "TE", "g": "homme", "n": 57}, {"k": "debardeurs", "l": "Débardeurs", "p": "DB", "g": "homme", "n": 35}, {"k": "pulls", "l": "Pulls", "p": "PU", "g": "homme", "n": 13}, {"k": "vestes", "l": "Vestes & blousons", "p": "VB", "g": "homme", "n": 31}, {"k": "enfants", "l": "Enfants (filles & garçons)", "p": "EN", "g": "enfant", "n": 52}, {"k": "claquettes", "l": "Claquettes", "p": "CL", "g": "chaussures", "n": 12}];
+const MCATS = [{"k": "robes", "l": "Robes de soirée", "p": "RB", "g": "femme", "n": 7}, {"k": "brodes", "l": "Ensembles chemise brodée", "p": "EB", "g": "homme", "n": 12}, {"k": "chempant", "l": "Ensembles chemise & pantalon", "p": "CP", "g": "homme", "n": 9}, {"k": "colrond", "l": "Ensembles col rond", "p": "CR", "g": "homme", "n": 5}, {"k": "chemshort", "l": "Ensembles chemise & short", "p": "CS", "g": "homme", "n": 11}, {"k": "poloshort", "l": "Ensembles polo & short", "p": "PS", "g": "homme", "n": 11}, {"k": "teeshort", "l": "Ensembles t-shirt & short", "p": "TS", "g": "homme", "n": 8}, {"k": "surv", "l": "Survêtements", "p": "SV", "g": "homme", "n": 7}, {"k": "jeans", "l": "Jeans", "p": "JN", "g": "homme", "n": 58}, {"k": "pant", "l": "Pantalons", "p": "PT", "g": "homme", "n": 19}, {"k": "shorts", "l": "Shorts en jean", "p": "SJ", "g": "homme", "n": 25}, {"k": "chemises", "l": "Chemises à motifs", "p": "CH", "g": "homme", "n": 9}, {"k": "polos", "l": "Polos", "p": "PL", "g": "homme", "n": 13}, {"k": "polozip", "l": "Polos tricot zippés", "p": "PZ", "g": "homme", "n": 7}, {"k": "tshirts", "l": "T-shirts", "p": "TE", "g": "homme", "n": 57}, {"k": "debardeurs", "l": "Débardeurs", "p": "DB", "g": "homme", "n": 35}, {"k": "pulls", "l": "Pulls", "p": "PU", "g": "homme", "n": 13}, {"k": "vestes", "l": "Vestes & blousons", "p": "VB", "g": "homme", "n": 31}, {"k": "enfants", "l": "Enfants (filles & garçons)", "p": "EN", "g": "enfant", "n": 52}, {"k": "claquettes", "l": "Claquettes", "p": "CL", "g": "chaussures", "n": 12}, {"k": "casq", "l": "Casquettes", "p": "CQ", "g": "homme", "n": 22}];
 // Boutiques partenaires validées (ajoutées après accord) : {id, name, ville, pays, desc, logo}
 const SHOPS_EXTRA = [
 ];
 // Articles des boutiques partenaires : [idBoutique, rayon, référence, image]
 const SHOP_ITEMS = [
 ];
+let SOLD = new Set(); let ADMIN = false;
 const SHOPS = [{ id: 'bonheur', name: 'Bonheur Market', kick: 'Boutique officielle', sub: 'Collection Mode Abidjan', logo: 'B', verified: true, place: 'Abidjan · livraison 24–48 h' }]
   .concat(SHOPS_EXTRA.map((x) => ({ id: x.id, name: x.name, kick: 'BOUTIQUE PARTENAIRE', sub: x.desc || '', logo: (x.logo || x.name || '?').slice(0, 1).toUpperCase(), verified: false, place: [x.ville, x.pays].filter(Boolean).join(' · ') })));
 let curShop = 'bonheur';
@@ -1022,11 +1659,11 @@ const WAI = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 
 const waLink = (msg) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
 function priceMsg(it) {
   const c = catOf(it[0]);
-  return `Bonjour Bonheur Market 👋\nPuis-je avoir le prix svp ?\n\n🏬 Boutique : ${shopOf(it[6] || 'bonheur').name}\n🧾 Article : ${c.l} – réf. ${it[1]}\n📸 Photo : ${absUrl(it[2])}`;
+  return `Bonjour 👋\n🟢 BONHEUR MARKET · MODE\n\nPuis-je avoir le prix svp ?\n\n🏬 Boutique : ${shopOf(it[6] || 'bonheur').name}\n🧾 Article : ${c.l} – réf. ${it[1]}\n📸 Photo : ${absUrl(it[2])}`;
 }
 function allItems(shop) {
   const id = shop || curShop;
-  if (id !== 'bonheur') return SHOP_ITEMS.filter((x) => x[0] === id).map((x) => [x[1], x[2], x[3], 0, 0, null, id]);
+  if (id !== 'bonheur') return SHOP_ITEMS.filter((x) => x[0] === id).map((x) => [x[1], x[2], x[3], 0, 0, x[4] || null, id]);
   const extra = MODE.map((x, i) => ['nv', x.ref || ('NV-' + (i + 1)), x.img, 0, 0, x]);
   return MP.concat(extra);
 }
@@ -1056,20 +1693,21 @@ function renderMode() {
     const list = items.filter((x) => x[0] === c.k);
     return `<div class="mcat" id="mc-${c.k}"><h3>${esc(c.l)}<i>${list.length}</i></h3><div class="mgrid4">` + list.map((x) => {
       const n = items.indexOf(x);
-      return `<article class="mp"><button type="button" class="ph" data-n="${n}" aria-label="Agrandir ${esc(c.l)} ${esc(x[1])}"><img src="${esc(x[2])}" alt="${esc(c.l)} réf. ${esc(x[1])}" loading="lazy" decoding="async"${x[3] ? ` width="${x[3]}" height="${x[4]}"` : ''}><span class="rf">${esc(x[1])}</span><span class="zm">🔍</span></button>
-        <div class="bt">${selBtn(x, n)}<a class="bp" href="${waLink(priceMsg(x))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" data-n="${n}">Acheter</button></div></article>`;
+      return `<article class="mp${SOLD.has(x[1]) ? ' sold' : ''}"><button type="button" class="ph" data-n="${n}" aria-label="Agrandir ${esc(c.l)} ${esc(x[1])}"><img src="${esc(x[2])}" alt="${esc(c.l)} réf. ${esc(x[1])}" loading="lazy" decoding="async"${x[3] ? ` width="${x[3]}" height="${x[4]}"` : ''}><span class="rf">${esc(x[1])}</span><span class="zm">🔍</span></button>
+        <div class="bt">${SOLD.has(x[1]) ? '<span class="vendu">Article vendu</span>' : `${selBtn(x, n)}<a class="bp" href="${waLink(priceMsg(x))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" data-n="${n}">Acheter</button>`}${ADMIN && (!x[6] || x[6] === 'bonheur') ? `<button type="button" class="adm-sold" data-ref="${esc(x[1])}">${SOLD.has(x[1]) ? '↺ Remettre en vente' : '✕ Article vendu'}</button>` : ''}</div></article>`;
     }).join('') + '</div></div>';
   }).join('');
   lbList = items;
   $('mBody').querySelectorAll('.ph').forEach((b) => b.addEventListener('click', () => openLb(+b.dataset.n)));
   $('mBody').querySelectorAll('.bb').forEach((b) => b.addEventListener('click', () => openOrd(+b.dataset.n)));
+  $('mBody').querySelectorAll('.adm-sold').forEach((b) => b.addEventListener('click', () => { if (window.BMB) window.BMB.toggleSold(b.dataset.ref); }));
 }
 function openLb(n) {
   lbI = (n + lbList.length) % lbList.length; const it = lbList[lbI], c = catOf(it[0]);
   $('lbImg').src = it[2]; $('lbImg').alt = c.l + ' réf. ' + it[1];
   $('lbT').textContent = c.l; $('lbR').textContent = 'Réf. ' + it[1];
-  $('lbB').innerHTML = selBtn(it, lbI) + `<a class="bp" href="${waLink(priceMsg(it))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" id="lbBuy">Acheter</button>`;
-  $('lbBuy').addEventListener('click', () => { closeLb(); openOrd(lbI); });
+  $('lbB').innerHTML = SOLD.has(it[1]) ? '<span class="vendu">Article vendu</span>' : selBtn(it, lbI) + `<a class="bp" href="${waLink(priceMsg(it))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" id="lbBuy">Acheter</button>`;
+  if ($('lbBuy')) $('lbBuy').addEventListener('click', () => { closeLb(); openOrd(lbI); });
   $('lbx').classList.add('on');
 }
 function closeLb() { $('lbx').classList.remove('on'); }
@@ -1085,7 +1723,7 @@ $('ordF').addEventListener('submit', (e) => {
   e.preventDefault(); if (!ordIt) return;
   const f = $('ordF'), c = catOf(ordIt[0]), v = (k) => (f[k].value || '').trim();
   const lines = [
-    'Bonjour Bonheur Market 👋',
+    'Bonjour 👋', '🟢 BONHEUR MARKET · MODE',
     'Je veux ACHETER cet article :', '',
     `🏬 Boutique : ${shopOf(ordIt[6] || 'bonheur').name}`,
     `🗂️ Catégorie : ${c.l}`,
@@ -1133,6 +1771,7 @@ const cKey = (it) => (it[6] || 'bonheur') + '|' + it[1];
 const inCart = (it) => CART.some((x) => x.k === cKey(it));
 function saveCart() { try { localStorage.setItem('bm_cart', JSON.stringify(CART)); } catch (e) {} }
 function toggleCart(it) {
+  if (SOLD.has(it[1])) { toast('Cet article est déjà vendu'); return; }
   const k = cKey(it);
   if (inCart(it)) { CART = CART.filter((x) => x.k !== k); toast('Retiré du panier'); }
   else { CART.push({ k, s: it[6] || 'bonheur', c: catOf(it[0]).l, r: it[1], i: it[2], q: 1 }); toast('Ajouté au panier ✓'); bump(); }
@@ -1157,11 +1796,11 @@ $('cList').addEventListener('click', (e) => {
 });
 function cartLines() { return CART.map((x, i) => `${i + 1}) ${x.c} – réf. ${x.r} × ${x.q}${x.s !== 'bonheur' ? ' (' + shopOf(x.s).name + ')' : ''}\n   📸 ${absUrl(x.i)}`); }
 function sendWa(msg) { const a = document.createElement('a'); a.href = waLink(msg); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
-$('cPrice').addEventListener('click', () => { if (!CART.length) return; sendWa(['Bonjour Bonheur Market 👋', 'Puis-je avoir le prix de ces articles svp ?', '', ...cartLines()].join('\n')); });
+$('cPrice').addEventListener('click', () => { if (!CART.length) return; sendWa(['Bonjour 👋', '🟢 BONHEUR MARKET · MODE', 'Puis-je avoir le prix de ces articles svp ?', '', ...cartLines()].join('\n')); });
 $('cF').addEventListener('submit', (e) => {
   e.preventDefault(); if (!CART.length) return; const f = $('cF'), v = (k) => (f[k].value || '').trim();
   const n = CART.reduce((a, x) => a + x.q, 0);
-  sendWa(['Bonjour Bonheur Market 👋', `🛒 COMMANDE PANIER (${n} article${n > 1 ? 's' : ''}) :`, '', ...cartLines(), '', `👤 Nom : ${v('nom')}`, `📍 Ville / commune : ${v('ville')}`, v('note') ? `📝 Précisions : ${v('note')}` : null, '', 'Merci de me confirmer le total et la livraison.'].filter((x) => x !== null).join('\n'));
+  sendWa(['Bonjour 👋', '🟢 BONHEUR MARKET · MODE', `🛒 COMMANDE PANIER (${n} article${n > 1 ? 's' : ''}) :`, '', ...cartLines(), '', `👤 Nom : ${v('nom')}`, `📍 Ville / commune : ${v('ville')}`, v('note') ? `📝 Précisions : ${v('note')}` : null, '', 'Merci de me confirmer le total et la livraison.'].filter((x) => x !== null).join('\n'));
   toast('Commande prête dans WhatsApp ✓');
 });
 $('cClr').addEventListener('click', () => { CART = []; saveCart(); paintCart(); });
@@ -1174,6 +1813,379 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(
 document.addEventListener('click', (e) => { const b = e.target.closest('.bs'); if (!b) return; const it = lbList[+b.dataset.n]; if (it) toggleCart(it); });
 
 paintCart();
+// ===== Bouton retour =====
+(function () {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'backb'; b.setAttribute('aria-label', 'Retour à la page précédente');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Retour</span>';
+  document.body.appendChild(b);
+  const trail = [];
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"], .shop[data-s], #mBack, .h2cta a'); if (a) trail.push(window.scrollY); }, true);
+  b.addEventListener('click', () => {
+    if (document.querySelector('.ord.on, .cdr.on, .lbx.on')) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return; }
+    if (trail.length) { window.scrollTo({ top: trail.pop(), behavior: 'smooth' }); return; }
+    if (window.scrollY > 200) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (history.length > 1) history.back();
+  });
+  const upd = () => b.classList.toggle('on', window.scrollY > 300 || trail.length > 0);
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
+
+// ===== Bonheur Vivriers CI =====
+(function () {
+  const TAG = '🟠 BONHEUR VIVRIERS CI';
+  // [clé (photo img/viv-<clé>.jpg ou img/<clé>.jpg), nom, unité, catégorie]
+  const CATS = [['tub', 'Tubercules & féculents', '🍠'], ['cer', 'Céréales, graines & farines', '🌾'], ['leg', 'Légumes', '🥬'], ['fru', 'Fruits', '🍍'], ['pro', 'Poissons, viandes & œufs', '🐟'], ['epi', 'Huiles, épices & condiments', '🫙']];
+  const VIV = [
+    ['igname', 'Igname', 'kg / tas', 'tub'], ['manioc', 'Manioc', 'kg / tas', 'tub'], ['plantain', 'Banane plantain', 'régime', 'tub'], ['patate', 'Patate douce', 'kg', 'tub'],
+    ['taro', 'Taro', 'kg', 'tub'], ['attieke', 'Attiéké', 'boule / sac', 'tub'], ['placali', 'Placali', 'boule', 'tub'], ['pdt', 'Pomme de terre', 'kg', 'tub'],
+    ['riz', 'Riz local', 'kg', 'cer'], ['rizp', 'Riz parfumé', 'sac 25 kg', 'cer'], ['maisg', 'Maïs sec (grains)', 'kg', 'cer'], ['mais', 'Poudre de maïs', 'kg', 'cer'],
+    ['milg', 'Mil (grains)', 'kg', 'cer'], ['mil', 'Poudre de mil', 'kg', 'cer'], ['haricot', 'Haricot', 'kg', 'cer'], ['arachide', 'Arachide', 'kg', 'cer'], ['palme', 'Graine de palme', 'kg / régime', 'cer'],
+    ['tomate', 'Tomate', 'kg / caisse', 'leg'], ['oignon', 'Oignon', 'kg / sac', 'leg'], ['piment-frais', 'Piment frais', 'tas / kg', 'leg'], ['piment-sec', 'Piment sec', 'kg', 'leg'],
+    ['aubergine', 'Aubergine', 'kg', 'leg'], ['gnagan', 'Gnagan', 'tas / kg', 'leg'], ['gombo', 'Gombo frais', 'kg', 'leg'], ['chou', 'Chou', 'pièce', 'leg'], ['carotte', 'Carotte', 'kg', 'leg'], ['feuilles', 'Feuilles (épinard, kplala, manioc…)', 'botte', 'leg'],
+    ['ananas', 'Ananas', 'pièce', 'fru'], ['canne', 'Canne à sucre', 'botte / pièce', 'fru'], ['mangue', 'Mangue', 'kg', 'fru'], ['papaye', 'Papaye', 'pièce', 'fru'],
+    ['orange', 'Orange', 'kg / filet', 'fru'], ['avocat', 'Avocat', 'pièce', 'fru'], ['banane', 'Banane douce', 'régime', 'fru'], ['pasteque', 'Pastèque', 'pièce', 'fru'],
+    ['pfume', 'Poisson fumé', 'kg', 'pro'], ['pfrais', 'Poisson frais', 'kg', 'pro'], ['poulet', 'Poulet bicyclette', 'pièce', 'pro'], ['pchair', 'Poulet de chair', 'pièce', 'pro'], ['boeuf', 'Viande de bœuf', 'kg', 'pro'], ['oeufs', 'Œufs', 'plateau de 30', 'pro'],
+    ['huile-rouge', 'Huile rouge', 'litre / bidon', 'epi'], ['huile', 'Huile raffinée', 'litre / bidon', 'epi'], ['akpi', 'Akpi', 'boîte / kg', 'epi'], ['djoungble', 'Djoungblé (gombo sec)', 'kg', 'epi'],
+    ['poudre-sauce-longue', 'Poudre de sauce longue', 'sachet / kg', 'epi'], ['soumbala', 'Soumbala', 'boule', 'epi'], ['gingembre', 'Gingembre', 'kg', 'epi'], ['ail', 'Ail', 'kg', 'epi'], ['sel', 'Sel', 'sachet / kg', 'epi']
+  ];
+  const IMG = {"rizp": "img/rizp.jpg", "aubergine": "img/aubergine.jpg", "mangue": "img/mangue.jpg", "haricot": "img/haricot.jpg", "oignon": "img/oignon.jpg", "avocat": "img/avocat.jpg", "manioc": "img/manioc.jpg", "tomate": "img/tomate.jpg", "feuilles": "img/feuilles.jpg", "pasteque": "img/pasteque.jpg", "ananas": "img/ananas.jpg", "poulet": "img/poulet.jpg", "pfume": "img/pfume.jpg", "pdt": "img/pdt.jpg", "liv-abidjan": "img/liv-abidjan.jpg", "palme": "img/palme.jpg", "akpi": "img/akpi.jpg", "riz": "img/riz.jpg", "carotte": "img/carotte.jpg", "gnagan": "img/gnagan.jpg", "canne": "img/canne.jpg", "piment-sec": "img/piment-sec.jpg", "mil": "img/mil.jpg", "pchair": "img/pchair.jpg", "hero-bg": "img/hero-bg.jpg", "ail": "img/ail.jpg", "orange": "img/orange.jpg", "attieke": "img/attieke.jpg", "huile-rouge": "img/huile-rouge.jpg", "banane": "img/banane.jpg", "liv-pub-1": "img/liv-pub-1.jpg", "car-1": "img/car-1.jpg", "gombo": "img/gombo.jpg", "milg": "img/milg.jpg", "gingembre": "img/gingembre.jpg", "liv-pub-2": "img/liv-pub-2.jpg", "taro": "img/taro.jpg", "boeuf": "img/boeuf.jpg", "patate": "img/patate.jpg", "placali": "img/placali.jpg", "car-2": "img/car-2.jpg", "poudre-sauce-longue": "img/poudre-sauce-longue.jpg", "arachide": "img/arachide.jpg", "soumbala": "img/soumbala.jpg", "piment-frais": "img/piment-frais.jpg", "igname": "img/igname.jpg", "liv-pub-3": "img/liv-pub-3.jpg", "huile": "img/huile.jpg", "oeufs": "img/oeufs.jpg", "sel": "img/sel.jpg", "djoungble": "img/djoungble.jpg", "liv-tricycle": "img/liv-tricycle.jpg", "papaye": "img/papaye.jpg", "chou": "img/chou.jpg", "maisg": "img/maisg.jpg", "plantain": "img/plantain.jpg", "liv-moto": "img/liv-moto.jpg", "pfrais": "img/pfrais.jpg", "mais": "img/mais.jpg"};
+  const opt = { mais: ['Jaune', 'Blanc'], haricot: ['Blanc', 'Rouge'], 'piment-frais': ['Rouge', 'Vert'], banane: ['Mûre', 'À mûrir'] };
+  let cat = 'all', SEL = {};
+  try { SEL = JSON.parse(localStorage.getItem('bm_viv') || '{}') || {}; } catch (e) { SEL = {}; }
+  Object.keys(SEL).forEach((k) => { if (!VIV.find((v) => v[0] === k)) delete SEL[k]; });
+  const save = () => { try { localStorage.setItem('bm_viv', JSON.stringify(SEL)); } catch (e) {} };
+  const row = (k) => VIV.find((x) => x[0] === k);
+  const pic = (k, cls) => IMG[k] ? `<img src="${IMG[k]}" alt="${esc(row(k)[1])}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''}>` : `<span class="v-ph">${CATS.find((c) => c[0] === row(k)[3])[2]}</span>`;
+  function card([k, n, u]) {
+    const s = SEL[k]; const o = opt[k];
+    return `<article class="vcard${s ? ' on' : ''}"><div class="v3">${pic(k)}</div><div class="vb"><h3>${esc(n)}</h3><span>Vendu par ${esc(u)}</span>${o ? `<div class="vopt">${o.map((x) => `<button type="button" data-k="${k}" data-o="${x}" aria-pressed="${!!(s && s.o === x)}">${x}</button>`).join('')}</div>` : ''}<button type="button" class="vsel${s ? ' on' : ''}" data-k="${k}" data-a="t">${s ? '✓ Sélectionné' : 'Sélectionner'}</button></div></article>`;
+  }
+  function draw() {
+    $('vivCats').innerHTML = [['all', 'Tout', '🧺']].concat(CATS).map(([k, l, e]) => `<button type="button" data-c="${k}" aria-pressed="${cat === k}"><span>${e}</span>${esc(l)}</button>`).join('');
+    $('vivGrid').innerHTML = CATS.filter((c) => cat === 'all' || c[0] === cat).map(([c, l, e]) => `<div class="viv-cat" id="vc-${c}"><h3 class="vc-h"><span>${e}</span>${esc(l)}</h3><div class="viv-grid">${VIV.filter((v) => v[3] === c).map(card).join('')}</div></div>`).join('');
+    const ks = Object.keys(SEL); const n = ks.reduce((a, k) => a + SEL[k].q, 0);
+    $('vivN').textContent = n; $('vivBar').classList.toggle('has', ks.length > 0);
+    $('vivList').innerHTML = ks.length ? '<h4>Mon panier vivriers</h4>' + ks.map((k) => `<div class="vl">${pic(k)}<b>${esc(row(k)[1])}${SEL[k].o ? ' · ' + esc(SEL[k].o) : ''}<small>${esc(row(k)[2])}</small></b><span class="q"><button type="button" data-k="${k}" data-a="-" aria-label="Moins">−</button><i>${SEL[k].q}</i><button type="button" data-k="${k}" data-a="+" aria-label="Plus">+</button></span><button type="button" class="x" data-k="${k}" data-a="x" aria-label="Retirer">×</button></div>`).join('')
+      : '<p class="vp-empty">Votre panier est vide. Touchez « Sélectionner » sous les produits.</p>';
+  }
+  function onClick(e) {
+    const c = e.target.closest('button[data-c]'); if (c) { cat = c.dataset.c; draw(); $('vivCats').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const b = e.target.closest('button[data-k]'); if (!b) return; const k = b.dataset.k;
+    if (b.dataset.o) { SEL[k] = SEL[k] || { q: 1 }; SEL[k].o = b.dataset.o; }
+    else if (b.dataset.a === 't') { if (SEL[k]) delete SEL[k]; else { SEL[k] = { q: 1, o: opt[k] ? opt[k][0] : '' }; toast('Ajouté au panier vivriers ✓'); } }
+    else if (b.dataset.a === '+') SEL[k].q = Math.min(99, SEL[k].q + 1);
+    else if (b.dataset.a === '-') SEL[k].q = Math.max(1, SEL[k].q - 1);
+    else if (b.dataset.a === 'x') delete SEL[k];
+    save(); draw();
+  }
+  $('vivCats').addEventListener('click', onClick); $('vivGrid').addEventListener('click', onClick); $('vivList').addEventListener('click', onClick);
+  const open = (show) => { const p = $('vivPanel'); p.hidden = show === undefined ? !p.hidden : !show; $('vivCartBtn').setAttribute('aria-expanded', String(!p.hidden)); };
+  const say = (t) => { $('vivMsg').textContent = t; };
+  $('vivCartBtn').addEventListener('click', () => { open(); if (!$('vivPanel').hidden) $('vivPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  const val = (id) => ($(id).value || '').trim();
+  const lines = () => Object.keys(SEL).map((k, i) => `${i + 1}) ${row(k)[1]}${SEL[k].o ? ' (' + SEL[k].o + ')' : ''} × ${SEL[k].q} ${row(k)[2]}`);
+  const who = () => [val('vivNom') ? `👤 Nom : ${val('vivNom')}` : null, val('vivLieu') ? `📍 Commune / quartier : ${val('vivLieu')}` : null, val('vivNote') ? `📝 Précisions : ${val('vivNote')}` : null].filter(Boolean);
+  const head = ['Bonjour 👋', TAG, ''];
+  function go(kind) {
+    open(true);
+    if (!Object.keys(SEL).length) { say('Sélectionnez d’abord vos produits ci-dessus.'); $('vivGrid').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (kind === 'budget') {
+      if (!val('vivBud')) { say('Indiquez votre budget, puis touchez « Envoyer mon budget ».'); $('vivBud').focus(); $('vivPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      sendWa(head.concat([`💰 MON BUDGET POUR CETTE SÉLECTION : ${val('vivBud')} FCFA`, '', ...lines(), '', ...who(), 'Que pouvez-vous me proposer avec ce budget ?']).join('\n'));
+    } else if (kind === 'prix') {
+      sendWa(head.concat(['Puis-je avoir le PRIX de cette sélection svp ?', '', ...lines(), '', ...who()]).join('\n'));
+    } else {
+      if (!val('vivNom') || !val('vivLieu')) { say('Indiquez votre nom et votre commune / quartier, puis touchez « Valider l’achat ».'); $(val('vivNom') ? 'vivLieu' : 'vivNom').focus(); $('vivPanel').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      sendWa(head.concat(['✅ JE VALIDE L’ACHAT :', '', ...lines(), '', val('vivBud') ? `💰 Budget : ${val('vivBud')} FCFA` : null, ...who(), '', 'Merci de me confirmer le total et l’heure de livraison.'].filter((x) => x !== null)).join('\n'));
+      toast('Commande prête dans WhatsApp ✓');
+    }
+    say('');
+  }
+  $('vivBudget').addEventListener('click', () => go('budget'));
+  $('vivPrix').addEventListener('click', () => go('prix'));
+  $('vivGo').addEventListener('click', () => go('achat'));
+  $('vivPanel').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  draw();
+  window.BMV = { VIV, CATS, IMG, has: (k) => !!SEL[k], toggle: (k) => { if (SEL[k]) delete SEL[k]; else { SEL[k] = { q: 1, o: opt[k] ? opt[k][0] : '' }; toast('Ajouté au panier vivriers ✓'); } save(); draw(); }, setCat: (c) => { cat = c; draw(); } };
+})();
+
+// Bonheur Motor : géré dans bm.js (véhicules publiés par l’administratrice)
+
+// ===== Comptes, boutiques, administratrice (Supabase) =====
+(function () {
+  const SB_URL = 'https://cjxdniyqiwyhvmplhpaf.supabase.co';
+  const SB_KEY = 'sb_publishable_GMZ0fmnZXQwvjh0d9uLgRA_65t1-iWL';
+  let sb = null, me = null, myShop = null, vehicles = [], VSEL = new Set();
+  // Véhicules publiés par l'administratrice (reçus sur WhatsApp le 07/12)
+  const VSTATIC = [
+    { id: 's-tucson-blanc', title: 'Hyundai Tucson blanc', details: 'SUV · climatisé · avec ou sans chauffeur', offre: 'location', video: 'img/motor/tucson-blanc.mp4', photos: ['img/motor/tucson-blanc.jpg'], visible: true },
+    { id: 's-tucson-bleu', title: 'Hyundai Tucson bleu', details: 'SUV · climatisé · intérieur propre', offre: 'location', video: 'img/motor/tucson-bleu.mp4', photos: ['img/motor/tucson-bleu.jpg'], visible: true },
+    { id: 's-kia-sportage', title: 'Kia Sportage gris', details: 'SUV · avec ou sans chauffeur', offre: 'location', video: 'img/motor/kia-sportage.mp4', photos: ['img/motor/kia-sportage.jpg'], visible: true },
+    { id: 's-suzuki-dzire', title: 'Suzuki Dzire', details: 'Berline · boîte manuelle · avec ou sans chauffeur', offre: 'location', video: 'img/motor/suzuki-dzire.mp4', photos: ['img/motor/suzuki-dzire.jpg'], visible: true },
+    { id: 's-mitsubishi-l200', title: 'Mitsubishi L200 (pick-up)', details: 'Pick-up · location avec chauffeur', offre: 'location', video: 'img/motor/mitsubishi-l200.mp4', photos: ['img/motor/mitsubishi-l200.jpg'], visible: true },
+    { id: 's-bmw-e46', title: 'BMW Série 3 (E46)', details: 'Boîte manuelle · essence 4 cylindres · climatisée · visite technique valable · très propre', offre: 'vente', photos: ['img/motor/bmw-e46-1.jpg', 'img/motor/bmw-e46-2.jpg', 'img/motor/bmw-e46-3.jpg'], visible: true }
+  ];
+  const msg = (t) => { $('acMsg').textContent = t; };
+  const pub = (path) => SB_URL + '/storage/v1/object/public/site/' + path.split('/').map(encodeURIComponent).join('/');
+  async function shrink(file, max) {
+    const img = await createImageBitmap(file); const r = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.84));
+  }
+  async function upload(files, prefix) {
+    const out = [];
+    for (const f of [...files].slice(0, 6)) {
+      const b = await shrink(f, 1400); const path = `${me.id}/${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+      const { error } = await sb.storage.from('site').upload(path, b, { contentType: 'image/jpeg' });
+      if (error) throw error; out.push(pub(path));
+    }
+    return out;
+  }
+  // ---------- Véhicules (Bonheur Motor) ----------
+  function drawVehicles() {
+    const g = $('vehGrid'); if (!g) return;
+    const adm = ADMIN ? `<form class="veh-add car-f" id="vehAdd"><h4>Ajouter un véhicule (administratrice)</h4><div class="ord-2"><label>Nom du véhicule *<input name="t" required maxlength="80" placeholder="Toyota Corolla 2019"></label><label>Offre<select name="o"><option value="vente-location">Vente et location</option><option value="vente">Vente</option><option value="location">Location</option></select></label></div><label>Détails<input name="d" maxlength="200" placeholder="Automatique · essence · 85 000 km · climatisée"></label><label>Photos (jusqu'à 6)<input type="file" name="p" accept="image/*" multiple required></label><button type="submit" class="ord-go">Publier le véhicule</button><p class="ac-msg" id="vehMsg"></p></form>` : '';
+    const ALL = vehicles.concat(VSTATIC);
+    g.innerHTML = adm + (ALL.length ? ALL.map((v) => `<article class="veh${VSEL.has(v.id) ? ' on' : ''}${v.visible ? '' : ' hid'}"><div class="vgal">${v.video ? `<video src="${esc(v.video)}" poster="${esc((v.photos || [])[0] || '')}" controls muted playsinline preload="none" aria-label="Vidéo : ${esc(v.title)}"></video>` : ''}${(v.photos || []).slice(v.video ? 1 : 0).map((p) => `<img src="${esc(p)}" alt="${esc(v.title)}" loading="lazy">`).join('')}</div><div class="vb"><h3>${esc(v.title)}</h3><span>${esc(v.details || '')}</span><span class="vof">${v.offre === 'vente' ? 'À vendre' : v.offre === 'location' ? 'À louer' : 'À vendre ou à louer'}</span><button type="button" class="vsel${VSEL.has(v.id) ? ' on' : ''}" data-v="${v.id}">${VSEL.has(v.id) ? '✓ Sélectionné' : 'Sélectionner'}</button>${ADMIN && !String(v.id).startsWith('s-') ? `<div class="adm-row"><button type="button" class="adm-b" data-vh="${v.id}">${v.visible ? 'Masquer' : 'Afficher'}</button><button type="button" class="adm-b" data-vd="${v.id}">Supprimer</button></div>` : ''}</div></article>`).join('')
+      : '<div class="veh-empty"><b>Nouveaux véhicules très bientôt</b><span>Touchez « Prix de location » ou « Prix de vente » : nous vous trouvons le bon véhicule.</span></div>');
+    const n = $('vehN'); if (n) n.textContent = VSEL.size ? `${VSEL.size} véhicule${VSEL.size > 1 ? 's' : ''} sélectionné${VSEL.size > 1 ? 's' : ''}` : 'Sélectionnez un véhicule ou demandez directement';
+    const f = $('vehAdd');
+    if (f) f.addEventListener('submit', async (e) => {
+      e.preventDefault(); const m = $('vehMsg'); m.textContent = 'Envoi des photos…';
+      try { const photos = await upload(f.p.files, 'veh'); const { error } = await sb.from('site_vehicles').insert({ title: f.t.value.trim(), details: f.d.value.trim(), offre: f.o.value, photos }); if (error) throw error; m.textContent = 'Véhicule publié ✓'; await loadVehicles(); }
+      catch (err) { m.textContent = 'Erreur : ' + (err.message || err); }
+    });
+  }
+  async function loadVehicles() { if (!sb) return drawVehicles(); const { data } = await sb.from('site_vehicles').select('*').order('created_at', { ascending: false }); vehicles = data || []; drawVehicles(); }
+  document.addEventListener('click', async (e) => {
+    const s = e.target.closest('#vehGrid .vsel'); if (s) { const id = s.dataset.v; VSEL.has(id) ? VSEL.delete(id) : VSEL.add(id); drawVehicles(); return; }
+    const h = e.target.closest('[data-vh]'); if (h && ADMIN) { const v = vehicles.find((x) => x.id === h.dataset.vh); await sb.from('site_vehicles').update({ visible: !v.visible }).eq('id', v.id); loadVehicles(); return; }
+    const d = e.target.closest('[data-vd]'); if (d && ADMIN) { if (d.dataset.ok !== '1') { d.dataset.ok = '1'; d.textContent = 'Confirmer la suppression'; return; } await sb.from('site_vehicles').delete().eq('id', d.dataset.vd); loadVehicles(); return; }
+    const b = e.target.closest('#voitures .mt-b'); if (b) {
+      const sel = vehicles.concat(VSTATIC).filter((v) => VSEL.has(v.id));
+      sendWa(['Bonjour 👋', '🔵 BONHEUR MOTOR', '', b.dataset.k === 'vente' ? 'Puis-je avoir le PRIX DE VENTE svp ?' : 'Puis-je avoir le PRIX DE LOCATION svp ? (dates et durée à préciser)', ...(sel.length ? sel.map((v, i) => `${i + 1}) 🚗 ${v.title}${v.details ? ' – ' + v.details : ''}${v.photos && v.photos[0] && /^https:/.test(v.photos[0]) ? '\n   📸 ' + v.photos[0] : ''}`) : ['🚗 Véhicule : à me proposer'])].join('\n'));
+    }
+  });
+  // ---------- Articles vendus ----------
+  async function loadSold() { const { data } = await sb.from('site_sold').select('ref'); SOLD = new Set((data || []).map((x) => x.ref)); renderMode(); try { paintCart(); } catch (e) {} }
+  window.BMB = { toggleSold: async (ref) => { if (!ADMIN) return; const { error } = SOLD.has(ref) ? await sb.from('site_sold').delete().eq('ref', ref) : await sb.from('site_sold').insert({ ref }); if (error) { toast('Erreur : ' + error.message); return; } await loadSold(); toast(SOLD.has(ref) ? 'Marqué vendu ✓' : 'Remis en vente ✓'); } };
+  // ---------- Boutiques en ligne ----------
+  async function loadShops() {
+    const { data: shops } = await sb.from('site_shops').select('id,name,ville,description,logo,status').eq('status', 'active');
+    const { data: prods } = await sb.from('site_products').select('id,shop_id,title,category,price,photos,sold').order('created_at', { ascending: false });
+    if (!MCATS.find((c) => c.k === 'shop')) MCATS.push({ k: 'shop', l: 'Articles', g: 'all', p: 'BQ' });
+    for (let i = SHOPS.length - 1; i >= 0; i--) if (SHOPS[i].db) SHOPS.splice(i, 1);
+    for (let i = SHOP_ITEMS.length - 1; i >= 0; i--) if (SHOP_ITEMS[i][5]) SHOP_ITEMS.splice(i, 1);
+    (shops || []).forEach((s) => SHOPS.push({ id: s.id, db: true, name: s.name, kick: 'Boutique partenaire', sub: s.description || '', logo: (s.name || '?').slice(0, 1).toUpperCase(), verified: false, place: s.ville || '' }));
+    (prods || []).forEach((p) => { if (p.sold) SOLD.add('P-' + p.id.slice(0, 6)); if (p.photos && p.photos[0]) SHOP_ITEMS.push([p.shop_id, 'shop', 'P-' + p.id.slice(0, 6), p.photos[0], { fr: p.title, price: p.price }, true]); });
+    renderShops(); renderMode();
+  }
+  // ---------- Espace vendeur / administratrice ----------
+  async function refreshMe() {
+    const { data } = await sb.auth.getUser(); me = data.user || null;
+    ADMIN = false; myShop = null;
+    if (me) { const { data: a } = await sb.rpc('site_is_admin'); ADMIN = !!a; const { data: s } = await sb.from('site_shops').select('*').eq('owner', me.id).maybeSingle(); myShop = s || null; }
+    $('acctLbl').textContent = me ? (ADMIN ? 'Administratrice' : 'Ma boutique') : 'Espace vendeur';
+    document.body.classList.toggle('is-admin', ADMIN);
+    drawDash(); renderMode(); drawVehicles();
+  }
+  async function drawDash() {
+    $('acLogin').hidden = !!me; $('acDash').hidden = !me; if (!me) return;
+    $('acHello').textContent = ADMIN ? 'Espace administratrice' : 'Ma boutique';
+    if (ADMIN) {
+      const { data: pend } = await sb.from('site_shops').select('id,name,whatsapp,ville,description,status').neq('status', 'active');
+      $('acAdmin').hidden = false;
+      const { data: st } = await sb.rpc('site_visit_stats');
+      const S = st || {}; const days = S.days || []; const mx = Math.max(1, ...days.map((d) => d[1]));
+      const statBox = `<div class="ac-box ac-stats"><h4>Visites du site <small>visible par vous seule</small></h4><div class="st-k"><div><b>${S.today ?? 0}</b><span>aujourd’hui</span><i>${S.today_u ?? 0} visiteurs</i></div><div><b>${S.d7 ?? 0}</b><span>7 derniers jours</span><i>${S.d7_u ?? 0} visiteurs</i></div><div><b>${S.d30 ?? 0}</b><span>30 derniers jours</span><i>${S.mobile_pct ?? 0} % sur téléphone</i></div><div><b>${S.total ?? 0}</b><span>depuis le début</span><i>${S.total_u ?? 0} visiteurs · ${S.members ?? 0} inscrits</i></div></div>${days.length ? `<div class="st-bars">${days.map((d) => `<div title="${esc(String(d[0]))} : ${d[1]}"><i style="height:${Math.round(100 * d[1] / mx)}%"></i><span>${esc(String(d[0]).slice(8, 10))}</span></div>`).join('')}</div>` : ''}</div>`;
+      $('acAdmin').innerHTML = statBox + `<div class="ac-box"><h4>Vos outils</h4><ul class="ac-ul"><li>Sur chaque article de votre collection : bouton <b>« Article vendu »</b> (vous seule le voyez).</li><li>Dans Bonheur Motor : formulaire <b>« Ajouter un véhicule »</b> avec photos.</li></ul></div><div class="ac-box"><h4>Boutiques en attente (${(pend || []).length})</h4>${(pend || []).map((s) => `<div class="ac-sh"><b>${esc(s.name)}</b><span>${esc(s.ville || '')} · WhatsApp ${esc(s.whatsapp)} · ${esc(s.status)}</span><p>${esc(s.description || '')}</p><div class="adm-row"><button type="button" class="adm-b" data-shop="${s.id}" data-st="active">Valider</button><button type="button" class="adm-b" data-shop="${s.id}" data-st="suspended">Refuser</button></div></div>`).join('') || '<p class="ac-s">Aucune demande pour le moment.</p>'}</div>`;
+    } else $('acAdmin').hidden = true;
+    if (!myShop) {
+      $('acShop').innerHTML = ADMIN ? '' : `<form class="car-f" id="shopNew"><h4>Créer ma boutique</h4><label>Nom de la boutique *<input name="n" required minlength="2" maxlength="60"></label><div class="ord-2"><label>WhatsApp *<input name="w" required maxlength="25" inputmode="tel" placeholder="+225 07…"></label><label>Ville / pays<input name="v" maxlength="60"></label></div><label>Présentation<textarea name="d" rows="3" maxlength="400"></textarea></label><label class="ns-ok"><input type="checkbox" required> Je vends des articles légaux et j'ai le droit d'utiliser mes photos.</label><button class="ord-go" type="submit">Créer ma boutique</button><p class="ac-msg" id="shMsg"></p></form>`;
+      const f = $('shopNew'); if (f) f.addEventListener('submit', async (e) => { e.preventDefault(); const { error } = await sb.from('site_shops').insert({ name: f.n.value.trim(), whatsapp: f.w.value.trim(), ville: f.v.value.trim(), description: f.d.value.trim() }); if (error) { $('shMsg').textContent = 'Erreur : ' + error.message; return; } await refreshMe(); });
+      return;
+    }
+    const { data: prods } = await sb.from('site_products').select('*').eq('shop_id', myShop.id).order('created_at', { ascending: false });
+    const st = { pending: 'En attente de validation par Bonheur Market', active: 'En ligne ✓', suspended: 'Suspendue' }[myShop.status];
+    $('acShop').innerHTML = `<div class="ac-box"><h4>${esc(myShop.name)} <small>${st}</small></h4><form class="car-f" id="shopEd"><div class="ord-2"><label>Nom<input name="n" value="${esc(myShop.name)}" maxlength="60"></label><label>WhatsApp<input name="w" value="${esc(myShop.whatsapp)}" maxlength="25"></label></div><label>Ville / pays<input name="v" value="${esc(myShop.ville || '')}" maxlength="60"></label><label>Présentation<textarea name="d" rows="2" maxlength="400">${esc(myShop.description || '')}</textarea></label><button class="ac-alt" type="submit">Enregistrer</button></form></div>
+      <div class="ac-box"><h4>Ajouter un article</h4><form class="car-f" id="prodNew"><label>Nom de l'article *<input name="t" required minlength="2" maxlength="80"></label><div class="ord-2"><label>Rayon<input name="c" maxlength="40" placeholder="Robes, chaussures…"></label><label>Prix<input name="p" maxlength="30" placeholder="12 000 F"></label></div><label>Photos * (jusqu'à 6)<input type="file" name="f" accept="image/*" multiple required></label><button class="ord-go" type="submit">Publier l'article</button><p class="ac-msg" id="prMsg"></p></form></div>
+      <div class="ac-box"><h4>Mes articles (${(prods || []).length})</h4>${(prods || []).map((p) => `<div class="ac-pr${p.sold ? ' sold' : ''}"><img src="${esc((p.photos || [])[0] || '')}" alt=""><div><b>${esc(p.title)}</b><span>${esc(p.price || '')}${p.sold ? ' · VENDU' : ''}</span></div><button type="button" class="adm-b" data-ps="${p.id}" data-v="${p.sold ? 0 : 1}">${p.sold ? 'Remettre en vente' : 'Article vendu'}</button><button type="button" class="adm-b" data-pd="${p.id}">Supprimer</button></div>`).join('') || '<p class="ac-s">Aucun article pour le moment.</p>'}</div>`;
+    $('shopEd').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; await sb.from('site_shops').update({ name: f.n.value.trim(), whatsapp: f.w.value.trim(), ville: f.v.value.trim(), description: f.d.value.trim() }).eq('id', myShop.id); toast('Boutique enregistrée ✓'); refreshMe(); });
+    $('prodNew').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; $('prMsg').textContent = 'Envoi des photos…'; try { const photos = await upload(f.f.files, 'prod'); const { error } = await sb.from('site_products').insert({ shop_id: myShop.id, title: f.t.value.trim(), category: f.c.value.trim(), price: f.p.value.trim(), photos }); if (error) throw error; toast('Article publié ✓'); await refreshMe(); loadShops(); } catch (err) { $('prMsg').textContent = 'Erreur : ' + (err.message || err); } });
+  }
+  document.addEventListener('click', async (e) => {
+    const ps = e.target.closest('[data-ps]'); if (ps) { await sb.from('site_products').update({ sold: ps.dataset.v === '1' }).eq('id', ps.dataset.ps); await refreshMe(); loadShops(); return; }
+    const pd = e.target.closest('[data-pd]'); if (pd) { if (pd.dataset.ok !== '1') { pd.dataset.ok = '1'; pd.textContent = 'Confirmer'; return; } await sb.from('site_products').delete().eq('id', pd.dataset.pd); await refreshMe(); loadShops(); return; }
+    const sh = e.target.closest('[data-shop]'); if (sh && ADMIN) { await sb.from('site_shops').update({ status: sh.dataset.st }).eq('id', sh.dataset.shop); drawDash(); loadShops(); }
+  });
+  const openAcct = () => { $('acct').classList.add('on'); drawDash(); };
+  $('acctBtn').addEventListener('click', openAcct);
+  $('acX').addEventListener('click', () => $('acct').classList.remove('on'));
+  const normPhone = (v) => { let p = (v || '').replace(/\D/g, ''); if (p.length === 10 && p[0] === '0') p = '225' + p; return p; };
+  const phoneMail = (p) => p + '@membres.bonheur-market.app';
+  $('acF').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const ph = normPhone(f.phone.value);
+    if (ph.length < 8) { msg('Numéro invalide.'); return; }
+    msg('Connexion…');
+    const { error } = await sb.auth.signInWithPassword({ email: phoneMail(ph), password: f.pw.value });
+    if (error) { msg('Numéro ou mot de passe incorrect.'); return; }
+    msg(''); refreshMe();
+  });
+  $('acSignup').addEventListener('click', async () => {
+    const f = $('acF'); const nm = f.querySelector('.ac-nm');
+    if (nm.hidden) { nm.hidden = false; f.nm.focus(); msg('Indiquez votre nom, puis touchez encore « Créer un compte ».'); return; }
+    if (!f.reportValidity()) return; const ph = normPhone(f.phone.value);
+    if (ph.length < 8) { msg('Numéro invalide.'); return; }
+    msg('Création du compte…');
+    const { error } = await sb.rpc('site_register', { p_phone: ph, p_password: f.pw.value, p_name: f.nm.value.trim() });
+    if (error) { msg(/deja/.test(error.message) ? 'Ce numéro a déjà un compte : connectez-vous.' : /mot de passe/.test(error.message) ? 'Mot de passe : 8 caractères minimum.' : 'Inscription impossible : ' + error.message); return; }
+    const r = await sb.auth.signInWithPassword({ email: phoneMail(normPhone(f.phone.value)), password: f.pw.value });
+    msg(r.error ? 'Compte créé ✓ Connectez-vous.' : 'Bienvenue ! Compte créé ✓'); refreshMe();
+  });
+  $('acOut').addEventListener('click', async () => { await sb.auth.signOut(); refreshMe(); });
+  // ---------- Démarrage ----------
+  drawVehicles();
+  function start() {
+    if (!window.supabase) return;
+    try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { return; }
+    sb.from('site_sold').select('ref').limit(1).then(({ error }) => {
+      if (error) return; // réseau bloqué (aperçu claude.ai) : le site reste en mode simple
+      $('acctBtn').hidden = false;
+      try { if (!sessionStorage.getItem('bm_vis')) { let v = localStorage.getItem('bm_vid'); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('bm_vid', v); } sessionStorage.setItem('bm_vis', '1'); sb.from('site_visits').insert({ visitor: v.slice(0, 40), page: (location.hash.slice(1) || 'accueil').slice(0, 40), ref: (document.referrer || '').slice(0, 200) || null, lang: (navigator.language || '').slice(0, 12), mobile: matchMedia('(max-width: 760px)').matches }).then(() => {}); } } catch (e) {}
+      const nb = $('newShopBtn'); if (nb) { const c = nb.cloneNode(true); nb.replaceWith(c); c.addEventListener('click', openAcct); }
+      loadSold(); loadShops().then(() => { const nb2 = $('newShopBtn'); if (nb2) { const c = nb2.cloneNode(true); nb2.replaceWith(c); c.addEventListener('click', openAcct); } }); loadVehicles(); refreshMe();
+      sb.auth.onAuthStateChange(() => refreshMe());
+    }).catch(() => {});
+  }
+  const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'; sc.onload = start; document.head.appendChild(sc);
+})();
+
+// ===== Nouvelle structure : une page par catégorie =====
+(function () {
+  const main = document.querySelector('main');
+  const PAGES = {
+    accueil: { s: ['accueil', 'mode', 'vivriers', 'voitures', 'livraisons', 'faq'], t: '', g: 'all' },
+    vetements: { s: ['mode'], t: 'Vêtements', g: 'all' },
+    hommes: { s: ['mode'], t: 'Vêtements hommes', c: 'Vêtements', g: 'homme' },
+    femmes: { s: ['mode'], t: 'Vêtements femmes', c: 'Vêtements', g: 'femme' },
+    enfants: { s: ['mode'], t: 'Vêtements enfants', c: 'Vêtements', g: 'enfant' },
+    chaussures: { s: ['mode'], t: 'Chaussures', g: 'chaussures' },
+    vivriers: { s: ['vivriers'], t: 'Produits vivriers' },
+    voitures: { s: ['voitures'], t: 'Voitures : achat et location' },
+    boutiques: { s: ['boutiques'], t: 'Boutiques' },
+    boutique: { s: ['mode'], t: 'Boutique', c: 'Boutiques', g: 'all' },
+    livraison: { s: ['livraisons', 'faq'], t: 'Bonheur Livraison' },
+    faq: { s: ['faq'], t: 'Questions fréquentes' },
+    apropos: { s: ['apropos'], t: 'À propos' },
+    contact: { s: ['apropos'], t: 'Contact', scroll: 'contact' },
+    favoris: { s: ['favoris'], t: 'Mes favoris' },
+    recherche: { s: ['recherche'], t: 'Recherche' },
+  };
+  const ALIAS = { top: 'accueil', mode: 'vetements', livraisons: 'livraison', '': 'accueil' };
+  const blocks = () => [...main.children].filter((el) => el.matches('section, .trust, .share, .banners'));
+  let cur = '';
+  const norm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function show(p, anchor) {
+    const P = PAGES[p]; cur = p;
+    blocks().forEach((el) => { el.hidden = !(el.id && P.s.includes(el.id)); });
+    if (P.g) {
+      if (p !== 'boutique') curShop = 'bonheur';
+      mGroup = P.g; renderMode();
+      document.getElementById('mode').classList.toggle('own', curShop === 'bonheur');
+    }
+    const ph = $('pghead'); ph.hidden = p === 'accueil';
+    $('pgTitle').textContent = p === 'boutique' ? shopOf(curShop).name : P.t;
+    $('pgCrumb').innerHTML = (P.c ? ` › <a href="#${P.c === 'Boutiques' ? 'boutiques' : 'vetements'}">${esc(P.c)}</a>` : '') + ` › ${esc(p === 'boutique' ? shopOf(curShop).name : P.t)}`;
+    document.querySelectorAll('[data-p]').forEach((a) => a.classList.toggle('on', a.dataset.p === p || (a.dataset.p === 'vetements' && ['hommes', 'femmes', 'enfants'].includes(p))));
+    document.body.dataset.page = p;
+    if (p === 'favoris') drawFav();
+    if (p === 'recherche') drawSearch();
+    const hh = $('bmh').offsetHeight; document.documentElement.style.setProperty('--hh', hh + 'px');
+    const tgt = anchor ? document.getElementById(anchor) : (P.scroll ? document.getElementById(P.scroll) : null);
+    if (tgt) setTimeout(() => tgt.scrollIntoView({ block: 'start' }), 30); else window.scrollTo(0, 0);
+  }
+  function route() {
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (h in ALIAS) h = ALIAS[h];
+    if (PAGES[h]) { show(h); return; }
+    const el = h && document.getElementById(h);
+    if (el) { const sec = el.closest('main > section'); const p = Object.keys(PAGES).find((k) => sec && PAGES[k].s[0] === sec.id); if (sec && cur && PAGES[cur].s.includes(sec.id)) el.scrollIntoView({ block: 'start' }); else if (p) show(p, h); else el.scrollIntoView({ block: 'start' }); return; }
+    if (!cur) show('accueil');
+  }
+  window.addEventListener('hashchange', route);
+  // Boutiques : ouvrir une boutique = page dédiée
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('.shop[data-s]'); if (s) { setTimeout(() => { location.hash = 'boutique'; if (cur === 'boutique') show('boutique'); }, 0); }
+    const v = e.target.closest('[data-vc]'); if (v && window.BMV) setTimeout(() => window.BMV.setCat(v.dataset.vc), 40);
+  });
+  // Bouton retour : page précédente
+  const old = document.querySelector('.backb'); if (old) old.remove();
+  // ---------- Favoris ----------
+  let FAV = []; try { FAV = JSON.parse(localStorage.getItem('bm_fav') || '[]') || []; } catch (e) { FAV = []; }
+  const saveFav = () => { try { localStorage.setItem('bm_fav', JSON.stringify(FAV)); } catch (e) {} $('favN').textContent = FAV.length; $('favN').classList.toggle('has', FAV.length > 0); };
+  const isFav = (r) => FAV.includes(r);
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>';
+  function heartBtn(ref) { return `<button type="button" class="fav${isFav(ref) ? ' on' : ''}" data-fav="${esc(ref)}" aria-label="Ajouter aux favoris" aria-pressed="${isFav(ref)}">${HEART}</button>`; }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fav]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    const r = b.dataset.fav; if (isFav(r)) FAV = FAV.filter((x) => x !== r); else { FAV.push(r); toast('Ajouté à vos favoris ♡'); }
+    saveFav(); document.querySelectorAll(`[data-fav="${CSS.escape(r)}"]`).forEach((x) => { x.classList.toggle('on', isFav(r)); x.setAttribute('aria-pressed', isFav(r)); });
+    if (cur === 'favoris') drawFav();
+  }, true);
+  const addHearts = () => document.querySelectorAll('#mBody .mp .ph').forEach((ph) => { if (ph.parentNode.querySelector('.fav')) return; const ref = (ph.querySelector('.rf') || {}).textContent || ''; if (ref) ph.insertAdjacentHTML('afterend', heartBtn(ref.trim())); });
+  new MutationObserver(addHearts).observe($('mBody'), { childList: true });
+  // ---------- Cartes produits (vedette, favoris, recherche) ----------
+  const findMode = (ref) => MP.find((x) => x[1] === ref);
+  function modeCard(x) {
+    const c = catOf(x[0]); const on = inCart(x); const sold = SOLD.has(x[1]);
+    return `<article class="pc${sold ? ' sold' : ''}"><a class="pi" href="#mc-${c.k || x[0]}" data-go="${x[0]}"><img src="${esc(x[2])}" alt="${esc(c.l)} réf. ${esc(x[1])}" loading="lazy"></a>${heartBtn(x[1])}<div class="pb"><h3>${esc(c.l)}</h3><span class="pr">Réf. ${esc(x[1])} · <b>Prix sur WhatsApp</b></span>${sold ? '<span class="vendu">Article vendu</span>' : `<div class="pbt"><button type="button" class="pcart${on ? ' on' : ''}" data-ref="${esc(x[1])}">${on ? '✓ Sélectionné' : 'Sélectionner'}</button><a class="pwa" href="${waLink(priceMsg(x))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="pbuy" data-buy="${esc(x[1])}">Acheter</button></div>`}</div></article>`;
+  }
+  function vivCard(k) {
+    const v = window.BMV.VIV.find((x) => x[0] === k); if (!v) return '';
+    const on = window.BMV.has(k);
+    return `<article class="pc"><a class="pi" href="#vivriers"><img src="${esc(window.BMV.IMG[k] || '')}" alt="${esc(v[1])}" loading="lazy"></a><div class="pb"><h3>${esc(v[1])}</h3><span class="pr">Vendu par ${esc(v[2])} · <b>Prix producteur</b></span><div class="pbt"><button type="button" class="pcart${on ? ' on' : ''}" data-viv="${k}">${on ? '✓ Sélectionné' : 'Sélectionner'}</button><a class="pwa" href="${waLink(['Bonjour 👋', '🟠 BONHEUR VIVRIERS CI', '', 'Puis-je avoir le PRIX svp ?', '', '🧺 ' + v[1] + ' (vendu par ' + v[2] + ')'].join('\n'))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a></div></div></article>`;
+  }
+  document.addEventListener('click', (e) => {
+    const m = e.target.closest('.pcart[data-ref]'); if (m) { const it = findMode(m.dataset.ref); if (it) { toggleCart(it); const on = inCart(it); m.classList.toggle('on', on); m.textContent = on ? '✓ Sélectionné' : 'Sélectionner'; } return; }
+    const v = e.target.closest('.pcart[data-viv]'); if (v && window.BMV) { window.BMV.toggle(v.dataset.viv); const on = window.BMV.has(v.dataset.viv); v.classList.toggle('on', on); v.textContent = on ? '✓ Sélectionné' : 'Sélectionner'; return; }
+    const bu = e.target.closest('.pbuy[data-buy]'); if (bu) { const it = findMode(bu.dataset.buy); if (it) { lbList = MP; openOrd(MP.indexOf(it)); } return; }
+    const g = e.target.closest('.pi[data-go]'); if (g) { e.preventDefault(); const c = catOf(g.dataset.go); const p = c.g === 'homme' ? 'hommes' : c.g === 'femme' ? 'femmes' : c.g === 'enfant' ? 'enfants' : c.g === 'chaussures' ? 'chaussures' : 'vetements'; if (cur !== p) { history.pushState(null, '', '#' + p); show(p, 'mc-' + g.dataset.go); } else document.getElementById('mc-' + g.dataset.go).scrollIntoView({ block: 'start' }); }
+  });
+  function drawVedette() {
+    if (!document.getElementById('vdGrid')) return;
+    const pick = ['img/mode/brodes-02.jpg', 'img/mode/robes-03.jpg', 'img/mode/enfants-02.jpg', 'img/mode/claquettes-04.jpg'].map((p) => MP.find((x) => x[2] === p)).filter(Boolean);
+    $('vdGrid').innerHTML = pick.map(modeCard).join('') + (window.BMV ? ['tomate', 'ananas'].map(vivCard).join('') : '');
+  }
+  function drawFav() {
+    const list = FAV.map(findMode).filter(Boolean);
+    $('favGrid').innerHTML = list.map(modeCard).join(''); $('favEmpty').hidden = list.length > 0;
+  }
+  // ---------- Recherche ----------
+  let Q = '';
+  $('bmhS').addEventListener('submit', (e) => { e.preventDefault(); Q = $('bmhQ').value.trim(); if (location.hash === '#recherche') show('recherche'); else location.hash = 'recherche'; });
+  function drawSearch() {
+    const q = norm(Q); const words = q.split(/\s+/).filter((w) => w.length > 1);
+    if (!words.length) { $('srInfo').textContent = 'Tapez un mot dans la barre de recherche (ex. : robe, jean, tomate, igname…).'; $('srCats').innerHTML = ''; $('srGrid').innerHTML = ''; return; }
+    const match = (t) => words.some((w) => norm(t).includes(w) || norm(t).includes(w.replace(/s$/, '')));
+    const cats = MCATS.filter((c) => match(c.l) || match(c.k) || match({ homme: 'homme hommes', femme: 'femme femmes', enfant: 'enfant enfants', chaussures: 'chaussures' }[c.g] || ''));
+    const refs = MP.filter((x) => match(x[1]));
+    const items = MP.filter((x) => cats.some((c) => c.k === x[0])).concat(refs.filter((x) => !cats.some((c) => c.k === x[0]))).slice(0, 24);
+    const viv = window.BMV ? window.BMV.VIV.filter((v) => match(v[1]) || match(v[0])) : [];
+    $('srInfo').textContent = items.length + viv.length ? `Résultats pour « ${Q} »` : `Aucun résultat pour « ${Q} ». Essayez un autre mot, ou demandez-nous sur WhatsApp : nous le trouvons pour vous.`;
+    $('srCats').innerHTML = cats.map((c) => `<a href="#mc-${c.k}" class="pi" data-go="${c.k}">${esc(c.l)}</a>`).join('');
+    $('srGrid').innerHTML = items.map(modeCard).join('') + viv.map((v) => vivCard(v[0])).join('');
+  }
+  // ---------- Mon compte ----------
+  $('bmhAcct').addEventListener('click', () => { const a = $('acctBtn'); if (a && !a.hidden) a.click(); else toast('Connexion : ouvrez notre site officiel pour accéder à votre compte'); });
+  // ---------- Démarrage ----------
+  drawVedette(); saveFav(); addHearts();
+  if (!location.hash) history.replaceState(null, '', '#accueil');
+  route();
+  const rv = () => { if (cur === 'accueil') drawVedette(); };
+  document.addEventListener('click', (e) => { if (e.target.closest('.bs, .cq button, .cit .x, #vivGrid .vsel')) setTimeout(rv, 50); });
+})();
+
 (function hdr() { const h = document.querySelector('.top'); const set = () => document.documentElement.style.setProperty('--hdr', (h ? h.offsetHeight : 100) + 'px'); set(); addEventListener('resize', set); })();
 renderMode();
 
