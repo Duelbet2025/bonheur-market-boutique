@@ -1166,6 +1166,14 @@ body[data-page="accueil"] #vivriers,body[data-page="accueil"] #voitures,body[dat
 .veh .vgal img{object-fit:cover}
 .veh-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
 .veh h3{font-family:"Manrope",sans-serif!important;font-weight:800!important}
+
+.pghead{position:relative}
+.bkb{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 16px 8px 10px;border:1px solid rgba(227,178,79,.7);border-radius:999px;background:#0C0B0A;color:#F3D48A;font:800 12px "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 16px -10px rgba(0,0,0,.6)}
+.bkb:hover{background:var(--ggr);color:#0C0B0A}
+.bkb svg,.bkf svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bkf{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:6px;padding:11px 16px 11px 12px;border:1px solid rgba(227,178,79,.8);border-radius:999px;background:rgba(12,11,10,.92);color:#F3D48A;font:800 12px "Manrope",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
+body:not([data-page="accueil"]) .bkf{display:inline-flex}
+@media (min-width:900px){.bkf{bottom:24px}}
 </style>
 </head>
 <body>
@@ -1206,7 +1214,7 @@ body[data-page="accueil"] #vivriers,body[data-page="accueil"] #voitures,body[dat
 <main id="top" class="wrap">
   
 
-  <div class="pghead" id="pghead" hidden><div><a href="#accueil">Accueil</a><span id="pgCrumb"></span></div><h1 id="pgTitle"></h1></div>
+  <div class="pghead" id="pghead" hidden><button type="button" class="bkb" data-back aria-label="Retour à la page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Retour</button><div><a href="#accueil">Accueil</a><span id="pgCrumb"></span></div><h1 id="pgTitle"></h1></div>
 <section class="home" id="accueil" aria-labelledby="hmT">
   <div class="hb">
     <div class="hb-sw" aria-hidden="true"></div>
@@ -1508,7 +1516,7 @@ const LINKS = [SHOP + '/prd_5zn1kdkm', CUSTOM, CUSTOM, CUSTOM, CUSTOM, CUSTOM, S
 const PICS = {};
 // Bons plans AliExpress (liens affiliés). img:'img/<id>.jpg' (photo, fichier de l'artefact) ; vfile:'videos/<id>.mp4' (vidéo 3D lue dans la page) ; video:'lien YouTube Shorts' (secours). Le plus récent en premier ; une ligne par produit.
 const DEALS = [
-
+  // ETAT-CATALOGUE (remplace data/rotation.json et data/plateformes.json : l'artefact a atteint la limite de 511 fichiers) rotation:{"next":3} plateformes:{"Amazon Partenaires":"amazon.fr bloqué dans le navigateur (restriction de l'extension) 2026-12-08","eBay Partner Network":"page d'erreur, inaccessible 2026-12-08","Admitad":"page d'erreur, inaccessible 2026-12-08"}
 ]; // FIN-DEALS
 const CATS = [
   { k:'all', e:'🛍️', c:'linear-gradient(135deg,#B8935A,#161412)' },
@@ -2131,6 +2139,9 @@ paintCart();
   });
   // Bouton retour : page précédente
   const old = document.querySelector('.backb'); if (old) old.remove();
+  let navDepth = 0; window.addEventListener('hashchange', () => { navDepth++; });
+  document.body.insertAdjacentHTML('beforeend', '<button type="button" class="bkf" data-back aria-label="Retour à la page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></button>');
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-back]')) return; e.preventDefault(); if (navDepth > 0) { navDepth -= 2; history.back(); } else { location.hash = 'accueil'; } });
   // ---------- Favoris ----------
   let FAV = []; try { FAV = JSON.parse(localStorage.getItem('bm_fav') || '[]') || []; } catch (e) { FAV = []; }
   const saveFav = () => { try { localStorage.setItem('bm_fav', JSON.stringify(FAV)); } catch (e) {} $('favN').textContent = FAV.length; $('favN').classList.toggle('has', FAV.length > 0); };
