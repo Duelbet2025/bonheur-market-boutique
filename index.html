@@ -1012,6 +1012,36 @@ body{background:#FFF8F1!important}
 .gx-abf[hidden],#cF[hidden],.gx-amb[hidden]{display:none!important}
 .gx-ab label.gx-abl{text-transform:none;letter-spacing:0;font-size:13.5px;display:flex;flex-direction:row}
 .gx-abl input{width:18px;height:18px;flex:none}
+.gx-lang{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#2a1a0c;color:#fff;border-radius:14px;padding:10px 14px;font:700 12.5px system-ui,sans-serif}
+.gx-lang a{color:#ffd9a8;text-decoration:none;border:1px solid rgba(255,217,168,.4);border-radius:999px;padding:4px 10px}
+.gx-lang a:hover{background:#E8650A;color:#fff;border-color:#E8650A}
+.gx-msg .gx-lang{background:#2a1a0c}
+.gx-trkf .gx-tel input{text-transform:uppercase}
+.gx-trkf .gx-tel .gx-b{flex:none}
+.gx-my{font-size:12px;color:#6b5a3a;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gx-my button{border:1px dashed #E8650A;background:#fff;color:#B84A00;border-radius:999px;padding:3px 9px;font:700 11.5px ui-monospace,monospace;cursor:pointer}
+.gx-trk{background:#fff8ef;border-radius:12px;padding:10px 12px;font-size:13px}
+.gx-trk ol{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:6px}
+.gx-trk li{display:flex;gap:8px;align-items:center;color:#a8957f}
+.gx-trk li span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eee4d6;font-size:13px;filter:grayscale(1)}
+.gx-trk li.ok{color:#14663a;font-weight:700}.gx-trk li.ok span{background:#d8f2e2;filter:none}
+.gx-trk li.now{color:#B84A00}.gx-trk li.now span{background:#E8650A;box-shadow:0 0 0 4px rgba(232,101,10,.18)}
+.gx-trk small{color:#8a7560}.gx-note{margin:6px 0!important;background:#fff;border-left:3px solid #E8650A;padding:6px 8px;border-radius:6px}
+.gx-stars{color:#E8A10A;letter-spacing:1px}
+.gx-revl{display:grid;gap:8px;margin:8px 0 10px;max-height:320px;overflow:auto}
+.gx-rv{margin:0;background:#fff8ef;border-radius:12px;padding:10px 12px}
+.gx-rv blockquote{margin:4px 0;font-size:13.5px;color:#3a2614}
+.gx-rv figcaption{font-size:12px;color:#8a7560;font-weight:700}
+.gx-rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+.gx-rate input{display:none}.gx-rate label{font-size:28px;color:#e2d6c4;cursor:pointer;line-height:1}
+.gx-rate input:checked~label,.gx-rate label:hover,.gx-rate label:hover~label{color:#E8A10A}
+.gx-f textarea{border:1px solid #e9d2b6;border-radius:10px;padding:10px;font:inherit;resize:vertical;width:100%}
+.gx-revf[hidden]{display:none!important}
+.gx-ord select,.gx-ord input{border:1px solid #e9d2b6;border-radius:8px;padding:6px 8px;font:inherit;font-size:12.5px;min-width:0}
+.gx-ord input{flex:1 1 180px}
+.gx-sh{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:9px 12px;border-radius:999px;border:1px solid #E8650A;color:#B84A00;background:#fff;font:800 12px system-ui,sans-serif;text-decoration:none;width:100%}
+@media (min-width:900px){.gx-home{grid-template-columns:repeat(3,1fr)}.gx-home .gx-trk-c,.gx-home .gx-revc{grid-column:span 1}}
+.gx-sh{flex:1 0 100%}
 
 </style>
 <style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
@@ -2389,7 +2419,7 @@ paintCart();
   const vid = () => { let v = LS('bm_vid'); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); LS('bm_vid', v); } return v.slice(0, 40); };
   let SB = null; const Q = [];
   const db = (fn) => { if (SB) { try { fn(SB); } catch (e) {} } else Q.push(fn); };
-  window.addEventListener('bm:sb', (e) => { SB = e.detail; Q.splice(0).forEach((f) => { try { f(SB); } catch (er) {} }); paintRef(); });
+  window.addEventListener('bm:sb', (e) => { SB = e.detail; Q.splice(0).forEach((f) => { try { f(SB); } catch (er) {} }); paintRef(); paintReviews(); });
   const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://duelbet2025.github.io/bonheur-market-boutique/';
   const REWARD = { n: 5, f: '2 000 F CFA' }; // 5 achats validés de vos filleuls = un bon d'achat de 2 000 F
   const h = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2436,15 +2466,80 @@ paintCart();
     const ab = (kind === 'order' || kind === 'cart_order' || kind === 'cart_price') ? G.abroad : null;
     if (ab) extra.push('🌍 COMMANDE DEPUIS L’ÉTRANGER', `🗺️ Je suis en : ${ab.pays}`, ab.proche || ab.tel ? `🎁 À livrer à : ${ab.proche || '—'}${ab.tel ? ' · ' + ab.tel : ''}` : null);
     const rc = refCode(); if (rc && kind !== 'wa') extra.push(`🎟️ Code parrain : ${rc}`);
+    let oc = null; if (kind === 'order' || kind === 'cart_order') { oc = newOrderCode(); extra.push(`🔖 N° de commande : ${oc}`, `📦 Suivi : ${SITE}?suivi=${oc}`); }
     if (a.dataset.gx) extra.push(a.dataset.gx);
     const ex = extra.filter(Boolean); if (ex.length) t = t + '\n\n' + ex.join('\n');
     a.href = 'https://wa.me/' + u.pathname.replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
     const m = t.match(/(?:réf\.|Référence :)\s*([A-Za-z0-9-]{2,20})/i); const item = m ? m[1] : null;
     let cat = null; try { const it = item && MP.find((x) => x[1] === item); cat = it ? it[0] : null; } catch (er) {}
     if (kind !== 'wa') db((sb) => sb.from('site_events').insert({ kind, item, cat, ref_code: rc, visitor: vid(), abroad: !!ab }).then(() => {}));
+    if (oc) saveOrder(oc, kind, t, item, cat, ab, rc);
     if (kind === 'order' || kind === 'cart_order') { LS('bm_cart_sent', String(Date.now())); G.abroad = null; }
   }, true);
 
+
+  // ---------- Commandes numérotées et suivi ----------
+  const STAT = { recue: ['📥', 'Commande reçue'], confirmee: ['✅', 'Commande confirmée'], preparation: ['🧺', 'En préparation'], livraison: ['🛵', 'En cours de livraison'], livree: ['🎉', 'Livrée'], annulee: ['✖️', 'Annulée'] };
+  const STEPS = ['recue', 'confirmee', 'preparation', 'livraison', 'livree'];
+  function newOrderCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = 'BM-'; for (let i = 0; i < 6; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
+  const myOrders = () => { try { const a = JSON.parse(LS('bm_orders') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  function saveOrder(code, kind, t, item, cat, ab, rc) {
+    const get = (re) => { const m = t.match(re); return m ? m[1].trim().slice(0, 80) : null; };
+    let items = [];
+    try { if (kind === 'cart_order' && typeof CART !== 'undefined') items = CART.slice(0, 60).map((x) => ({ r: x.r, c: x.c, q: x.q, i: absUrl(x.i) })); else if (item) { const it = MP.find((x) => x[1] === item); items = [{ r: item, c: cat ? catOf(cat).l : '', q: 1, i: it ? absUrl(it[2]) : null }]; } } catch (e) {}
+    const o = { code, kind, name: get(/👤 Nom : (.+)/), place: get(/📍 [^:]*: (.+)/), items, abroad: !!ab, abroad_info: ab ? `${ab.pays} · ${ab.proche || ''} ${ab.tel || ''}`.slice(0, 200) : null, ref_code: rc, visitor: vid() };
+    const L = myOrders(); L.unshift({ code, t: Date.now(), n: items.reduce((s, x) => s + (x.q || 1), 0) || 1 }); LS('bm_orders', JSON.stringify(L.slice(0, 20)));
+    db((sb) => sb.from('site_orders').insert(o).then(() => {}));
+  }
+  async function track(code, out) {
+    code = String(code || '').toUpperCase().replace(/\s/g, ''); if (!/^BM-[A-Z0-9]{5,8}$/.test(code)) { out.innerHTML = '<p class="gx-m" style="color:#b84a00">Numéro invalide. Exemple : BM-7KQ2XA</p>'; return; }
+    if (!SB) { out.innerHTML = '<p class="gx-m">Le suivi s’affiche sur notre site principal : <a href="' + SITE + '?suivi=' + code + '" target="_blank" rel="noopener">ouvrir le suivi</a>.</p>'; return; }
+    out.innerHTML = '<p class="gx-m">Recherche…</p>';
+    const { data } = await SB.rpc('site_order_track', { p_code: code });
+    if (!data) { out.innerHTML = '<p class="gx-m" style="color:#b84a00">Commande introuvable. Vérifiez le numéro reçu dans WhatsApp.</p>'; return; }
+    const k = data.status, i = STEPS.indexOf(k);
+    out.innerHTML = `<div class="gx-trk"><b>${h(data.code)}</b> · ${data.n} article${data.n > 1 ? 's' : ''} · commandé le ${new Date(data.created_at).toLocaleDateString('fr-FR')}${k === 'annulee' ? '<p class="gx-m" style="color:#b84a00">✖️ Commande annulée</p>' : `<ol>${STEPS.map((s, j) => `<li class="${j <= i ? 'ok' : ''}${j === i ? ' now' : ''}"><span>${STAT[s][0]}</span>${STAT[s][1]}</li>`).join('')}</ol>`}${data.note ? `<p class="gx-note">💬 ${h(data.note)}</p>` : ''}<small>Mis à jour le ${new Date(data.updated_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</small></div>`;
+  }
+  document.addEventListener('submit', (e) => { const f = e.target; if (!f.matches || !f.matches('.gx-trkf')) return; e.preventDefault(); track(f.code.value, f.querySelector('.gx-trko')); });
+  const trackForm = () => `<form class="gx-f gx-trkf"><div class="gx-tel"><input name="code" maxlength="12" placeholder="BM-XXXXXX" required style="text-transform:uppercase"><button class="gx-b" type="submit">Suivre</button></div>${myOrders().length ? `<div class="gx-my">Vos commandes : ${myOrders().slice(0, 5).map((o) => `<button type="button" data-trk="${h(o.code)}">${h(o.code)}</button>`).join('')}</div>` : ''}<div class="gx-trko"></div></form>`;
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-trk]'); if (!b) return; const f = b.closest('.gx-trkf'); f.code.value = b.dataset.trk; track(b.dataset.trk, f.querySelector('.gx-trko')); });
+
+  // ---------- Avis clients vérifiés ----------
+  const stars = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  async function paintReviews() {
+    const box = document.getElementById('gxRev'); if (!box || !SB) return;
+    const { data } = await SB.from('site_reviews').select('name,city,rating,body,created_at').eq('approved', true).order('created_at', { ascending: false }).limit(12);
+    const L = data || []; const list = box.querySelector('.gx-revl'); const head = box.querySelector('.gx-revh');
+    if (!L.length) { head.textContent = 'Soyez le premier à donner votre avis après votre achat.'; list.innerHTML = ''; return; }
+    const avg = L.reduce((s, r) => s + r.rating, 0) / L.length;
+    head.innerHTML = `<b class="gx-stars">${stars(Math.round(avg))}</b> ${avg.toFixed(1).replace('.', ',')}/5 · ${L.length} avis vérifié${L.length > 1 ? 's' : ''}`;
+    list.innerHTML = L.map((r) => `<figure class="gx-rv"><span class="gx-stars">${stars(r.rating)}</span><blockquote>${h(r.body)}</blockquote><figcaption>${h(r.name)}${r.city ? ' · ' + h(r.city) : ''}</figcaption></figure>`).join('');
+  }
+  document.addEventListener('submit', (e) => {
+    const f = e.target; if (!f.matches || !f.matches('.gx-revf')) return; e.preventDefault(); const m = f.querySelector('.gx-m');
+    const r = { name: f.nom.value.trim(), city: f.ville.value.trim() || null, rating: +(f.querySelector('input[name=note]:checked') || { value: 5 }).value, body: f.txt.value.trim(), order_code: f.cmd.value.trim().toUpperCase() || null };
+    if (!SB) { m.textContent = 'Envoyez votre avis depuis notre site principal, merci !'; return; }
+    SB.from('site_reviews').insert(r).then(({ error }) => { m.textContent = error ? 'Réessayez dans un instant.' : '✓ Merci ! Votre avis sera publié après vérification.'; if (!error) f.reset(); });
+  });
+  const revForm = () => `<form class="gx-f gx-revf" hidden><input name="nom" maxlength="60" placeholder="Votre prénom" required><input name="ville" maxlength="60" placeholder="Ville / pays"><div class="gx-rate">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" name="note" id="gxn${n}" value="${n}"${n === 5 ? ' checked' : ''}><label for="gxn${n}" title="${n}/5">★</label>`).join('')}</div><textarea name="txt" maxlength="600" rows="3" placeholder="Qualité de l’article, livraison, accueil…" required></textarea><input name="cmd" maxlength="12" placeholder="N° de commande (facultatif)"><button class="gx-b" type="submit">Envoyer mon avis</button><p class="gx-m"></p></form>`;
+
+  // ---------- Langues (traduction automatique pour la diaspora et l'international) ----------
+  const LANGS = [['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch'], ['it', 'Italiano'], ['nl', 'Nederlands'], ['ar', 'العربية'], ['zh-CN', '中文']];
+  const trUrl = (l) => 'https://duelbet2025-github-io.translate.goog/bonheur-market-boutique/?_x_tr_sl=fr&_x_tr_tl=' + l + '&_x_tr_hl=' + l + (refCode() ? '&p=' + refCode() : '');
+  const langBar = () => `<div class="gx-lang"><span>🌐 Read in your language :</span>${LANGS.map(([c, n]) => `<a href="${trUrl(c)}" target="_blank" rel="noopener" lang="${c}">${n}</a>`).join('')}</div>`;
+
+  // ---------- Partage d'un article (page article avec photo) ----------
+  const artUrl = (ref) => SITE + 'a/' + encodeURIComponent(ref) + '.html?p=' + myCode();
+  function lbShare() {
+    const lb = document.getElementById('lbB'); if (!lb) return;
+    new MutationObserver(() => { if (lb.querySelector('.gx-sh')) return; try { const it = lbList[lbI]; if (!it || it[6]) return; const c = catOf(it[0]); const a = document.createElement('a'); a.className = 'gx-sh'; a.target = '_blank'; a.rel = 'noopener'; a.href = 'https://wa.me/?text=' + encodeURIComponent(`😍 ${c.l} réf. ${it[1]} chez Bonheur Market\n👉 ${artUrl(it[1])}`); a.textContent = '↗ Partager cet article'; lb.appendChild(a); } catch (e) {} }).observe(lb, { childList: true });
+  }
+  function deepLink() {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const a = q.get('a'), sv = q.get('suivi');
+    if (a) setTimeout(() => { const i = MP.findIndex((x) => x[1] === a); if (i >= 0) { lbList = MP; if (q.get('cmd')) openOrd(i); else openLb(i); } }, 600);
+    if (sv) setTimeout(() => { const f = document.querySelector('#gxTrack .gx-trkf'); if (f) { document.getElementById('gxTrack').scrollIntoView({ block: 'center' }); f.code.value = sv; const go = () => track(sv, f.querySelector('.gx-trko')); if (SB) go(); else window.addEventListener('bm:sb', () => setTimeout(go, 50), { once: true }); } }, 700);
+  }
   // ---------- Club VIP (contacts) ----------
   const DIAL = [['+225', 'Côte d’Ivoire'], ['+33', 'France'], ['+32', 'Belgique'], ['+41', 'Suisse'], ['+39', 'Italie'], ['+34', 'Espagne'], ['+49', 'Allemagne'], ['+44', 'Royaume-Uni'], ['+1', 'États-Unis / Canada'], ['+226', 'Burkina Faso'], ['+223', 'Mali'], ['+221', 'Sénégal'], ['+224', 'Guinée'], ['+233', 'Ghana'], ['+228', 'Togo'], ['+229', 'Bénin'], ['+237', 'Cameroun'], ['+212', 'Maroc']];
   const lead = () => { try { return JSON.parse(LS('bm_lead') || 'null'); } catch (e) { return null; } };
@@ -2497,14 +2592,18 @@ paintCart();
     s.innerHTML = `
 <section class="gx-card gx-dia"><div class="gx-ic">🌍</div><div><h2>Vous vivez à l’étranger ?</h2><p>Faites plaisir à vos proches en Côte d’Ivoire depuis la France, la Belgique, les États-Unis ou n’importe quel pays : vous choisissez sur le site, vous payez à distance, nous livrons chez eux et vous envoyons la photo de la remise.</p><div class="gx-row"><a class="gx-b" href="#vetements">Choisir un cadeau</a><button type="button" class="gx-b2" data-gx="dia">Commander pour un proche</button></div></div></section>
 <section class="gx-card gx-par"><div class="gx-ic">🎁</div><div><h2>Parrainez et gagnez</h2><p>Partagez votre lien personnel. Chaque fois qu’une personne commande grâce à vous, vous gagnez un point. <b>${REWARD.n} achats validés = un bon d’achat de ${REWARD.f}</b>, sans limite.</p><div class="gx-link"><input readonly value="${h(shareUrl())}" aria-label="Votre lien de parrainage"><button type="button" class="gx-b2" data-gx="copy">Copier</button></div><div class="gx-row"><a class="gx-b" href="https://wa.me/?text=${encodeURIComponent(shareMsg())}" target="_blank" rel="noopener">Partager sur WhatsApp</a><a class="gx-b2" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl())}" target="_blank" rel="noopener">Facebook</a><button type="button" class="gx-b2" data-gx="amb">Recevoir mes récompenses</button></div><div class="gx-st" id="gxRefStats"></div><form class="gx-f gx-amb" hidden><input name="nom" maxlength="60" placeholder="Votre nom" required><input name="tel" maxlength="24" inputmode="tel" placeholder="Votre WhatsApp (avec indicatif si hors CI)" required><button class="gx-b" type="submit">Enregistrer mon code ${h(myCode())}</button><p class="gx-m"></p></form></div></section>
+<section class="gx-card gx-trk-c" id="gxTrack"><div class="gx-ic">📦</div><div><h2>Suivre ma commande</h2><p>Entrez le numéro reçu dans WhatsApp (BM-…) pour voir où en est votre commande.</p>${trackForm()}</div></section>
+<section class="gx-card gx-revc" id="gxRev"><div class="gx-ic">💬</div><div><h2>Avis de nos clients</h2><p class="gx-revh">Vous avez acheté chez nous ? Partagez votre expérience.</p><div class="gx-revl"></div><button type="button" class="gx-b2" data-gx="rev">Donner mon avis</button>${revForm()}</div></section>
 <section class="gx-card gx-vip"><div class="gx-ic">⭐</div><div><h2>Club VIP Bonheur Market</h2><p>Recevez en premier les nouveaux arrivages et les offres réservées aux membres, directement sur WhatsApp.</p>${lead() ? `<p class="gx-done">✓ Vous êtes membre du Club VIP.</p>` : vipForm('home')}</div></section>`;
-    home.appendChild(s); paintRef();
+    s.insertAdjacentHTML('afterbegin', langBar());
+    home.appendChild(s); paintRef(); paintReviews();
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-gx]'); if (!b) return; const k = b.dataset.gx;
     if (k === 'copy') { const i = b.parentNode.querySelector('input'); i.select(); try { navigator.clipboard.writeText(i.value).then(() => tst('Lien copié ✓')); } catch (er) { document.execCommand('copy'); tst('Lien copié ✓'); } }
     if (k === 'amb') { const f = b.closest('.gx-par').querySelector('.gx-amb'); f.hidden = !f.hidden; }
     if (k === 'dia') { openBot(); botDia(); }
+    if (k === 'rev') { const f = b.parentNode.querySelector('.gx-revf'); f.hidden = !f.hidden; }
   });
   document.addEventListener('submit', (e) => {
     const f = e.target; if (!f.matches || !f.matches('.gx-amb')) return; e.preventDefault();
@@ -2525,7 +2624,7 @@ paintCart();
   function openBot() { if (!botOn) { botOn = true; document.body.appendChild(bot); bot.querySelector('[data-bx]').onclick = closeBot; document.getElementById('gxBi').onsubmit = onText; } bot.classList.add('on'); if (!M().childElementCount) greet(); db((sb) => { if (!sessionStorage.getItem('bm_ba')) { sessionStorage.setItem('bm_ba', '1'); sb.from('site_events').insert({ kind: 'assist', visitor: vid(), ref_code: refCode() }).then(() => {}); } }); }
   function closeBot() { bot.classList.remove('on'); }
   fab.onclick = () => (bot.classList.contains('on') ? closeBot() : openBot());
-  const MAIN = [['👗 Femme', 'g:femme'], ['👔 Homme', 'g:homme'], ['🧒 Enfant', 'g:enfant'], ['👟 Chaussures', 'g:chaussures'], ['🚗 Voitures', 'p:voitures'], ['🥬 Vivriers', 'p:vivriers'], ['🌍 Commander depuis l’étranger', 'dia'], ['❓ Livraison & paiement', 'faq'], ['🎁 Parrainer et gagner', 'par']];
+  const MAIN = [['👗 Femme', 'g:femme'], ['👔 Homme', 'g:homme'], ['🧒 Enfant', 'g:enfant'], ['👟 Chaussures', 'g:chaussures'], ['🚗 Voitures', 'p:voitures'], ['🥬 Vivriers', 'p:vivriers'], ['🌍 Commander depuis l’étranger', 'dia'], ['❓ Livraison & paiement', 'faq'], ['🎁 Parrainer et gagner', 'par'], ['📦 Suivre ma commande', 'trk'], ['🌐 English & other languages', 'lang']];
   function greet() { const hr = new Date().getHours(); say(`${hr < 12 ? 'Bonjour' : hr < 18 ? 'Bon après-midi' : 'Bonsoir'} 👋 Je suis <b>Awa</b>. Je vous aide à trouver l’article qu’il vous faut et je prépare votre commande sur WhatsApp. Que cherchez-vous ?`); chips(MAIN); }
   const pick = (cat, n) => { const L = MP.filter((x) => x[0] === cat && !(typeof SOLD !== 'undefined' && SOLD.has(x[1]))); const db5 = L.filter((x) => x[5] === 'db'); const rest = L.filter((x) => x[5] !== 'db').sort(() => Math.random() - 0.5); return db5.concat(rest).slice(0, n); };
   function showCat(k) {
@@ -2546,6 +2645,8 @@ paintCart();
   function act(a) {
     if (a === 'menu') { say('Que cherchez-vous ?'); chips(MAIN); return; }
     if (a === 'dia') return botDia(); if (a === 'faq') return faq(); if (a === 'par') return par();
+    if (a === 'trk') { say('Entrez votre numéro de commande (reçu dans WhatsApp) :'); say(trackForm()); return; }
+    if (a === 'lang') { say('🌐 Choose your language / Elija su idioma :'); say(langBar()); chips([['← Menu', 'menu']]); return; }
     if (a === 'wa') { const x = document.createElement('a'); x.href = 'https://wa.me/' + (typeof WA !== 'undefined' ? WA : '2250749429923') + '?text=' + encodeURIComponent('Bonjour 👋\n🟢 BONHEUR MARKET\n\nJ’ai une question :'); x.target = '_blank'; x.rel = 'noopener'; document.body.appendChild(x); x.click(); x.remove(); return; }
     const [t, v] = a.split(':');
     if (t === 'g') return showGroup(v); if (t === 'k') return showCat(v); if (t === 'c') return goCat(v); if (t === 'p') return goPage(v);
@@ -2555,7 +2656,7 @@ paintCart();
     const o = e.target.closest('[data-bo]'); if (o) { const i = MP.findIndex((x) => x[1] === o.dataset.bo); if (i >= 0) { lbList = MP; closeBot(); openOrd(i); } return; }
     const v = e.target.closest('[data-bv]'); if (v) { const i = MP.findIndex((x) => x[1] === v.dataset.bv); if (i >= 0) { lbList = MP; closeBot(); openLb(i); } }
   });
-  const KW = [[/livr|frais|délai|delai|exp[ée]di/i, 'faq'], [/pai|payer|wave|orange|momo|mobile money|carte/i, 'faq'], [/étranger|etranger|france|europe|usa|canada|diaspora|proche|famille/i, 'dia'], [/parrain|gagner|ambassad|bon d.achat/i, 'par'], [/voiture|location|louer|v[ée]hicule|auto/i, 'p:voitures'], [/vivri|attiéké|attieke|banane|igname|manioc|riz|légume|legume|marché|marche/i, 'p:vivriers'], [/chaussure|basket|sneaker|claquette|sandale/i, 'g:chaussures'], [/enfant|b[ée]b[ée]|fille|garçon|garcon/i, 'g:enfant'], [/femme|dame|robe|jupe|combinaison/i, 'g:femme']];
+  const KW = [[/livr|frais|délai|delai|exp[ée]di/i, 'faq'], [/pai|payer|wave|orange|momo|mobile money|carte/i, 'faq'], [/étranger|etranger|france|europe|usa|canada|diaspora|proche|famille/i, 'dia'], [/parrain|gagner|ambassad|bon d.achat/i, 'par'], [/suivi|suivre|où est|ou est|ma commande|BM-/i, 'trk'], [/english|anglais|hello|hi\b|price|shipping|order/i, 'lang'], [/voiture|location|louer|v[ée]hicule|auto/i, 'p:voitures'], [/vivri|attiéké|attieke|banane|igname|manioc|riz|légume|legume|marché|marche/i, 'p:vivriers'], [/chaussure|basket|sneaker|claquette|sandale/i, 'g:chaussures'], [/enfant|b[ée]b[ée]|fille|garçon|garcon/i, 'g:enfant'], [/femme|dame|robe|jupe|combinaison/i, 'g:femme']];
   function onText(e) {
     e.preventDefault(); const i = e.target.querySelector('input'); const t = i.value.trim(); if (!t) return; i.value = ''; say(h(t), true);
     const lc = t.toLowerCase();
@@ -2572,18 +2673,25 @@ paintCart();
   G.admin = async function () {
     const box = document.getElementById('acGrow'); if (!box || !SB) return;
     box.innerHTML = '<h4>Moteur de ventes</h4><p class="ac-s">Chargement…</p>';
-    const [{ data: S }, { data: leads }, { data: carts }] = await Promise.all([SB.rpc('site_growth_stats'), SB.from('site_leads').select('*').order('created_at', { ascending: false }).limit(300), SB.from('site_carts').select('*').gte('created_at', new Date(Date.now() - 30 * 864e5).toISOString()).order('created_at', { ascending: false }).limit(200)]);
+    const [{ data: S }, { data: leads }, { data: carts }, { data: ords }, { data: revs }] = await Promise.all([SB.rpc('site_growth_stats'), SB.from('site_leads').select('*').order('created_at', { ascending: false }).limit(300), SB.from('site_carts').select('*').gte('created_at', new Date(Date.now() - 30 * 864e5).toISOString()).order('created_at', { ascending: false }).limit(200), SB.from('site_orders').select('*').order('created_at', { ascending: false }).limit(80), SB.from('site_reviews').select('*').eq('approved', false).order('created_at', { ascending: false }).limit(50)]);
     if (!S) { box.innerHTML = ''; return; }
     const seen = new Set(); const cs = (carts || []).filter((c) => { if (seen.has(c.phone)) return false; seen.add(c.phone); return true; });
     const waTo = (p, msg) => 'https://wa.me/' + String(p).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
     const top = (S.top || []).map((t) => { const it = MP.find((x) => x[1] === t.item); return `<div class="gx-ti">${it ? `<img src="${h(it[2])}" alt="">` : ''}<b>${h(t.item)}</b><span>${t.n} demande${t.n > 1 ? 's' : ''}</span></div>`; }).join('');
+    const O = ords || [], R = revs || [];
+    const ordHtml = `<h5>Commandes (${O.length}) <small>changez l’étape : le client la voit en suivant son numéro</small></h5>${O.length ? `<div class="gx-tbl">${O.map((o) => `<div class="gx-ord" data-oc="${h(o.code)}"><b>${h(o.code)}</b><span>${new Date(o.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} · ${h(o.name || 'Client')} · ${h(o.place || '')}${o.abroad ? ' · 🌍 ' + h(o.abroad_info || '') : ''}${o.ref_code ? ' · parrain ' + h(o.ref_code) : ''}<br>${(o.items || []).map((x) => `${h(x.c || '')} ${h(x.r || '')}${x.q > 1 ? ' ×' + x.q : ''}`).join(' · ')}</span><select data-os>${Object.keys(STAT).map((k) => `<option value="${k}"${k === o.status ? ' selected' : ''}>${STAT[k][0]} ${STAT[k][1]}</option>`).join('')}</select><input data-on maxlength="300" placeholder="Message au client (ex. livreur en route)" value="${h(o.note || '')}"><button type="button" class="gx-b" data-osave>Enregistrer</button></div>`).join('')}</div>` : '<p class="ac-s">Les commandes envoyées depuis le site apparaîtront ici avec leur numéro.</p>'}`;
+    const revHtml = `<h5>Avis à vérifier (${R.length})</h5>${R.length ? `<div class="gx-tbl">${R.map((r) => `<div><b>${h(r.name)} · ${stars(r.rating)}</b><span>${h(r.body)}${r.city ? ' — ' + h(r.city) : ''}${r.order_code ? ' · ' + h(r.order_code) : ''}</span><button type="button" class="gx-b" data-rok="${r.id}">Publier</button><button type="button" class="gx-b2" data-rdel="${r.id}">Supprimer</button></div>`).join('')}</div>` : '<p class="ac-s">Aucun avis en attente.</p>'}`;
     box.innerHTML = `<h4>Moteur de ventes <small>visible par vous seule</small></h4>
 <div class="st-k"><div><b>${S.orders7}</b><span>commandes WhatsApp</span><i>7 derniers jours</i></div><div><b>${S.price7}</b><span>demandes de prix</span><i>7 derniers jours</i></div><div><b>${S.abroad30}</b><span>commandes de l’étranger</span><i>30 derniers jours</i></div><div><b>${S.assist7}</b><span>conversations Awa</span><i>7 derniers jours</i></div><div><b>${S.leads}</b><span>membres Club VIP</span><i>contacts WhatsApp</i></div></div>
+${ordHtml}${revHtml}
 ${top ? `<h5>Articles les plus demandés (30 jours)</h5><div class="gx-tops">${top}</div>` : ''}
 <h5>Paniers abandonnés à relancer (${cs.length})</h5>${cs.length ? `<div class="gx-tbl">${cs.map((c) => `<div><b>${h(c.name || 'Client')}</b><span>${h(c.phone)} · ${c.n} article${c.n > 1 ? 's' : ''} · ${new Date(c.created_at).toLocaleDateString('fr-FR')}</span><a class="gx-b" target="_blank" rel="noopener" href="${waTo(c.phone, `Bonjour ${c.name || ''} 👋\nC’est Bonheur Market. Vous avez gardé ${c.n} article${c.n > 1 ? 's' : ''} dans votre panier :\n${(c.items || []).map((x) => `• ${x.c} réf. ${x.r}`).join('\n')}\n\nIls sont encore disponibles 😊 Voulez-vous que je vous les réserve et que je vous donne le prix avec la livraison ?`)}">Relancer</a></div>`).join('')}</div>` : '<p class="ac-s">Aucun pour le moment.</p>'}
 <h5>Ambassadeurs (parrainage)</h5>${(S.refs || []).length ? `<div class="gx-tbl">${S.refs.map((r) => `<div><b>${h(r.name)} · ${h(r.code)}</b><span>${h(r.phone)} · ${r.visits} visites · ${r.orders} commandes · <b>${r.validated}</b> achats validés · ${r.paid} bon(s) remis</span><button type="button" class="gx-b2" data-rv="${h(r.code)}" data-v="${r.validated}" data-p="${r.paid}">+1 achat validé</button>${r.validated - r.paid * REWARD.n >= REWARD.n ? `<button type="button" class="gx-b" data-rp="${h(r.code)}" data-v="${r.validated}" data-p="${r.paid}">Bon de ${REWARD.f} remis</button>` : ''}</div>`).join('')}</div>` : '<p class="ac-s">Aucun ambassadeur inscrit pour l’instant.</p>'}
 <h5>Club VIP (${(leads || []).length})</h5>${(leads || []).length ? `<button type="button" class="gx-b2" data-csv>Télécharger la liste (Excel / CSV)</button><div class="gx-tbl">${leads.slice(0, 40).map((l) => `<div><b>${h(l.name || '')}</b><span>${h(l.phone)} · ${h(l.country || '')} · ${h(l.interests || '')}</span><a class="gx-b2" target="_blank" rel="noopener" href="${waTo(l.phone, `Bonjour ${l.name || ''} 👋 Bienvenue au Club VIP Bonheur Market ! Enregistrez ce numéro pour recevoir nos nouveautés en premier.`)}">Écrire</a></div>`).join('')}</div>` : '<p class="ac-s">Les inscrits apparaîtront ici.</p>'}`;
     box.onclick = async (e) => {
+      const sv = e.target.closest('[data-osave]'); if (sv) { const row = sv.closest('[data-oc]'); sv.textContent = '…'; const { error } = await SB.from('site_orders').update({ status: row.querySelector('[data-os]').value, note: row.querySelector('[data-on]').value.trim() || null, updated_at: new Date().toISOString() }).eq('code', row.dataset.oc); sv.textContent = error ? 'Erreur' : '✓ Enregistré'; return; }
+      const ok = e.target.closest('[data-rok]'); if (ok) { await SB.from('site_reviews').update({ approved: true }).eq('id', ok.dataset.rok); G.admin(); paintReviews(); return; }
+      const dl = e.target.closest('[data-rdel]'); if (dl) { if (dl.dataset.ok !== '1') { dl.dataset.ok = '1'; dl.textContent = 'Confirmer'; return; } await SB.from('site_reviews').delete().eq('id', dl.dataset.rdel); G.admin(); return; }
       const v = e.target.closest('[data-rv]'), p = e.target.closest('[data-rp]');
       if (v) { await SB.from('site_rewards').upsert({ code: v.dataset.rv, validated: +v.dataset.v + 1, paid: +v.dataset.p, updated_at: new Date().toISOString() }); G.admin(); }
       if (p) { await SB.from('site_rewards').upsert({ code: p.dataset.rp, validated: +p.dataset.v, paid: +p.dataset.p + 1, updated_at: new Date().toISOString() }); G.admin(); }
@@ -2594,7 +2702,7 @@ ${top ? `<h5>Articles les plus demandés (30 jours)</h5><div class="gx-tops">${t
   // ---------- Démarrage ----------
   function boot() {
     document.body.appendChild(fab); homeSections();
-    addAb(document.getElementById('cF')); addAb(document.getElementById('ordF'));
+    addAb(document.getElementById('cF')); addAb(document.getElementById('ordF')); lbShare(); deepLink();
     setTimeout(() => { if (!LS('bm_bot_hint') && !botOn) { LS('bm_bot_hint', '1'); fab.classList.add('pulse'); } }, 6000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

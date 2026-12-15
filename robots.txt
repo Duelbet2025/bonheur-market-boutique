@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://duelbet2025.github.io/bonheur-market-boutique/sitemap.xml
