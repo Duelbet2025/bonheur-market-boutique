@@ -1043,6 +1043,46 @@ body{background:#FFF8F1!important}
 @media (min-width:900px){.gx-home{grid-template-columns:repeat(3,1fr)}.gx-home .gx-trk-c,.gx-home .gx-revc{grid-column:span 1}}
 .gx-sh{flex:1 0 100%}
 
+
+/* ===== Prix affichés + paiement en ligne (Paystack) ===== */
+.bm-pr{display:flex;align-items:baseline;justify-content:center;gap:4px;font:900 15px/1.1 system-ui,sans-serif;color:#161412;background:linear-gradient(90deg,#fff7e6,#f3e3c2);border:1px solid #e2c991;border-radius:10px;padding:6px 8px}
+.bm-pr small{font-size:10.5px;font-weight:800;color:#8C6D3F}
+.lb-btns .bm-pr{font-size:17px}
+.bm-adpr{display:flex;gap:6px}.bm-adpr input{flex:1;min-width:0;border:1px solid #d9c49a;border-radius:10px;padding:7px 9px;font:700 13px system-ui}
+.bm-adpr button{border:0;border-radius:10px;background:#161412;color:#fff;font:800 12px system-ui;padding:7px 10px;cursor:pointer}
+.bm-pay{margin:10px 0 4px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#161412,#2b2219);color:#fff;display:grid;gap:8px}
+.bm-pay p{margin:0;font-size:14px}.bm-pay b{color:#E9C98A;font-size:17px}
+.bm-pay small{color:#d9c8a8;font-size:11.5px}
+.bm-payb{background:linear-gradient(90deg,#E9C98A,#B8935A)!important;color:#161412!important;font-weight:900!important;font-size:15px!important;padding:11px!important;border-radius:12px!important}
+.bm-paid{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#d8f2e2;color:#14663a;font-weight:800}
+.bm-pm{position:fixed;inset:0;z-index:95;background:rgba(10,10,15,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+.bm-pm[hidden]{display:none}
+.bm-pm form{background:#fff;border-radius:18px;max-width:380px;width:100%;padding:20px;display:grid;gap:10px;position:relative;color:#1a1a1a}
+.bm-pm h3{margin:0;font-size:18px}.bm-pm p{margin:0;font-size:13.5px;color:#4b4b4b}
+.bm-pm .amt{font:900 26px system-ui;color:#161412}
+.bm-pm input{border:1px solid #d9c49a;border-radius:12px;padding:11px;font:600 15px system-ui}
+.bm-pm .ok{background:linear-gradient(90deg,#E9C98A,#B8935A);color:#161412;border:0;border-radius:12px;padding:13px;font:900 16px system-ui;cursor:pointer}
+.bm-pm .ok[disabled]{opacity:.6;cursor:wait}
+.bm-pm .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:#555}
+.bm-pm .logos{display:flex;flex-wrap:wrap;gap:6px}.bm-pm .logos span{font:800 11px system-ui;border:1px solid #e7dcc6;border-radius:999px;padding:3px 8px;color:#5b4a2c}
+.bm-pm .res{font-weight:700;font-size:14px}
+.gx-ord .bm-oa{width:120px}
+.gx-ord .bm-ps{font-size:12px;font-weight:800}
+
+.bm-xs{background:#fff;border-radius:14px;padding:10px;margin-top:8px}
+.bm-xs b{display:block;font-size:14px;margin-bottom:8px}
+.bm-xs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bm-xs button{border:1px solid #ecdcbd;background:#fffaf1;border-radius:10px;padding:4px;cursor:pointer;display:grid;gap:4px;font:800 11.5px system-ui;color:#161412}
+.bm-xs img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#f4efe6}
+.mp .bm-hot{position:absolute;left:8px;bottom:8px;background:#E8650A;color:#fff;font:900 11px system-ui;padding:3px 8px;border-radius:999px}
+.gx-plus{padding-top:8px}
+
+.bm-momo{display:grid;gap:6px;border-top:1px solid rgba(233,201,138,.3);padding-top:8px}
+.bm-momo p{margin:0;font-weight:800}
+.bm-momo ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.bm-momo li{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 9px;font-size:14px}
+.bm-momo li span{font:800 14px ui-monospace,monospace;color:#E9C98A;white-space:nowrap}
+.bm-momob{background:#25D366!important;color:#fff!important;text-align:center;border-radius:10px;padding:9px;font-weight:900}
 </style>
 <style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
 :root{--k:#0C0B0A;--k2:#17140F;--k3:#221D15;--gd:#E3B24F;--gd2:#F7D88A;--gd3:#A87A22;--ggr:linear-gradient(180deg,#F9DE92,#E3B24F 55%,#C8932E);--paper:#fff;--bg:#F6F3EE;
@@ -1455,6 +1495,7 @@ body:not([data-page="accueil"]) .bkf{display:inline-flex}
     <img id="lbImg" alt="">
     <button type="button" class="lb-nv lb-n" id="lbN" aria-label="Photo suivante">›</button>
     <div class="lb-bar"><div class="lb-info"><b id="lbT"></b><span id="lbR"></span></div><div class="lb-btns" id="lbB"></div></div>
+    <div class="bm-xs" id="lbXs" hidden></div>
   </div>
 </div>
 <div class="ord" id="ord" role="dialog" aria-modal="true" aria-labelledby="ordT">
@@ -1800,6 +1841,71 @@ const SHOPS_EXTRA = [
 const SHOP_ITEMS = [
 ];
 let SOLD = new Set(); let ADMIN = false;
+// ===== Paiement en ligne automatique (Paystack : Wave, Orange Money, MTN, cartes Visa/Mastercard du monde entier) =====
+// Collez ici la clé PUBLIQUE Paystack (pk_live_… ou pk_test_… pour essayer). JAMAIS la clé secrète (sk_…).
+// Clé vide = le bouton « Payer maintenant » reste caché et le site marche comme avant.
+const PAYSTACK_PK = '';
+// Paiement direct Mobile Money (numéros de Bonheur Market). Le client envoie, puis sa capture sur WhatsApp ;
+// l'administratrice vérifie et marque la commande « payée » dans son espace.
+// Orange Money : à ajouter ici quand le numéro est confirmé, sous la forme ['Orange Money', '+225 …'].
+const MOMO = [['Wave', '+225 07 49 42 99 23'], ['MTN MoMo', '+225 05 96 79 67 26'], ['Moov Money', '+225 01 61 47 90 62']];
+let PRICES = {}; let SBX = null;
+const fmtF = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' F CFA';
+// Le franc CFA est fixé à l'euro : 1 € = 655,957 F CFA (parité fixe). Affiché pour les clients de l'étranger.
+const fmtE = (n) => (Number(n) / 655.957).toFixed(2).replace('.', ',') + ' €';
+const priceTag = (ref) => PRICES[ref] ? `<span class="bm-pr">${fmtF(PRICES[ref])}<small>≈ ${fmtE(PRICES[ref])}</small></span>` : '';
+window.addEventListener('bm:sb', (e) => {
+  SBX = e.detail;
+  SBX.from('site_prices').select('ref,price').limit(5000).then(({ data, error }) => {
+    if (error || !data || !data.length) return; // table pas encore créée : rien ne change
+    PRICES = {}; data.forEach((r) => { PRICES[r.ref] = r.price; });
+    try { renderMode(); } catch (er) {}
+  });
+});
+
+// ===== Ventes croisées : « Complétez votre look » (articles d'autres rayons du même univers) =====
+const XS_ADD = { homme: ['baskets', 'claquettes', 'casq'], femme: [], enfant: [], chaussures: [] };
+function drawXs(it) {
+  const box = $('lbXs'); if (!box) return;
+  try {
+    const c = catOf(it[0]); const g = c.g || 'homme';
+    const ok = (k) => k !== it[0] && (catOf(k).g === g || (XS_ADD[g] || []).includes(k));
+    const pool = MP.filter((x) => ok(x[0]) && !SOLD.has(x[1]));
+    if (pool.length < 2) { box.hidden = true; return; }
+    let seed = 0; for (const ch of it[1]) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const pick = [], used = new Set();
+    // un article par rayon, d'abord ceux qui ont un prix, ordre stable pour un même article
+    const byCat = {}; pool.forEach((x) => { (byCat[x[0]] = byCat[x[0]] || []).push(x); });
+    const cats = Object.keys(byCat).sort((a, b) => ((seed ^ a.length * 7919) % 97) - ((seed ^ b.length * 7919) % 97) || a.localeCompare(b));
+    for (const k of cats) { const L = byCat[k].slice().sort((a, b) => (PRICES[b[1]] ? 1 : 0) - (PRICES[a[1]] ? 1 : 0)); const x = L[seed % L.length]; if (x && !used.has(x[1])) { pick.push(x); used.add(x[1]); } if (pick.length === 4) break; }
+    box.innerHTML = '<b>Complétez votre look</b><div>' + pick.map((x) => `<button type="button" data-xs="${esc(x[1])}"><img src="${esc(x[2])}" alt="${esc(catOf(x[0]).l)} réf. ${esc(x[1])}" loading="lazy"><span>${PRICES[x[1]] ? fmtF(PRICES[x[1]]) : esc(catOf(x[0]).l)}</span></button>`).join('') + '</div>';
+    box.hidden = false;
+  } catch (e) { box.hidden = true; }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-xs]'); if (!b) return;
+  const i = MP.findIndex((x) => x[1] === b.dataset.xs); if (i < 0) return;
+  lbList = MP; openLb(i);
+  try { if (SBX) SBX.from('site_events').insert({ kind: 'xsell', item: b.dataset.xs, visitor: (localStorage.getItem('bm_vid') || '').slice(0, 40) }).then(() => {}); } catch (er) {}
+});
+// ===== Articles vraiment demandés (comptés sur 30 jours, jamais inventés) =====
+let DEMANDE = new Set();
+window.addEventListener('bm:sb', (e) => {
+  e.detail.rpc('site_hot_items').then(({ data, error }) => {
+    if (error || !Array.isArray(data) || !data.length) return;
+    DEMANDE = new Set(data.map((r) => r.item).filter((r) => MP.some((x) => x[1] === r)));
+    if (DEMANDE.size) try { renderMode(); } catch (er) {}
+  });
+});
+async function savePrice(ref, val) {
+  if (!SBX || !ADMIN) return 'Connectez-vous en administratrice';
+  const v = parseInt(String(val).replace(/\D/g, ''), 10);
+  const r = v ? await SBX.from('site_prices').upsert({ ref, price: v, updated_at: new Date().toISOString() }) : await SBX.from('site_prices').delete().eq('ref', ref);
+  if (r.error) return 'Erreur : ' + r.error.message;
+  if (v) PRICES[ref] = v; else delete PRICES[ref];
+  try { renderMode(); } catch (er) {}
+  return v ? 'Prix enregistré ✓' : 'Prix retiré ✓';
+}
 const SHOPS = [{ id: 'bonheur', name: 'Bonheur Market', kick: 'Boutique officielle', sub: 'Collection Mode Abidjan', logo: 'B', verified: true, place: 'Abidjan · livraison 24–48 h' }]
   .concat(SHOPS_EXTRA.map((x) => ({ id: x.id, name: x.name, kick: 'BOUTIQUE PARTENAIRE', sub: x.desc || '', logo: (x.logo || x.name || '?').slice(0, 1).toUpperCase(), verified: false, place: [x.ville, x.pays].filter(Boolean).join(' · ') })));
 let curShop = 'bonheur';
@@ -1846,8 +1952,8 @@ function renderMode() {
     const list = items.filter((x) => x[0] === c.k);
     return `<div class="mcat" id="mc-${c.k}"><h3>${esc(c.l)}<i>${list.length}</i></h3><div class="mgrid4">` + list.map((x) => {
       const n = items.indexOf(x);
-      return `<article class="mp${SOLD.has(x[1]) ? ' sold' : ''}"><button type="button" class="ph" data-n="${n}" aria-label="Agrandir ${esc(c.l)} ${esc(x[1])}"><img src="${esc(x[2])}" alt="${esc(c.l)} réf. ${esc(x[1])}" loading="lazy" decoding="async"${x[3] ? ` width="${x[3]}" height="${x[4]}"` : ''}><span class="rf">${esc(x[1])}</span><span class="zm">🔍</span></button>
-        <div class="bt">${SOLD.has(x[1]) ? '<span class="vendu">Article vendu</span>' : `${selBtn(x, n)}<a class="bp" href="${waLink(priceMsg(x))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" data-n="${n}">Acheter</button>`}${ADMIN && (!x[6] || x[6] === 'bonheur') ? `<button type="button" class="adm-sold" data-ref="${esc(x[1])}">${SOLD.has(x[1]) ? '↺ Remettre en vente' : '✕ Article vendu'}</button>` : ''}</div></article>`;
+      return `<article class="mp${SOLD.has(x[1]) ? ' sold' : ''}"><button type="button" class="ph" data-n="${n}" aria-label="Agrandir ${esc(c.l)} ${esc(x[1])}"><img src="${esc(x[2])}" alt="${esc(c.l)} réf. ${esc(x[1])}" loading="lazy" decoding="async"${x[3] ? ` width="${x[3]}" height="${x[4]}"` : ''}><span class="rf">${esc(x[1])}</span>${DEMANDE.has(x[1]) && !SOLD.has(x[1]) ? '<span class="bm-hot">🔥 Très demandé</span>' : ''}<span class="zm">🔍</span></button>
+        <div class="bt">${SOLD.has(x[1]) ? '<span class="vendu">Article vendu</span>' : `${priceTag(x[1])}${selBtn(x, n)}<a class="bp" href="${waLink(priceMsg(x))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" data-n="${n}">Acheter</button>`}${ADMIN && (!x[6] || x[6] === 'bonheur') ? `<button type="button" class="adm-sold" data-ref="${esc(x[1])}">${SOLD.has(x[1]) ? '↺ Remettre en vente' : '✕ Article vendu'}</button>` : ''}</div></article>`;
     }).join('') + '</div></div>';
   }).join('');
   lbList = items;
@@ -1859,15 +1965,18 @@ function openLb(n) {
   lbI = (n + lbList.length) % lbList.length; const it = lbList[lbI], c = catOf(it[0]);
   $('lbImg').src = it[2]; $('lbImg').alt = c.l + ' réf. ' + it[1];
   $('lbT').textContent = c.l; $('lbR').textContent = 'Réf. ' + it[1];
-  $('lbB').innerHTML = SOLD.has(it[1]) ? '<span class="vendu">Article vendu</span>' : selBtn(it, lbI) + `<a class="bp" href="${waLink(priceMsg(it))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" id="lbBuy">Acheter</button>`;
+  $('lbB').innerHTML = (SOLD.has(it[1]) ? '<span class="vendu">Article vendu</span>' : priceTag(it[1]) + selBtn(it, lbI) + `<a class="bp" href="${waLink(priceMsg(it))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" id="lbBuy">Acheter</button>`) + (ADMIN && SBX ? `<form class="bm-adpr" id="lbPr"><input name="p" inputmode="numeric" placeholder="Prix en F CFA (vide = sur demande)" value="${PRICES[it[1]] || ''}"><button>Prix ✓</button></form>` : '');
+  if ($('lbPr')) $('lbPr').addEventListener('submit', async (e) => { e.preventDefault(); const b = e.target.querySelector('button'); b.textContent = '…'; const m = await savePrice(it[1], e.target.p.value); b.textContent = 'Prix ✓'; toast(m); });
   if ($('lbBuy')) $('lbBuy').addEventListener('click', () => { closeLb(); openOrd(lbI); });
+  drawXs(it);
   $('lbx').classList.add('on');
 }
 function closeLb() { $('lbx').classList.remove('on'); }
 let ordIt = null;
 function openOrd(n) {
   ordIt = lbList[n]; const c = catOf(ordIt[0]);
-  $('ordImg').src = ordIt[2]; $('ordD').textContent = c.l + ' · réf. ' + ordIt[1];
+  $('ordImg').src = ordIt[2]; $('ordD').textContent = c.l + ' · réf. ' + ordIt[1] + (PRICES[ordIt[1]] ? ' · ' + fmtF(PRICES[ordIt[1]]) : '');
+  $('ordF').prix.value = PRICES[ordIt[1]] ? fmtF(PRICES[ordIt[1]]) : '';
   $('ord').classList.add('on');
   setTimeout(() => { try { $('ordF').taille.focus(); } catch (e) {} }, 60);
 }
@@ -2278,7 +2387,7 @@ paintCart();
 (function () {
   const main = document.querySelector('main');
   const PAGES = {
-    accueil: { s: ['accueil', 'mode', 'vivriers', 'voitures', 'livraisons', 'faq'], t: '', g: 'all' },
+    accueil: { s: ['accueil', 'mode', 'vivriers', 'voitures', 'plus', 'livraisons', 'faq'], t: '', g: 'all' },
     vetements: { s: ['mode'], t: 'Vêtements', g: 'all' },
     hommes: { s: ['mode'], t: 'Vêtements hommes', c: 'Vêtements', g: 'homme' },
     femmes: { s: ['mode'], t: 'Vêtements femmes', c: 'Vêtements', g: 'femme' },
@@ -2457,6 +2566,16 @@ paintCart();
 
   // ---------- Chaque message WhatsApp : code parrain, diaspora, statistiques ----------
   const kindOf = (t) => /COMMANDE PANIER/.test(t) ? 'cart_order' : /prix de ces articles/i.test(t) ? 'cart_price' : /CRÉER MA BOUTIQUE/.test(t) ? 'shop' : /ACHETER|COMMANDE|RÉSERV|LOUER|LOCATION|commander/i.test(t) ? 'order' : /prix/i.test(t) ? 'price' : 'wa';
+  const qtyOf = (t) => { const m = String(t).match(/Quantité : (\d{1,3})/); return m ? Math.min(Math.max(+m[1], 1), 99) : 1; };
+  const orderTotal = (kind, t) => {
+    try {
+      let L = [];
+      if (kind === 'cart_order' && typeof CART !== 'undefined') L = CART.map((x) => [x.r, Math.min(Math.max(+x.q || 1, 1), 99)]);
+      else { const m = t.match(/(?:réf\.|Référence :)\s*([A-Za-z0-9-]{2,20})/i); if (m) L = [[m[1], qtyOf(t)]]; }
+      if (!L.length || L.some(([r]) => !PRICES[r])) return 0;
+      return L.reduce((s, [r, q]) => s + PRICES[r] * q, 0);
+    } catch (e) { return 0; }
+  };
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]'); if (!a) return;
     let u; try { u = new URL(a.href); } catch (er) { return; }
@@ -2466,7 +2585,7 @@ paintCart();
     const ab = (kind === 'order' || kind === 'cart_order' || kind === 'cart_price') ? G.abroad : null;
     if (ab) extra.push('🌍 COMMANDE DEPUIS L’ÉTRANGER', `🗺️ Je suis en : ${ab.pays}`, ab.proche || ab.tel ? `🎁 À livrer à : ${ab.proche || '—'}${ab.tel ? ' · ' + ab.tel : ''}` : null);
     const rc = refCode(); if (rc && kind !== 'wa') extra.push(`🎟️ Code parrain : ${rc}`);
-    let oc = null; if (kind === 'order' || kind === 'cart_order') { oc = newOrderCode(); extra.push(`🔖 N° de commande : ${oc}`, `📦 Suivi : ${SITE}?suivi=${oc}`); }
+    let oc = null; if (kind === 'order' || kind === 'cart_order') { oc = newOrderCode(); extra.push(`🔖 N° de commande : ${oc}`, `📦 Suivi : ${SITE}?suivi=${oc}`); const tot = orderTotal(kind, t); if (tot) extra.push(PAYSTACK_PK ? `💳 Payer en ligne maintenant (${fmtF(tot)}, livraison réglée à la réception) : ${SITE}?payer=${oc}` : `💳 Total des articles : ${fmtF(tot)} (livraison réglée à la réception). Paiement par Mobile Money : ${SITE}?payer=${oc}`); }
     if (a.dataset.gx) extra.push(a.dataset.gx);
     const ex = extra.filter(Boolean); if (ex.length) t = t + '\n\n' + ex.join('\n');
     a.href = 'https://wa.me/' + u.pathname.replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
@@ -2486,7 +2605,7 @@ paintCart();
   function saveOrder(code, kind, t, item, cat, ab, rc) {
     const get = (re) => { const m = t.match(re); return m ? m[1].trim().slice(0, 80) : null; };
     let items = [];
-    try { if (kind === 'cart_order' && typeof CART !== 'undefined') items = CART.slice(0, 60).map((x) => ({ r: x.r, c: x.c, q: x.q, i: absUrl(x.i) })); else if (item) { const it = MP.find((x) => x[1] === item); items = [{ r: item, c: cat ? catOf(cat).l : '', q: 1, i: it ? absUrl(it[2]) : null }]; } } catch (e) {}
+    try { if (kind === 'cart_order' && typeof CART !== 'undefined') items = CART.slice(0, 60).map((x) => ({ r: x.r, c: x.c, q: x.q, i: absUrl(x.i) })); else if (item) { const it = MP.find((x) => x[1] === item); items = [{ r: item, c: cat ? catOf(cat).l : '', q: qtyOf(t), i: it ? absUrl(it[2]) : null }]; } } catch (e) {}
     const o = { code, kind, name: get(/👤 Nom : (.+)/), place: get(/📍 [^:]*: (.+)/), items, abroad: !!ab, abroad_info: ab ? `${ab.pays} · ${ab.proche || ''} ${ab.tel || ''}`.slice(0, 200) : null, ref_code: rc, visitor: vid() };
     const L = myOrders(); L.unshift({ code, t: Date.now(), n: items.reduce((s, x) => s + (x.q || 1), 0) || 1 }); LS('bm_orders', JSON.stringify(L.slice(0, 20)));
     db((sb) => sb.from('site_orders').insert(o).then(() => {}));
@@ -2498,8 +2617,69 @@ paintCart();
     const { data } = await SB.rpc('site_order_track', { p_code: code });
     if (!data) { out.innerHTML = '<p class="gx-m" style="color:#b84a00">Commande introuvable. Vérifiez le numéro reçu dans WhatsApp.</p>'; return; }
     const k = data.status, i = STEPS.indexOf(k);
-    out.innerHTML = `<div class="gx-trk"><b>${h(data.code)}</b> · ${data.n} article${data.n > 1 ? 's' : ''} · commandé le ${new Date(data.created_at).toLocaleDateString('fr-FR')}${k === 'annulee' ? '<p class="gx-m" style="color:#b84a00">✖️ Commande annulée</p>' : `<ol>${STEPS.map((s, j) => `<li class="${j <= i ? 'ok' : ''}${j === i ? ' now' : ''}"><span>${STAT[s][0]}</span>${STAT[s][1]}</li>`).join('')}</ol>`}${data.note ? `<p class="gx-note">💬 ${h(data.note)}</p>` : ''}<small>Mis à jour le ${new Date(data.updated_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</small></div>`;
+    out.innerHTML = `<div class="gx-trk"><b>${h(data.code)}</b> · ${data.n} article${data.n > 1 ? 's' : ''} · commandé le ${new Date(data.created_at).toLocaleDateString('fr-FR')}${k === 'annulee' ? '<p class="gx-m" style="color:#b84a00">✖️ Commande annulée</p>' : `<ol>${STEPS.map((s, j) => `<li class="${j <= i ? 'ok' : ''}${j === i ? ' now' : ''}"><span>${STAT[s][0]}</span>${STAT[s][1]}</li>`).join('')}</ol>`}${data.note ? `<p class="gx-note">💬 ${h(data.note)}</p>` : ''}${payBlock(data)}<small>Mis à jour le ${new Date(data.updated_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</small></div>`;
   }
+
+  // ---------- Paiement en ligne automatique (Paystack) ----------
+  function payBlock(d) {
+    if (!d || !d.amount || d.status === 'annulee') return '';
+    if (d.pay_status === 'payee') return `<p class="bm-paid">✅ Paiement reçu : ${fmtF(d.amount)}</p>`;
+    const done = `J'ai payé ${fmtF(d.amount)} pour ${d.code}. Voici ma capture de paiement.`;
+    const momo = MOMO.length ? `<div class="bm-momo"><p>${PAYSTACK_PK ? 'Ou payez' : 'Payez'} directement par Mobile Money :</p><ul>${MOMO.map(([n, t]) => `<li><b>${h(n)}</b><span>${h(t)}</span></li>`).join('')}</ul><small>Envoyez ${fmtF(d.amount)} en indiquant la référence <b>${h(d.code)}</b>, puis envoyez la capture sur WhatsApp. Votre commande passe « payée » dès vérification.</small><a class="gx-b2 bm-momob" href="https://wa.me/${WA}?text=${encodeURIComponent(done)}" target="_blank" rel="noopener">J'ai payé : envoyer ma capture</a></div>` : '';
+    return `<div class="bm-pay"><p>Montant à payer : <b>${fmtF(d.amount)}</b> <small>(≈ ${fmtE(d.amount)})</small></p>${PAYSTACK_PK ? `<button type="button" class="gx-b bm-payb" data-pay="${h(d.code)}" data-amt="${d.amount}">🔒 Payer maintenant</button><small>Wave · Orange Money · MTN · carte Visa / Mastercard (monde entier). Paiement sécurisé, confirmé automatiquement.</small>` : ''}${momo || (PAYSTACK_PK ? '' : '<small>Paiement à la livraison.</small>')}</div>`;
+  }
+  let psLoad = null;
+  const loadPaystack = () => psLoad || (psLoad = new Promise((ok, ko) => { if (window.PaystackPop) return ok(); const sc = document.createElement('script'); sc.src = 'https://js.paystack.co/v2/inline.js'; sc.onload = () => ok(); sc.onerror = () => { psLoad = null; ko(new Error('Paystack indisponible')); }; document.head.appendChild(sc); }));
+  function payModal() {
+    let m = document.getElementById('bmPay'); if (m) return m;
+    m = document.createElement('div'); m.className = 'bm-pm'; m.id = 'bmPay'; m.hidden = true;
+    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'bmPayT');
+    m.innerHTML = `<form><button type="button" class="x" aria-label="Fermer">×</button><h3 id="bmPayT">Payer ma commande</h3><p class="cd"></p><div class="amt"></div>
+<div class="logos"><span>Wave</span><span>Orange Money</span><span>MTN MoMo</span><span>Visa</span><span>Mastercard</span></div>
+<label>Votre e-mail (pour recevoir le reçu)<input name="em" type="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+<button class="ok" type="submit">🔒 Continuer vers le paiement</button><p class="res" aria-live="polite"></p>
+<p style="font-size:11.5px;color:#777">Paiement traité par Paystack (groupe Stripe). Bonheur Market ne voit jamais votre code secret ni votre numéro de carte.</p></form>`;
+    document.body.appendChild(m);
+    m.querySelector('.x').addEventListener('click', () => { m.hidden = true; });
+    m.addEventListener('click', (e) => { if (e.target === m) m.hidden = true; });
+    m.querySelector('form').addEventListener('submit', async (e) => {
+      e.preventDefault(); const f = e.target, btn = f.querySelector('.ok'), res = f.querySelector('.res');
+      const code = m.dataset.code, amt = +m.dataset.amt, em = f.em.value.trim();
+      btn.disabled = true; res.textContent = 'Ouverture du paiement sécurisé…'; LS('bm_email', em);
+      try { await loadPaystack(); } catch (er) { btn.disabled = false; res.textContent = 'Le paiement en ligne ne répond pas. Réessayez dans un instant ou payez à la livraison.'; return; }
+      const pop = new window.PaystackPop();
+      pop.newTransaction({
+        key: PAYSTACK_PK, email: em, amount: amt * 100, currency: 'XOF',
+        reference: code + '-' + Date.now().toString(36).toUpperCase(),
+        metadata: { order_code: code, custom_fields: [{ display_name: 'Commande', variable_name: 'order_code', value: code }] },
+        onSuccess: () => { res.textContent = 'Paiement envoyé ✓ Confirmation en cours…'; waitPaid(code, res, btn); },
+        onCancel: () => { btn.disabled = false; res.textContent = 'Paiement annulé. Vous pouvez réessayer.'; },
+        onError: (er) => { btn.disabled = false; res.textContent = 'Erreur : ' + ((er && er.message) || 'paiement impossible'); },
+      });
+      db((sb) => sb.from('site_events').insert({ kind: 'pay_open', item: code, visitor: vid() }).then(() => {}));
+    });
+    return m;
+  }
+  async function waitPaid(code, res, btn) {
+    for (let i = 0; i < 40; i++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      const { data } = SB ? await SB.rpc('site_order_track', { p_code: code }) : { data: null };
+      if (data && data.pay_status === 'payee') {
+        res.innerHTML = '🎉 Paiement confirmé ! Merci. Nous préparons votre commande.'; btn.hidden = true;
+        document.querySelectorAll('.gx-trkf').forEach((f) => { if (f.code.value.toUpperCase() === code) track(code, f.querySelector('.gx-trko')); });
+        return;
+      }
+    }
+    res.textContent = 'Paiement reçu par Paystack. La confirmation peut prendre quelques minutes : suivez votre commande avec son numéro.';
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-pay]'); if (!b || !PAYSTACK_PK) return;
+    const m = payModal(); m.dataset.code = b.dataset.pay; m.dataset.amt = b.dataset.amt;
+    m.querySelector('.cd').textContent = 'Commande ' + b.dataset.pay; m.querySelector('.amt').textContent = fmtF(b.dataset.amt);
+    m.querySelector('.res').textContent = ''; const ok = m.querySelector('.ok'); ok.disabled = false; ok.hidden = false;
+    const em = LS('bm_email'); if (em) m.querySelector('[name=em]').value = em;
+    m.hidden = false; setTimeout(() => m.querySelector('[name=em]').focus(), 50);
+  });
   document.addEventListener('submit', (e) => { const f = e.target; if (!f.matches || !f.matches('.gx-trkf')) return; e.preventDefault(); track(f.code.value, f.querySelector('.gx-trko')); });
   const trackForm = () => `<form class="gx-f gx-trkf"><div class="gx-tel"><input name="code" maxlength="12" placeholder="BM-XXXXXX" required style="text-transform:uppercase"><button class="gx-b" type="submit">Suivre</button></div>${myOrders().length ? `<div class="gx-my">Vos commandes : ${myOrders().slice(0, 5).map((o) => `<button type="button" data-trk="${h(o.code)}">${h(o.code)}</button>`).join('')}</div>` : ''}<div class="gx-trko"></div></form>`;
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-trk]'); if (!b) return; const f = b.closest('.gx-trkf'); f.code.value = b.dataset.trk; track(b.dataset.trk, f.querySelector('.gx-trko')); });
@@ -2536,7 +2716,7 @@ paintCart();
   }
   function deepLink() {
     let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-    const a = q.get('a'), sv = q.get('suivi');
+    const a = q.get('a'), sv = q.get('suivi') || q.get('payer');
     if (a) setTimeout(() => { const i = MP.findIndex((x) => x[1] === a); if (i >= 0) { lbList = MP; if (q.get('cmd')) openOrd(i); else openLb(i); } }, 600);
     if (sv) setTimeout(() => { const f = document.querySelector('#gxTrack .gx-trkf'); if (f) { document.getElementById('gxTrack').scrollIntoView({ block: 'center' }); f.code.value = sv; const go = () => track(sv, f.querySelector('.gx-trko')); if (SB) go(); else window.addEventListener('bm:sb', () => setTimeout(go, 50), { once: true }); } }, 700);
   }
@@ -2596,7 +2776,12 @@ paintCart();
 <section class="gx-card gx-revc" id="gxRev"><div class="gx-ic">💬</div><div><h2>Avis de nos clients</h2><p class="gx-revh">Vous avez acheté chez nous ? Partagez votre expérience.</p><div class="gx-revl"></div><button type="button" class="gx-b2" data-gx="rev">Donner mon avis</button>${revForm()}</div></section>
 <section class="gx-card gx-vip"><div class="gx-ic">⭐</div><div><h2>Club VIP Bonheur Market</h2><p>Recevez en premier les nouveaux arrivages et les offres réservées aux membres, directement sur WhatsApp.</p>${lead() ? `<p class="gx-done">✓ Vous êtes membre du Club VIP.</p>` : vipForm('home')}</div></section>`;
     s.insertAdjacentHTML('afterbegin', langBar());
-    home.appendChild(s); paintRef(); paintReviews();
+    // Placés après Bonheur Motor (et non entre l'accueil et les articles)
+    const sec = document.createElement('section'); sec.className = 'sec gx-plus'; sec.id = 'plus'; sec.appendChild(s);
+    const motor = document.getElementById('voitures');
+    if (motor && motor.parentNode) { motor.parentNode.insertBefore(sec, motor.nextSibling); sec.hidden = (document.body.dataset.page || 'accueil') !== 'accueil'; }
+    else home.appendChild(s);
+    paintRef(); paintReviews();
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-gx]'); if (!b) return; const k = b.dataset.gx;
@@ -2616,7 +2801,7 @@ paintCart();
   // ---------- Conseillère de vente 24h/24 ----------
   let botOn = false;
   const bot = document.createElement('div'); bot.id = 'gxBot'; bot.className = 'gx-bot';
-  bot.innerHTML = `<div class="gx-bh"><span class="gx-av">B</span><div><b>Miracle · Conseillère Bonheur Market</b><small>Répond tout de suite, 24h/24</small></div><button type="button" class="gx-x" data-bx aria-label="Fermer">✕</button></div><div class="gx-bm" id="gxBm"></div><form class="gx-bi" id="gxBi"><input placeholder="Écrivez : robe, jean, voiture, livraison…" maxlength="120" aria-label="Votre message"><button type="submit" aria-label="Envoyer">➤</button></form>`;
+  bot.innerHTML = `<div class="gx-bh"><span class="gx-av">B</span><div><b>Ange · Conseiller Bonheur Market</b><small>Répond tout de suite, 24h/24</small></div><button type="button" class="gx-x" data-bx aria-label="Fermer">✕</button></div><div class="gx-bm" id="gxBm"></div><form class="gx-bi" id="gxBi"><input placeholder="Écrivez : robe, jean, voiture, livraison…" maxlength="120" aria-label="Votre message"><button type="submit" aria-label="Envoyer">➤</button></form>`;
   const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'gx-fab'; fab.innerHTML = '<span>💬</span> Conseil'; fab.setAttribute('aria-label', 'Ouvrir la conseillère de vente');
   const M = () => document.getElementById('gxBm');
   const say = (html, me) => { const d = document.createElement('div'); d.className = 'gx-msg' + (me ? ' me' : ''); d.innerHTML = html; M().appendChild(d); M().scrollTop = M().scrollHeight; return d; };
@@ -2625,7 +2810,7 @@ paintCart();
   function closeBot() { bot.classList.remove('on'); }
   fab.onclick = () => (bot.classList.contains('on') ? closeBot() : openBot());
   const MAIN = [['👗 Femme', 'g:femme'], ['👔 Homme', 'g:homme'], ['🧒 Enfant', 'g:enfant'], ['👟 Chaussures', 'g:chaussures'], ['🚗 Voitures', 'p:voitures'], ['🥬 Vivriers', 'p:vivriers'], ['🌍 Commander depuis l’étranger', 'dia'], ['❓ Livraison & paiement', 'faq'], ['🎁 Parrainer et gagner', 'par'], ['📦 Suivre ma commande', 'trk'], ['🌐 English & other languages', 'lang']];
-  function greet() { const hr = new Date().getHours(); say(`${hr < 12 ? 'Bonjour' : hr < 18 ? 'Bon après-midi' : 'Bonsoir'} 👋 Je suis <b>Miracle</b>. Je vous aide à trouver l’article qu’il vous faut et je prépare votre commande sur WhatsApp. Que cherchez-vous ?`); chips(MAIN); }
+  function greet() { const hr = new Date().getHours(); say(`${hr < 12 ? 'Bonjour' : hr < 18 ? 'Bon après-midi' : 'Bonsoir'} 👋 Je suis <b>Ange</b>, votre conseiller. Je vous aide à trouver l’article qu’il vous faut et je prépare votre commande sur WhatsApp. Que cherchez-vous ?`); chips(MAIN); }
   const pick = (cat, n) => { const L = MP.filter((x) => x[0] === cat && !(typeof SOLD !== 'undefined' && SOLD.has(x[1]))); const db5 = L.filter((x) => x[5] === 'db'); const rest = L.filter((x) => x[5] !== 'db').sort(() => Math.random() - 0.5); return db5.concat(rest).slice(0, n); };
   function showCat(k) {
     const c = catOf(k), L = pick(k, 6); if (!L.length) { say('Ce rayon est en cours de réapprovisionnement. Voulez-vous voir autre chose ?'); chips(MAIN); return; }
@@ -2679,17 +2864,17 @@ paintCart();
     const waTo = (p, msg) => 'https://wa.me/' + String(p).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
     const top = (S.top || []).map((t) => { const it = MP.find((x) => x[1] === t.item); return `<div class="gx-ti">${it ? `<img src="${h(it[2])}" alt="">` : ''}<b>${h(t.item)}</b><span>${t.n} demande${t.n > 1 ? 's' : ''}</span></div>`; }).join('');
     const O = ords || [], R = revs || [];
-    const ordHtml = `<h5>Commandes (${O.length}) <small>changez l’étape : le client la voit en suivant son numéro</small></h5>${O.length ? `<div class="gx-tbl">${O.map((o) => `<div class="gx-ord" data-oc="${h(o.code)}"><b>${h(o.code)}</b><span>${new Date(o.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} · ${h(o.name || 'Client')} · ${h(o.place || '')}${o.abroad ? ' · 🌍 ' + h(o.abroad_info || '') : ''}${o.ref_code ? ' · parrain ' + h(o.ref_code) : ''}<br>${(o.items || []).map((x) => `${h(x.c || '')} ${h(x.r || '')}${x.q > 1 ? ' ×' + x.q : ''}`).join(' · ')}</span><select data-os>${Object.keys(STAT).map((k) => `<option value="${k}"${k === o.status ? ' selected' : ''}>${STAT[k][0]} ${STAT[k][1]}</option>`).join('')}</select><input data-on maxlength="300" placeholder="Message au client (ex. livreur en route)" value="${h(o.note || '')}"><button type="button" class="gx-b" data-osave>Enregistrer</button></div>`).join('')}</div>` : '<p class="ac-s">Les commandes envoyées depuis le site apparaîtront ici avec leur numéro.</p>'}`;
+    const ordHtml = `<h5>Commandes (${O.length}) <small>changez l’étape : le client la voit en suivant son numéro</small></h5>${O.length ? `<div class="gx-tbl">${O.map((o) => `<div class="gx-ord" data-oc="${h(o.code)}"><b>${h(o.code)}</b><span>${new Date(o.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} · ${h(o.name || 'Client')} · ${h(o.place || '')}${o.abroad ? ' · 🌍 ' + h(o.abroad_info || '') : ''}${o.ref_code ? ' · parrain ' + h(o.ref_code) : ''}<br>${(o.items || []).map((x) => `${h(x.c || '')} ${h(x.r || '')}${x.q > 1 ? ' ×' + x.q : ''}`).join(' · ')}</span><select data-os>${Object.keys(STAT).map((k) => `<option value="${k}"${k === o.status ? ' selected' : ''}>${STAT[k][0]} ${STAT[k][1]}</option>`).join('')}</select><input data-on maxlength="300" placeholder="Message au client (ex. livreur en route)" value="${h(o.note || '')}">${'amount' in o ? `<input data-oa class="bm-oa" inputmode="numeric" placeholder="Montant F CFA" value="${o.amount || ''}"><select data-op aria-label="Paiement"><option value="non_payee"${o.pay_status !== 'payee' ? ' selected' : ''}>⏳ Non payée</option><option value="payee"${o.pay_status === 'payee' ? ' selected' : ''}>✅ Payée${o.paid_at ? ' le ' + new Date(o.paid_at).toLocaleDateString('fr-FR') : ''}</option></select>${o.amount && o.pay_status !== 'payee' ? `<a class="gx-b2" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Bonjour 👋 Votre commande ${o.code} est confirmée : ${fmtF(o.amount)}.\nPour payer (Mobile Money${PAYSTACK_PK ? ' ou carte' : ''}), ouvrez ce lien :\n${SITE}?payer=${o.code}`)}">Envoyer le lien de paiement</a>` : ''}` : ''}<button type="button" class="gx-b" data-osave>Enregistrer</button></div>`).join('')}</div>` : '<p class="ac-s">Les commandes envoyées depuis le site apparaîtront ici avec leur numéro.</p>'}`;
     const revHtml = `<h5>Avis à vérifier (${R.length})</h5>${R.length ? `<div class="gx-tbl">${R.map((r) => `<div><b>${h(r.name)} · ${stars(r.rating)}</b><span>${h(r.body)}${r.city ? ' — ' + h(r.city) : ''}${r.order_code ? ' · ' + h(r.order_code) : ''}</span><button type="button" class="gx-b" data-rok="${r.id}">Publier</button><button type="button" class="gx-b2" data-rdel="${r.id}">Supprimer</button></div>`).join('')}</div>` : '<p class="ac-s">Aucun avis en attente.</p>'}`;
     box.innerHTML = `<h4>Moteur de ventes <small>visible par vous seule</small></h4>
-<div class="st-k"><div><b>${S.orders7}</b><span>commandes WhatsApp</span><i>7 derniers jours</i></div><div><b>${S.price7}</b><span>demandes de prix</span><i>7 derniers jours</i></div><div><b>${S.abroad30}</b><span>commandes de l’étranger</span><i>30 derniers jours</i></div><div><b>${S.assist7}</b><span>conversations Miracle</span><i>7 derniers jours</i></div><div><b>${S.leads}</b><span>membres Club VIP</span><i>contacts WhatsApp</i></div></div>
+<div class="st-k"><div><b>${S.orders7}</b><span>commandes WhatsApp</span><i>7 derniers jours</i></div><div><b>${S.price7}</b><span>demandes de prix</span><i>7 derniers jours</i></div><div><b>${S.abroad30}</b><span>commandes de l’étranger</span><i>30 derniers jours</i></div><div><b>${S.assist7}</b><span>conversations Ange</span><i>7 derniers jours</i></div><div><b>${S.leads}</b><span>membres Club VIP</span><i>contacts WhatsApp</i></div></div>
 ${ordHtml}${revHtml}
 ${top ? `<h5>Articles les plus demandés (30 jours)</h5><div class="gx-tops">${top}</div>` : ''}
 <h5>Paniers abandonnés à relancer (${cs.length})</h5>${cs.length ? `<div class="gx-tbl">${cs.map((c) => `<div><b>${h(c.name || 'Client')}</b><span>${h(c.phone)} · ${c.n} article${c.n > 1 ? 's' : ''} · ${new Date(c.created_at).toLocaleDateString('fr-FR')}</span><a class="gx-b" target="_blank" rel="noopener" href="${waTo(c.phone, `Bonjour ${c.name || ''} 👋\nC’est Bonheur Market. Vous avez gardé ${c.n} article${c.n > 1 ? 's' : ''} dans votre panier :\n${(c.items || []).map((x) => `• ${x.c} réf. ${x.r}`).join('\n')}\n\nIls sont encore disponibles 😊 Voulez-vous que je vous les réserve et que je vous donne le prix avec la livraison ?`)}">Relancer</a></div>`).join('')}</div>` : '<p class="ac-s">Aucun pour le moment.</p>'}
 <h5>Ambassadeurs (parrainage)</h5>${(S.refs || []).length ? `<div class="gx-tbl">${S.refs.map((r) => `<div><b>${h(r.name)} · ${h(r.code)}</b><span>${h(r.phone)} · ${r.visits} visites · ${r.orders} commandes · <b>${r.validated}</b> achats validés · ${r.paid} bon(s) remis</span><button type="button" class="gx-b2" data-rv="${h(r.code)}" data-v="${r.validated}" data-p="${r.paid}">+1 achat validé</button>${r.validated - r.paid * REWARD.n >= REWARD.n ? `<button type="button" class="gx-b" data-rp="${h(r.code)}" data-v="${r.validated}" data-p="${r.paid}">Bon de ${REWARD.f} remis</button>` : ''}</div>`).join('')}</div>` : '<p class="ac-s">Aucun ambassadeur inscrit pour l’instant.</p>'}
 <h5>Club VIP (${(leads || []).length})</h5>${(leads || []).length ? `<button type="button" class="gx-b2" data-csv>Télécharger la liste (Excel / CSV)</button><div class="gx-tbl">${leads.slice(0, 40).map((l) => `<div><b>${h(l.name || '')}</b><span>${h(l.phone)} · ${h(l.country || '')} · ${h(l.interests || '')}</span><a class="gx-b2" target="_blank" rel="noopener" href="${waTo(l.phone, `Bonjour ${l.name || ''} 👋 Bienvenue au Club VIP Bonheur Market ! Enregistrez ce numéro pour recevoir nos nouveautés en premier.`)}">Écrire</a></div>`).join('')}</div>` : '<p class="ac-s">Les inscrits apparaîtront ici.</p>'}`;
     box.onclick = async (e) => {
-      const sv = e.target.closest('[data-osave]'); if (sv) { const row = sv.closest('[data-oc]'); sv.textContent = '…'; const { error } = await SB.from('site_orders').update({ status: row.querySelector('[data-os]').value, note: row.querySelector('[data-on]').value.trim() || null, updated_at: new Date().toISOString() }).eq('code', row.dataset.oc); sv.textContent = error ? 'Erreur' : '✓ Enregistré'; return; }
+      const sv = e.target.closest('[data-osave]'); if (sv) { const row = sv.closest('[data-oc]'); sv.textContent = '…'; const up = { status: row.querySelector('[data-os]').value, note: row.querySelector('[data-on]').value.trim() || null, updated_at: new Date().toISOString() }; const oa = row.querySelector('[data-oa]'); if (oa) up.amount = parseInt(oa.value.replace(/\D/g, ''), 10) || null; const op = row.querySelector('[data-op]'); if (op) { up.pay_status = op.value; if (op.value === 'payee' && !/Payée le/.test(op.selectedOptions[0].textContent)) up.paid_at = new Date().toISOString(); if (op.value === 'non_payee') up.paid_at = null; } const { error } = await SB.from('site_orders').update(up).eq('code', row.dataset.oc); if (!error && oa) setTimeout(() => G.admin(), 600); sv.textContent = error ? 'Erreur' : '✓ Enregistré'; return; }
       const ok = e.target.closest('[data-rok]'); if (ok) { await SB.from('site_reviews').update({ approved: true }).eq('id', ok.dataset.rok); G.admin(); paintReviews(); return; }
       const dl = e.target.closest('[data-rdel]'); if (dl) { if (dl.dataset.ok !== '1') { dl.dataset.ok = '1'; dl.textContent = 'Confirmer'; return; } await SB.from('site_reviews').delete().eq('id', dl.dataset.rdel); G.admin(); return; }
       const v = e.target.closest('[data-rv]'), p = e.target.closest('[data-rp]');
