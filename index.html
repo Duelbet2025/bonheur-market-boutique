@@ -1083,6 +1083,7 @@ body{background:#FFF8F1!important}
 .bm-momo li{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 9px;font-size:14px}
 .bm-momo li span{font:800 14px ui-monospace,monospace;color:#E9C98A;white-space:nowrap}
 .bm-momob{background:#25D366!important;color:#fff!important;text-align:center;border-radius:10px;padding:9px;font-weight:900}
+.bm-test{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B84A00;color:#fff;text-align:center;font:800 13px system-ui;padding:6px}
 </style>
 <style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
 :root{--k:#0C0B0A;--k2:#17140F;--k3:#221D15;--gd:#E3B24F;--gd2:#F7D88A;--gd3:#A87A22;--ggr:linear-gradient(180deg,#F9DE92,#E3B24F 55%,#C8932E);--paper:#fff;--bg:#F6F3EE;
@@ -1844,7 +1845,20 @@ let SOLD = new Set(); let ADMIN = false;
 // ===== Paiement en ligne automatique (Paystack : Wave, Orange Money, MTN, cartes Visa/Mastercard du monde entier) =====
 // Collez ici la clé PUBLIQUE Paystack (pk_live_… ou pk_test_… pour essayer). JAMAIS la clé secrète (sk_…).
 // Clé vide = le bouton « Payer maintenant » reste caché et le site marche comme avant.
-const PAYSTACK_PK = '';
+const PAYSTACK_KEY = 'pk_test_ea6702f12b0c68ccff5d583de5373b809093c968';
+// Clé de test : le paiement en ligne n'apparaît que pour vous, en ouvrant le site avec ?paystack=test
+// (et disparaît avec ?paystack=off). Avec une clé pk_live_…, il apparaît pour tout le monde.
+const PAYSTACK_PK = (() => {
+  if (!/^pk_test_/.test(PAYSTACK_KEY)) return PAYSTACK_KEY;
+  try {
+    const q = new URLSearchParams(location.search).get('paystack');
+    if (q === 'test') sessionStorage.setItem('bm_ps_test', '1');
+    if (q === 'off') sessionStorage.removeItem('bm_ps_test');
+    if (!sessionStorage.getItem('bm_ps_test')) return '';
+    document.addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.className = 'bm-test'; d.textContent = 'Mode essai Paystack : aucun argent réel. Quitter : ?paystack=off'; document.body.appendChild(d); });
+    return PAYSTACK_KEY;
+  } catch (e) { return ''; }
+})();
 // Paiement direct Mobile Money (numéros de Bonheur Market). Le client envoie, puis sa capture sur WhatsApp ;
 // l'administratrice vérifie et marque la commande « payée » dans son espace.
 // Orange Money : à ajouter ici quand le numéro est confirmé, sous la forme ['Orange Money', '+225 …'].

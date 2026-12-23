@@ -21,7 +21,7 @@ Deno.serve(async () => {
   const rows = (items as any[]).filter((x) => P.has(x.ref) && !S.has(x.ref)).map((x) => [
     x.ref,
     `${x.cat} réf. ${x.ref} – Bonheur Market`,
-    `${x.cat} disponible chez Bonheur Market à Abidjan. Paiement en ligne (Wave, Orange Money, MTN, carte) ou à la livraison. Livraison 24–48 h à Abidjan, commande possible depuis l'étranger pour un proche.`,
+    `${x.cat} disponible chez Bonheur Market à Abidjan. Paiement par Mobile Money (Wave, MTN, Moov) ou à la livraison. Livraison 24–48 h à Abidjan, commande possible depuis l'étranger pour un proche.`,
     'in stock', 'new', `${P.get(x.ref)} XOF`,
     `${SITE}?a=${encodeURIComponent(x.ref)}`, SITE + x.img, 'Bonheur Market',
     x.g === 'chaussures' ? 'Apparel & Accessories > Shoes' : 'Apparel & Accessories > Clothing',
