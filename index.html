@@ -2802,7 +2802,7 @@ paintCart();
   let botOn = false;
   const bot = document.createElement('div'); bot.id = 'gxBot'; bot.className = 'gx-bot';
   bot.innerHTML = `<div class="gx-bh"><span class="gx-av">B</span><div><b>Ange · Conseiller Bonheur Market</b><small>Répond tout de suite, 24h/24</small></div><button type="button" class="gx-x" data-bx aria-label="Fermer">✕</button></div><div class="gx-bm" id="gxBm"></div><form class="gx-bi" id="gxBi"><input placeholder="Écrivez : robe, jean, voiture, livraison…" maxlength="120" aria-label="Votre message"><button type="submit" aria-label="Envoyer">➤</button></form>`;
-  const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'gx-fab'; fab.innerHTML = '<span>💬</span> Conseil'; fab.setAttribute('aria-label', 'Ouvrir la conseillère de vente');
+  const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'gx-fab'; fab.innerHTML = '<span>💬</span> Conseil'; fab.setAttribute('aria-label', 'Ouvrir le conseiller de vente');
   const M = () => document.getElementById('gxBm');
   const say = (html, me) => { const d = document.createElement('div'); d.className = 'gx-msg' + (me ? ' me' : ''); d.innerHTML = html; M().appendChild(d); M().scrollTop = M().scrollHeight; return d; };
   const chips = (arr) => say(`<div class="gx-chips">${arr.map(([l, a]) => `<button type="button" data-ba="${h(a)}">${l}</button>`).join('')}</div>`);
