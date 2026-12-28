@@ -2386,7 +2386,7 @@ paintCart();
   drawVehicles();
   function start() {
     if (!window.supabase) return;
-    try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { lock: async (name, timeout, fn) => await fn() } }); // pas de verrou navigateur : un onglet bloqué ne fige plus le site } catch (e) { return; }
+    try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { lock: async (name, timeout, fn) => await fn() } }); /* pas de verrou navigateur : un onglet bloqué ne fige plus le site */ } catch (e) { return; }
     sb.from('site_sold').select('ref').limit(1).then(({ error }) => {
       if (error) return; // réseau bloqué (aperçu claude.ai) : le site reste en mode simple
       try { window.dispatchEvent(new CustomEvent('bm:sb', { detail: sb })); } catch (e) {}
