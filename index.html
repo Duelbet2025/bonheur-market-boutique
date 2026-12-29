@@ -1087,6 +1087,17 @@ body:not([data-page="accueil"]) #gxHome{display:none!important}
 .bm-momob{background:#25D366!important;color:#fff!important;text-align:center;border-radius:10px;padding:9px;font-weight:900}
 .bm-test{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B84A00;color:#fff;text-align:center;font:800 13px system-ui;padding:6px}
 
+.bm-nl{width:100%;margin:2px 0 4px;font:600 12px/1.35 system-ui,sans-serif;color:#8C6D3F;text-align:center}
+.gx-adnav{position:sticky;top:-18px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fffaf0;border:1px solid #e2c991;padding:8px;margin:0 0 8px;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.gx-adnav b{font-size:12px;color:#8C6D3F;margin-right:2px}
+.gx-adnav button{border:1px solid #d8cba9;background:#fff;border-radius:999px;padding:6px 10px;font:700 12px system-ui,sans-serif;cursor:pointer;color:#161412}
+.gx-adnav button:hover{background:#161412;color:#fff}
+.adm-tile{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.adm-tile:hover,.adm-tile:focus{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12);outline:2px solid #e2c991}
+.adm-tile::after{content:'Voir ›';display:block;font:700 11px system-ui;color:#8C6D3F;margin-top:3px}
+.adm-h{scroll-margin-top:120px}
+.adm-flash{background:#fff1c9;transition:background .4s}
+.adm-up{position:sticky;bottom:0;align-self:flex-end;width:auto;margin-top:8px;border:0;background:#161412;color:#fff;border-radius:999px;padding:8px 14px;font:800 12px system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 </style>
 <style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
 :root{--k:#0C0B0A;--k2:#17140F;--k3:#221D15;--gd:#E3B24F;--gd2:#F7D88A;--gd3:#A87A22;--ggr:linear-gradient(180deg,#F9DE92,#E3B24F 55%,#C8932E);--paper:#fff;--bg:#F6F3EE;
@@ -1982,7 +1993,7 @@ function openLb(n) {
   lbI = (n + lbList.length) % lbList.length; const it = lbList[lbI], c = catOf(it[0]);
   $('lbImg').src = it[2]; $('lbImg').alt = c.l + ' réf. ' + it[1];
   $('lbT').textContent = c.l; $('lbR').textContent = 'Réf. ' + it[1];
-  $('lbB').innerHTML = (SOLD.has(it[1]) ? '<span class="vendu">Article vendu</span>' : priceTag(it[1]) + selBtn(it, lbI) + `<a class="bp" href="${waLink(priceMsg(it))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" id="lbBuy">Acheter</button>`) + (ADMIN && SBX ? `<form class="bm-adpr" id="lbPr"><input name="p" inputmode="numeric" placeholder="Prix en F CFA (vide = sur demande)" value="${PRICES[it[1]] || ''}"><button>Prix ✓</button></form>` : '');
+  $('lbB').innerHTML = (SOLD.has(it[1]) ? '<span class="vendu">Article vendu</span>' : priceTag(it[1]) + (PRICES[it[1]] ? '<p class="bm-nl">Prix hors livraison (le livreur est payé à la réception) · prix négociable</p>' : '') + selBtn(it, lbI) + `<a class="bp" href="${waLink(priceMsg(it))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" id="lbBuy">Acheter</button>`) + (ADMIN && SBX ? `<form class="bm-adpr" id="lbPr"><input name="p" inputmode="numeric" placeholder="Prix en F CFA (vide = sur demande)" value="${PRICES[it[1]] || ''}"><button>Prix ✓</button></form>` : '');
   if ($('lbPr')) $('lbPr').addEventListener('submit', async (e) => { e.preventDefault(); const b = e.target.querySelector('button'); b.textContent = '…'; const m = await savePrice(it[1], e.target.p.value); b.textContent = 'Prix ✓'; toast(m); });
   if ($('lbBuy')) $('lbBuy').addEventListener('click', () => { closeLb(); openOrd(lbI); });
   drawXs(it);
@@ -2899,6 +2910,7 @@ ${top ? `<h5>Articles les plus demandés (30 jours)</h5><div class="gx-tops">${t
 <h5>Paniers abandonnés à relancer (${cs.length})</h5>${cs.length ? `<div class="gx-tbl">${cs.map((c) => `<div><b>${h(c.name || 'Client')}</b><span>${h(c.phone)} · ${c.n} article${c.n > 1 ? 's' : ''} · ${new Date(c.created_at).toLocaleDateString('fr-FR')}</span><a class="gx-b" target="_blank" rel="noopener" href="${waTo(c.phone, `Bonjour ${c.name || ''} 👋\nC’est Bonheur Market. Vous avez gardé ${c.n} article${c.n > 1 ? 's' : ''} dans votre panier :\n${(c.items || []).map((x) => `• ${x.c} réf. ${x.r}`).join('\n')}\n\nIls sont encore disponibles 😊 Voulez-vous que je vous les réserve et que je vous donne le prix avec la livraison ?`)}">Relancer</a></div>`).join('')}</div>` : '<p class="ac-s">Aucun pour le moment.</p>'}
 <h5>Ambassadeurs (parrainage)</h5>${(S.refs || []).length ? `<div class="gx-tbl">${S.refs.map((r) => `<div><b>${h(r.name)} · ${h(r.code)}</b><span>${h(r.phone)} · ${r.visits} visites · ${r.orders} commandes · <b>${r.validated}</b> achats validés · ${r.paid} bon(s) remis</span><button type="button" class="gx-b2" data-rv="${h(r.code)}" data-v="${r.validated}" data-p="${r.paid}">+1 achat validé</button>${r.validated - r.paid * REWARD.n >= REWARD.n ? `<button type="button" class="gx-b" data-rp="${h(r.code)}" data-v="${r.validated}" data-p="${r.paid}">Bon de ${REWARD.f} remis</button>` : ''}</div>`).join('')}</div>` : '<p class="ac-s">Aucun ambassadeur inscrit pour l’instant.</p>'}
 <h5>Club VIP (${(leads || []).length})</h5>${(leads || []).length ? `<button type="button" class="gx-b2" data-csv>Télécharger la liste (Excel / CSV)</button><div class="gx-tbl">${leads.slice(0, 40).map((l) => `<div><b>${h(l.name || '')}</b><span>${h(l.phone)} · ${h(l.country || '')} · ${h(l.interests || '')}</span><a class="gx-b2" target="_blank" rel="noopener" href="${waTo(l.phone, `Bonjour ${l.name || ''} 👋 Bienvenue au Club VIP Bonheur Market ! Enregistrez ce numéro pour recevoir nos nouveautés en premier.`)}">Écrire</a></div>`).join('')}</div>` : '<p class="ac-s">Les inscrits apparaîtront ici.</p>'}`;
+    admNav();
     box.onclick = async (e) => {
       const sv = e.target.closest('[data-osave]'); if (sv) { const row = sv.closest('[data-oc]'); sv.textContent = '…'; const up = { status: row.querySelector('[data-os]').value, note: row.querySelector('[data-on]').value.trim() || null, updated_at: new Date().toISOString() }; const oa = row.querySelector('[data-oa]'); if (oa) up.amount = parseInt(oa.value.replace(/\D/g, ''), 10) || null; const op = row.querySelector('[data-op]'); if (op) { up.pay_status = op.value; if (op.value === 'payee' && !/Payée le/.test(op.selectedOptions[0].textContent)) up.paid_at = new Date().toISOString(); if (op.value === 'non_payee') up.paid_at = null; } const { error } = await SB.from('site_orders').update(up).eq('code', row.dataset.oc); if (!error && oa) setTimeout(() => G.admin(), 600); sv.textContent = error ? 'Erreur' : '✓ Enregistré'; return; }
       const ok = e.target.closest('[data-rok]'); if (ok) { await SB.from('site_reviews').update({ approved: true }).eq('id', ok.dataset.rok); G.admin(); paintReviews(); return; }
@@ -2909,6 +2921,29 @@ ${top ? `<h5>Articles les plus demandés (30 jours)</h5><div class="gx-tops">${t
       if (e.target.closest('[data-csv]')) { const rows = [['Nom', 'WhatsApp', 'Pays', 'Intérêts', 'Code parrain', 'Date']].concat(leads.map((l) => [l.name, l.phone, l.country, l.interests, l.ref_code, l.created_at.slice(0, 10)])); const csv = '﻿' + rows.map((r) => r.map((x) => '"' + String(x || '').replace(/"/g, '""') + '"').join(';')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'club-vip-bonheur-market.csv'; a.click(); }
     };
   };
+
+  // ---------- Navigation de l'espace administratrice : menu + tuiles cliquables ----------
+  function admNav() {
+    const root = document.getElementById('acAdmin'); if (!root) return;
+    const scroller = root.closest('.acct-in') || root;
+    const heads = [...root.querySelectorAll('h4,h5')].filter((x) => !x.closest('.gx-adnav'));
+    heads.forEach((x, i) => { x.id = 'adm-s' + i; x.classList.add('adm-h'); });
+    const label = (x) => (x.firstChild && x.firstChild.textContent || x.textContent).replace(/\s+/g, ' ').trim();
+    const go = (el) => { if (!el) return; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('adm-flash'); setTimeout(() => el.classList.remove('adm-flash'), 1600); };
+    const find = (re) => heads.find((x) => re.test(label(x)));
+    let bar = root.querySelector('.gx-adnav');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'gx-adnav'; root.prepend(bar); }
+    bar.innerHTML = '<b>Aller à :</b>' + heads.map((x) => `<button type="button" data-adgo="${x.id}">${h(label(x).replace(/\s*\(.*$/, '').slice(0, 28))}</button>`).join('');
+    bar.onclick = (e) => { const b = e.target.closest('[data-adgo]'); if (b) go(document.getElementById(b.dataset.adgo)); };
+    const MAP = [[/visite|aujourd|jours|début/i, /D.où viennent|Visites/i], [/commande/i, /^Commandes/i], [/prix/i, /plus demandés|Prix/i], [/Ange/i, /plus demandés|Paniers/i], [/VIP/i, /Club VIP/i]];
+    root.querySelectorAll('.st-k > div').forEach((t) => {
+      const sp = t.querySelector('span'); const txt = sp ? sp.textContent : t.textContent; const m = MAP.find(([r]) => r.test(txt)); const tg = m && (find(m[1]) || null);
+      if (!tg) return; t.classList.add('adm-tile'); t.tabIndex = 0; t.setAttribute('role', 'button'); t.title = 'Voir le détail';
+      t.onclick = () => go(tg); t.onkeydown = (e) => { if (e.key === 'Enter') go(tg); };
+    });
+    if (scroller && !scroller.dataset.admTop) { scroller.dataset.admTop = '1'; const up = document.createElement('button'); up.type = 'button'; up.className = 'adm-up'; up.textContent = '↑ Haut'; up.onclick = () => scroller.scrollTo({ top: 0, behavior: 'smooth' }); scroller.appendChild(up); }
+  }
+  G.admNav = admNav;
 
   // ---------- Démarrage ----------
   function boot() {
