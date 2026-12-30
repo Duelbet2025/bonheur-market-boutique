@@ -1102,6 +1102,7 @@ body:not([data-page="accueil"]) #gxHome{display:none!important}
 .gx-une-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .gx-une-c{flex:0 0 min(70vw,260px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .gx-une-c img{display:block;width:100%;height:auto}
+.gx-chan{display:block;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#25D366;color:#fff;font:800 15px system-ui,sans-serif;text-decoration:none;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 </style>
 <style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
 :root{--k:#0C0B0A;--k2:#17140F;--k3:#221D15;--gd:#E3B24F;--gd2:#F7D88A;--gd3:#A87A22;--ggr:linear-gradient(180deg,#F9DE92,#E3B24F 55%,#C8932E);--paper:#fff;--bg:#F6F3EE;
@@ -2817,7 +2818,7 @@ paintCart();
 <section class="gx-card gx-revc" id="gxRev"><div class="gx-ic">💬</div><div><h2>Avis de nos clients</h2><p class="gx-revh">Vous avez acheté chez nous ? Partagez votre expérience.</p><div class="gx-revl"></div><button type="button" class="gx-b2" data-gx="rev">Donner mon avis</button>${revForm()}</div></section>
 <section class="gx-card gx-vip"><div class="gx-ic">⭐</div><div><h2>Club VIP Bonheur Market</h2><p>Recevez en premier les nouveaux arrivages et les offres réservées aux membres, directement sur WhatsApp.</p>${lead() ? `<p class="gx-done">✓ Vous êtes membre du Club VIP.</p>` : vipForm('home')}</div></section>`;
     const UNE = [['Nouveautés de la semaine', 'femme'], ['Vous vivez à l’étranger ?', '.gx-dia'], ['Parrainez et gagnez', '.gx-par'], ['Élégance au masculin', 'homme'], ['Ange vous conseille 24h/24', 'ange'], ['Suivez votre commande', '#gxTrack'], ['Rejoignez le Club VIP', '.gx-vip']];
-    s.insertAdjacentHTML('afterbegin', `<section class="gx-une"><h2>À la une cette semaine</h2><div class="gx-une-r">${UNE.map(([t, g], i) => `<button type="button" class="gx-une-c" data-une="${g}" aria-label="${t}"><img src="img/une-${i + 1}.jpg" alt="${t}" loading="lazy" width="640" height="800"></button>`).join('')}</div></section>`);
+    s.insertAdjacentHTML('afterbegin', `<section class="gx-une"><a class="gx-chan" href="https://whatsapp.com/channel/0029VbA137gJUM2Upl1WJh0c" target="_blank" rel="noopener">📢 Suivez notre chaîne WhatsApp : nouveautés chaque jour →</a><h2>À la une cette semaine</h2><div class="gx-une-r">${UNE.map(([t, g], i) => `<button type="button" class="gx-une-c" data-une="${g}" aria-label="${t}"><img src="img/une-${i + 1}.jpg" alt="${t}" loading="lazy" width="640" height="800"></button>`).join('')}</div></section>`);
     s.addEventListener('click', (e) => { const c = e.target.closest('[data-une]'); if (!c) return; const g = c.dataset.une; if (g === 'ange') return openBot(); if (g === 'femme' || g === 'homme') return showGroup(g); const el = s.querySelector(g); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('adm-flash'); setTimeout(() => el.classList.remove('adm-flash'), 1600); } });
     s.insertAdjacentHTML('afterbegin', langBar());
     // Placés après Bonheur Motor (et non entre l'accueil et les articles)
