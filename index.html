@@ -1102,7 +1102,7 @@ body:not([data-page="accueil"]) #gxHome{display:none!important}
 .gx-une-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .gx-une-c{flex:0 0 min(70vw,260px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .gx-une-c img{display:block;width:100%;height:auto}
-.gx-chan{display:block;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#25D366;color:#fff;font:800 15px system-ui,sans-serif;text-decoration:none;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.12)}.stu{border:1px dashed #c9a86a;border-radius:14px;padding:10px 12px;margin:6px 0 10px;background:rgba(232,101,10,.05)}.stu-on{display:flex;gap:8px;align-items:center;font-size:15px}.stu-o{display:flex;gap:8px;align-items:center;margin:6px 0}.stu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}.stu-it{all:unset;cursor:pointer;display:grid;gap:4px;font-size:12px;line-height:1.3;color:inherit;text-align:center}.stu-it img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid #E8650A;background:#fff}.stu-it.orig img{border-color:#999;opacity:.85}.stu-it:focus-visible img{outline:3px solid #E8650A;outline-offset:2px}
+.gx-chan{display:block;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#25D366;color:#fff;font:800 15px system-ui,sans-serif;text-decoration:none;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.12)}.stu{border:1px dashed #c9a86a;border-radius:14px;padding:10px 12px;margin:6px 0 10px;background:rgba(232,101,10,.05)}.stu-on{display:flex;gap:8px;align-items:center;font-size:15px}.stu-o{display:flex;gap:8px;align-items:center;margin:6px 0}.stu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}.stu-it{all:unset;cursor:pointer;display:grid;gap:4px;font-size:12px;line-height:1.3;color:inherit;text-align:center}.stu-it img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid #E8650A;background:#fff}.stu-it.orig img{border-color:#999;opacity:.85}.stu-it:focus-visible img{outline:3px solid #E8650A;outline-offset:2px}.stu-adv{margin-top:6px}.stu-adv summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:32px}
 </style>
 <style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
 :root{--k:#0C0B0A;--k2:#17140F;--k3:#221D15;--gd:#E3B24F;--gd2:#F7D88A;--gd3:#A87A22;--ggr:linear-gradient(180deg,#F9DE92,#E3B24F 55%,#C8932E);--paper:#fff;--bg:#F6F3EE;
@@ -2339,9 +2339,22 @@ window.BMStudio = (() => {
     g.fillStyle = '#141414'; g.font = f1; g.fillText(t1, tx, cy - s * 0.06);
     g.fillStyle = '#8c6c34'; g.font = f2; g.fillText(t2, tx, cy + s * 0.62);
   }
+  // fond choisi automatiquement selon la couleur de l'article (couleur complémentaire très douce, contraste garanti)
+  function autoFond(c, cut) {
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 16) if (!cut || d[i + 3] > 128) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+    if (!n) return FONDS.studio; r /= n; g /= n; b /= n;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, S = mx === mn ? 0 : (mx - mn) / (255 - Math.abs(mx + mn - 255));
+    let h = 0; if (mx !== mn) { h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h = (h * 60 + 360) % 360; }
+    const c2 = Math.round((h + 180) % 360);
+    if (L > 190) return { a: `hsl(${c2},10%,84%)`, b: `hsl(${c2},12%,62%)` }; // article clair -> fond plus soutenu
+    if (L < 70) return S > 0.2 ? { a: `hsl(${c2},25%,97%)`, b: `hsl(${c2},18%,86%)` } : FONDS.studio; // article sombre -> fond clair
+    if (S < 0.15) return FONDS.creme; // tons neutres -> crème
+    return { a: `hsl(${c2},32%,96%)`, b: `hsl(${c2},24%,83%)` }; // article coloré -> teinte complémentaire douce
+  }
   // traitement complet d'une photo -> { blob, url, cut }
   async function process(file, opt, step) {
-    opt = Object.assign({ cut: true, smooth: true, fond: 'studio', name: '' }, opt || {}); step = step || (() => {});
+    opt = Object.assign({ cut: true, smooth: true, fond: 'auto', name: '' }, opt || {}); step = step || (() => {});
     step('Préparation…'); let src = await bitmap(file, 1400); let cut = false;
     if (opt.cut) {
       const f = await cutter();
@@ -2356,7 +2369,7 @@ window.BMStudio = (() => {
     }
     step(opt.smooth ? 'Défroissage et couleurs…' : 'Couleurs…'); await new Promise((r) => setTimeout(r, 30));
     retouch(src, opt.smooth, cut);
-    const W = 1080, H = 1350, out = canvas(W, H), g = out.getContext('2d'), F = FONDS[opt.fond] || FONDS.studio;
+    const W = 1080, H = 1350, out = canvas(W, H), g = out.getContext('2d'), F = opt.fond === 'auto' ? autoFond(src, cut) : (FONDS[opt.fond] || FONDS.studio);
     if (cut) {
       const gr = g.createRadialGradient(W / 2, H * 0.42, W * 0.1, W / 2, H * 0.5, H * 0.75); gr.addColorStop(0, F.a); gr.addColorStop(1, F.b); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       const bb = bbox(src), k = Math.min((W * 0.84) / bb.w, (H * 0.84) / bb.h), dw = bb.w * k, dh = bb.h * k, dx = (W - dw) / 2, dy = (H - dh) / 2 - H * 0.02;
@@ -2517,7 +2530,7 @@ window.BMStudio = (() => {
     const { data: prods } = await sb.from('site_products').select('*').eq('shop_id', myShop.id).order('created_at', { ascending: false });
     const st = { pending: 'En attente de validation par Bonheur Market', active: 'En ligne ✓', suspended: 'Suspendue' }[myShop.status];
     $('acShop').innerHTML = `<div class="ac-box"><h4>${esc(myShop.name)} <small>${st}</small></h4><form class="car-f" id="shopEd"><div class="ord-2"><label>Nom<input name="n" value="${esc(myShop.name)}" maxlength="60"></label><label>WhatsApp<input name="w" value="${esc(myShop.whatsapp)}" maxlength="25"></label></div><label>Ville / pays<input name="v" value="${esc(myShop.ville || '')}" maxlength="60"></label><label>Présentation<textarea name="d" rows="2" maxlength="400">${esc(myShop.description || '')}</textarea></label><button class="ac-alt" type="submit">Enregistrer</button></form></div>
-      <div class="ac-box"><h4>Ajouter un article</h4><form class="car-f" id="prodNew"><label>Nom de l'article *<input name="t" required minlength="2" maxlength="80"></label><div class="ord-2"><label>Rayon<input name="c" maxlength="40" placeholder="Robes, chaussures…"></label><label>Prix<input name="p" maxlength="30" placeholder="12 000 F"></label></div><label>Photos * (jusqu'à 6)<input type="file" name="f" accept="image/*" multiple required></label><div class="stu"><label class="stu-on"><input type="checkbox" id="stuOn" checked> <b>Studio photo automatique</b> — photos propres et pro</label><div id="stuOpt"><label class="stu-o"><input type="checkbox" id="stuCut" checked> Nouveau fond propre (détourage)</label><label class="stu-o"><input type="checkbox" id="stuSm" checked> Défroisser et lisser le tissu</label><label>Fond<select id="stuF">${Object.entries(BMStudio.FONDS).map(([k, v]) => `<option value="${k}">${v.l}</option>`).join('')}</select></label><p class="ac-s">Le nom de votre boutique est ajouté comme marque sur chaque photo. La première photo prend environ 40 s, les suivantes environ 20 s.</p></div><div class="stu-g" id="stuG"></div></div><button class="ord-go" type="submit">Publier l'article</button><p class="ac-msg" id="prMsg"></p></form></div>
+      <div class="ac-box"><h4>Ajouter un article</h4><form class="car-f" id="prodNew"><label>Nom de l'article *<input name="t" required minlength="2" maxlength="80"></label><div class="ord-2"><label>Rayon<input name="c" maxlength="40" placeholder="Robes, chaussures…"></label><label>Prix<input name="p" maxlength="30" placeholder="12 000 F"></label></div><label>Photos * (jusqu'à 6)<input type="file" name="f" accept="image/*" multiple required></label><div class="stu"><label class="stu-on"><input type="checkbox" id="stuOn" checked> <b>Studio photo automatique</b> — photos propres et pro</label><div id="stuOpt"><p class="ac-s">Rien à régler : le fond, les couleurs et le défroissage s'adaptent tout seuls à chaque article, et le nom de votre boutique est ajouté comme marque. Première photo ~40 s, les suivantes ~20 s.</p><details class="stu-adv"><summary>Réglages (facultatif)</summary><label class="stu-o"><input type="checkbox" id="stuCut" checked> Nouveau fond propre (détourage)</label><label class="stu-o"><input type="checkbox" id="stuSm" checked> Défroisser et lisser le tissu</label><label>Fond<select id="stuF"><option value="auto">Automatique selon la couleur (recommandé)</option>${Object.entries(BMStudio.FONDS).map(([k, v]) => `<option value="${k}">${v.l}</option>`).join('')}</select></label></details></div><div class="stu-g" id="stuG"></div></div><button class="ord-go" type="submit">Publier l'article</button><p class="ac-msg" id="prMsg"></p></form></div>
       <div class="ac-box"><h4>Mes articles (${(prods || []).length})</h4>${(prods || []).map((p) => `<div class="ac-pr${p.sold ? ' sold' : ''}"><img src="${esc((p.photos || [])[0] || '')}" alt=""><div><b>${esc(p.title)}</b><span>${esc(p.price || '')}${p.sold ? ' · VENDU' : ''}</span></div><button type="button" class="adm-b" data-ps="${p.id}" data-v="${p.sold ? 0 : 1}">${p.sold ? 'Remettre en vente' : 'Article vendu'}</button><button type="button" class="adm-b" data-pd="${p.id}">Supprimer</button></div>`).join('') || '<p class="ac-s">Aucun article pour le moment.</p>'}</div>`;
     $('shopEd').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; await sb.from('site_shops').update({ name: f.n.value.trim(), whatsapp: f.w.value.trim(), ville: f.v.value.trim(), description: f.d.value.trim() }).eq('id', myShop.id); toast('Boutique enregistrée ✓'); refreshMe(); });
     stuSetup();
