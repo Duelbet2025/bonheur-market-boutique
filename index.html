@@ -2341,15 +2341,16 @@ window.BMStudio = (() => {
   }
   // fond choisi automatiquement selon la couleur de l'article (couleur complémentaire très douce, contraste garanti)
   function autoFond(c, cut) {
-    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0, n = 0;
-    for (let i = 0; i < d.length; i += 16) if (!cut || d[i + 3] > 128) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
-    if (!n) return FONDS.studio; r /= n; g /= n; b /= n;
-    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, S = mx === mn ? 0 : (mx - mn) / (255 - Math.abs(mx + mn - 255));
-    let h = 0; if (mx !== mn) { h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h = (h * 60 + 360) % 360; }
-    const c2 = Math.round((h + 180) % 360);
-    if (L > 190) return { a: `hsl(${c2},10%,84%)`, b: `hsl(${c2},12%,62%)` }; // article clair -> fond plus soutenu
-    if (L < 70) return S > 0.2 ? { a: `hsl(${c2},25%,97%)`, b: `hsl(${c2},18%,86%)` } : FONDS.studio; // article sombre -> fond clair
-    if (S < 0.15) return FONDS.creme; // tons neutres -> crème
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0, n = 0; const lum = [];
+    for (let i = 0; i < d.length; i += 16) if (!cut || d[i + 3] > 128) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; lum.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]); }
+    if (!n) return FONDS.studio; r /= n; g /= n; b /= n; lum.sort((x, y) => x - y);
+    const med = lum[lum.length >> 1], clair = lum.filter((v) => v > 175).length / n;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), S = mx === mn ? 0 : (mx - mn) / (255 - Math.abs(mx + mn - 255));
+    let h = 30; if (mx !== mn) { h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h = (h * 60 + 360) % 360; }
+    const c2 = Math.round(S < 0.12 ? 28 : (h + 180) % 360), s2 = S < 0.12 ? 22 : 20;
+    if (med > 160 || clair > 0.35) return { a: `hsl(${c2},${s2}%,74%)`, b: `hsl(${c2},${s2 - 4}%,48%)` }; // article clair (blanc, gris clair, pastel) -> fond plus foncé
+    if (med < 85) return S > 0.2 ? { a: `hsl(${c2},25%,97%)`, b: `hsl(${c2},18%,86%)` } : FONDS.studio; // article sombre -> fond clair
+    if (S < 0.12) return FONDS.creme; // tons neutres moyens -> crème
     return { a: `hsl(${c2},32%,96%)`, b: `hsl(${c2},24%,83%)` }; // article coloré -> teinte complémentaire douce
   }
   // traitement complet d'une photo -> { blob, url, cut }
