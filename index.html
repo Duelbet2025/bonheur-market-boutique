@@ -1102,7 +1102,7 @@ body:not([data-page="accueil"]) #gxHome{display:none!important}
 .gx-une-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .gx-une-c{flex:0 0 min(70vw,260px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .gx-une-c img{display:block;width:100%;height:auto}
-.gx-chan{display:block;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#25D366;color:#fff;font:800 15px system-ui,sans-serif;text-decoration:none;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.12)}.stu{border:1px dashed #c9a86a;border-radius:14px;padding:10px 12px;margin:6px 0 10px;background:rgba(232,101,10,.05)}.stu-on{display:flex;gap:8px;align-items:center;font-size:15px}.stu-o{display:flex;gap:8px;align-items:center;margin:6px 0}.stu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}.stu-it{all:unset;cursor:pointer;display:grid;gap:4px;font-size:12px;line-height:1.3;color:inherit;text-align:center}.stu-it img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid #E8650A;background:#fff}.stu-it.orig img{border-color:#999;opacity:.85}.stu-it:focus-visible img{outline:3px solid #E8650A;outline-offset:2px}.stu-adv{margin-top:6px}.stu-adv summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:32px}
+.gx-chan{display:block;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#25D366;color:#fff;font:800 15px system-ui,sans-serif;text-decoration:none;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.12)}.stu{border:1px dashed #c9a86a;border-radius:14px;padding:10px 12px;margin:6px 0 10px;background:rgba(232,101,10,.05)}.stu-on{display:flex;gap:8px;align-items:center;font-size:15px}.stu-o{display:flex;gap:8px;align-items:center;margin:6px 0}.stu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}.stu-it{all:unset;cursor:pointer;display:grid;gap:4px;font-size:12px;line-height:1.3;color:inherit;text-align:center}.stu-it img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:2px solid #E8650A;background:#fff}.stu-it.orig img{border-color:#999;opacity:.85}.stu-it:focus-visible img{outline:3px solid #E8650A;outline-offset:2px}.stu-adv{margin-top:6px}.stu-adv summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:32px}.sell-band{position:sticky;top:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:9px 14px;background:#E8650A;color:#fff;font:700 14px Manrope,sans-serif;text-align:center}.sell-band[hidden]{display:none!important}.sell-band button{border:0;border-radius:999px;background:#fff;color:#111;font:900 14px Manrope,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2)}.sell-band button:focus-visible{outline:3px solid #111;outline-offset:2px}.acct-btn{background:#E8650A}.ac-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.ac-tabs button{flex:1 1 auto;min-height:44px;border:1.5px solid #E8650A;background:#fff;color:#E8650A;border-radius:999px;font:800 13px Manrope,sans-serif;padding:8px 10px;cursor:pointer}.ac-tabs button[aria-pressed=true]{background:#E8650A;color:#fff}.ac-show{display:flex;gap:8px;align-items:center;font-size:14px}.ac-cd{font:900 20px ui-monospace,Menlo,monospace;letter-spacing:.08em;background:#FFF3E8;border:1.5px dashed #E8650A;border-radius:10px;padding:8px 12px;display:inline-block}.mcat-t{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:100%;padding:16px;border-radius:16px;background:linear-gradient(160deg,#111 10%,#5b1538);color:#fff;scroll-margin-top:190px}.mcat-t b{font-size:20px;line-height:1.1;font-weight:950}.mcat-t i{font-style:normal;font-size:13px;opacity:.85}.mcat-t span{font-size:12px;font-weight:800;color:#F9A8D4}
 </style>
 <style>/* ===== Bonheur Market — noir & doré (modèle validé le 07/12) ===== */
 :root{--k:#0C0B0A;--k2:#17140F;--k3:#221D15;--gd:#E3B24F;--gd2:#F7D88A;--gd3:#A87A22;--ggr:linear-gradient(180deg,#F9DE92,#E3B24F 55%,#C8932E);--paper:#fff;--bg:#F6F3EE;
@@ -1651,25 +1651,30 @@ body:not([data-page="accueil"]) .bkf{display:inline-flex}
   </div>
 </div>
 
-<button type="button" class="acct-btn" id="acctBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c1.6-4 4.6-6 8-6s6.4 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="acctLbl">Espace vendeur</span></button>
+<button type="button" class="acct-btn" id="acctBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c1.6-4 4.6-6 8-6s6.4 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="acctLbl">Vendre · S’inscrire</span></button>
 <div class="ord acct" id="acct" role="dialog" aria-modal="true" aria-labelledby="acT">
   <div class="ord-in acct-in">
     <button type="button" class="lb-x" id="acX" aria-label="Fermer">×</button>
     <div id="acLogin">
-      <h3 id="acT">Mon compte</h3>
-      <p class="ac-s">Inscrivez-vous avec votre numéro et un mot de passe. Votre compte vous permet de créer et gérer <b>votre</b> boutique : personne d’autre ne peut la contrôler.</p>
+      <h3 id="acT">Espace vendeur</h3>
+      <div class="ac-tabs" role="group" aria-label="Choix"><button type="button" data-t="in" aria-pressed="true">Se connecter</button><button type="button" data-t="up" aria-pressed="false">Créer un compte</button><button type="button" data-t="fg" aria-pressed="false">Mot de passe oublié</button></div>
+      <p class="ac-s" id="acIntro">Connectez-vous avec votre e-mail ou votre numéro de téléphone.</p>
       <form id="acF" class="car-f">
-        <label>Numéro de téléphone (WhatsApp)<input type="tel" name="phone" required autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ex. : 07 49 42 99 23"></label>
-        <label>Mot de passe (8 caractères minimum)<input type="password" name="pw" required minlength="8" autocomplete="current-password" maxlength="72"></label>
-        <label class="ac-nm" hidden>Votre nom (pour l’inscription)<input type="text" name="nm" maxlength="60" autocomplete="name"></label>
-        <div class="ac-row"><button type="submit" class="ord-go">Se connecter</button><button type="button" class="ac-alt" id="acSignup">Créer un compte</button></div>
+        <label>E-mail ou numéro de téléphone<input type="text" name="id_" required autocomplete="username" maxlength="80" placeholder="Ex. : 07 49 42 99 23 ou nom@gmail.com"></label>
+        <label class="ac-nm" hidden>Votre nom<input type="text" name="nm" maxlength="60" autocomplete="name"></label>
+        <label class="ac-code" hidden>Code de récupération (reçu à l’inscription)<input type="text" name="code" maxlength="20" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></label>
+        <label><span id="acPwL">Mot de passe</span><input type="password" name="pw" required minlength="8" autocomplete="current-password" maxlength="72"></label>
+        <label class="ac-show"><input type="checkbox" id="acShowPw"> Afficher le mot de passe</label>
+        <button type="submit" class="ord-go" id="acGo">Se connecter</button>
         <p class="ac-msg" id="acMsg" role="status"></p>
       </form>
+      <div class="ac-box ac-codebox" id="acCode" hidden></div>
     </div>
     <div id="acDash" hidden>
       <div class="ac-head"><h3 id="acHello">Mon espace</h3><button type="button" class="ac-alt" id="acOut">Se déconnecter</button></div>
       <div id="acAdmin" hidden></div>
       <div id="acShop"></div>
+      <div class="ac-box" id="acSec" hidden><h4>Sécurité du compte</h4><form class="car-f" id="acSecF"><label>Mot de passe actuel<input type="password" name="o" required maxlength="72" autocomplete="current-password"></label><label>Nouveau mot de passe (8 caractères minimum)<input type="password" name="n" minlength="8" maxlength="72" autocomplete="new-password"></label><div class="ac-row"><button type="submit" class="ord-go">Changer le mot de passe</button><button type="button" class="ac-alt" id="acNewCode">Nouveau code de récupération</button></div><p class="ac-msg" id="acSecMsg" role="status"></p></form></div>
     </div>
   </div>
 </div>
@@ -1981,14 +1986,14 @@ function renderMode() {
   $('mGroups').innerHTML = MGROUPS.map(([k, l]) => `<button type="button" data-g="${k}" aria-pressed="${k === mGroup}">${l}</button>`).join('');
   $('mGroups').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { mGroup = b.dataset.g; renderMode(); $('mode').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $('mCats').innerHTML = shown.map((c) => `<a href="#mc-${c.k}">${esc(c.l)}<small>${c.n}</small></a>`).join('');
-  $('mBody').innerHTML = shown.map((c) => {
+  $('mBody').innerHTML = '<div class="mgrid4 mflow">' + shown.map((c) => {
     const list = items.filter((x) => x[0] === c.k);
-    return `<div class="mcat" id="mc-${c.k}"><h3>${esc(c.l)}<i>${list.length}</i></h3><div class="mgrid4">` + list.map((x) => {
+    return `<div class="mcat-t" id="mc-${c.k}"><b>${esc(c.l)}</b><i>${list.length} article${list.length > 1 ? 's' : ''}</i><span>À la suite →</span></div>` + list.map((x) => {
       const n = items.indexOf(x);
       return `<article class="mp${SOLD.has(x[1]) ? ' sold' : ''}"><button type="button" class="ph" data-n="${n}" aria-label="Agrandir ${esc(c.l)} ${esc(x[1])}"><img src="${esc(x[2])}" alt="${esc(c.l)} réf. ${esc(x[1])}" loading="lazy" decoding="async"${x[3] ? ` width="${x[3]}" height="${x[4]}"` : ''}><span class="rf">${esc(x[1])}</span>${DEMANDE.has(x[1]) && !SOLD.has(x[1]) ? '<span class="bm-hot">🔥 Très demandé</span>' : ''}<span class="zm">🔍</span></button>
         <div class="bt">${SOLD.has(x[1]) ? '<span class="vendu">Article vendu</span>' : `${priceTag(x[1])}${selBtn(x, n)}<a class="bp" href="${waLink(priceMsg(x))}" target="_blank" rel="noopener">${WAI} Prix sur WhatsApp</a><button type="button" class="bb" data-n="${n}">Acheter</button>`}${ADMIN && (!x[6] || x[6] === 'bonheur') ? `<button type="button" class="adm-sold" data-ref="${esc(x[1])}">${SOLD.has(x[1]) ? '↺ Remettre en vente' : '✕ Article vendu'}</button>` : ''}</div></article>`;
-    }).join('') + '</div></div>';
-  }).join('');
+    }).join('');
+  }).join('') + '</div>';
   lbList = items;
   $('mBody').querySelectorAll('.ph').forEach((b) => b.addEventListener('click', () => openLb(+b.dataset.n)));
   $('mBody').querySelectorAll('.bb').forEach((b) => b.addEventListener('click', () => openOrd(+b.dataset.n)));
@@ -2507,7 +2512,7 @@ window.BMStudio = (() => {
     const { data } = await sb.auth.getUser(); me = data.user || null;
     ADMIN = false; myShop = null;
     if (me) { const { data: a } = await sb.rpc('site_is_admin'); ADMIN = !!a; const { data: s } = await sb.from('site_shops').select('*').eq('owner', me.id).maybeSingle(); myShop = s || null; }
-    $('acctLbl').textContent = me ? (ADMIN ? 'Administratrice' : 'Ma boutique') : 'Espace vendeur';
+    $('acctLbl').textContent = me ? (ADMIN ? 'Administratrice' : 'Ma boutique') : 'Vendre · S’inscrire'; $('acSec').hidden = !me; { const bd = $('sellBand'); if (bd) bd.hidden = !!me; }
     document.body.classList.toggle('is-admin', ADMIN);
     drawDash(); renderMode(); drawVehicles();
   }
@@ -2543,28 +2548,62 @@ window.BMStudio = (() => {
     const sh = e.target.closest('[data-shop]'); if (sh && ADMIN) { await sb.from('site_shops').update({ status: sh.dataset.st }).eq('id', sh.dataset.shop); drawDash(); loadShops(); }
   });
   const openAcct = () => { $('acct').classList.add('on'); drawDash(); };
+  const openSignup = () => window.BMAcct ? window.BMAcct('up') : openAcct();
   $('acctBtn').addEventListener('click', openAcct);
   $('acX').addEventListener('click', () => $('acct').classList.remove('on'));
   const normPhone = (v) => { let p = (v || '').replace(/\D/g, ''); if (p.length === 10 && p[0] === '0') p = '225' + p; return p; };
   const phoneMail = (p) => p + '@membres.bonheur-market.app';
+  const loginOf = (v) => { v = (v || '').trim().toLowerCase(); return v.includes('@') ? v : phoneMail(normPhone(v)); };
+  let acMode = 'in';
+  const AC_TXT = { in: ['Se connecter', 'Connectez-vous avec votre e-mail ou votre numéro de téléphone.'], up: ['Créer mon compte vendeur', 'Gratuit. Avec votre compte, vous créez et gérez votre boutique : personne d’autre ne peut la contrôler.'], fg: ['Changer mon mot de passe', 'Entrez votre e-mail ou numéro, le code de récupération reçu à l’inscription et un nouveau mot de passe.'] };
+  function acSet(m) {
+    acMode = m; const f = $('acF');
+    document.querySelectorAll('.ac-tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === m)));
+    f.querySelector('.ac-nm').hidden = m !== 'up'; f.querySelector('.ac-code').hidden = m !== 'fg'; f.code.required = m === 'fg';
+    $('acPwL').textContent = m === 'in' ? 'Mot de passe' : m === 'up' ? 'Choisissez un mot de passe (8 caractères minimum)' : 'Nouveau mot de passe (8 caractères minimum)';
+    f.pw.autocomplete = m === 'in' ? 'current-password' : 'new-password';
+    $('acGo').textContent = AC_TXT[m][0]; $('acIntro').textContent = AC_TXT[m][1]; $('acCode').hidden = true; msg('');
+  }
+  function showCode(code) {
+    $('acCode').hidden = false;
+    $('acCode').innerHTML = `<h4>Votre code de récupération</h4><p class="ac-s">Notez-le ou faites une capture d’écran : il permet de changer votre mot de passe si vous l’oubliez. Il ne sera plus affiché.</p><p class="ac-cd">${esc(code)}</p><button type="button" class="ac-alt" id="acCopy">Copier le code</button>`;
+    $('acCopy').addEventListener('click', () => { try { navigator.clipboard.writeText(code); toast('Code copié ✓'); } catch (e) {} });
+  }
+  document.querySelectorAll('.ac-tabs button').forEach((b) => b.addEventListener('click', () => acSet(b.dataset.t)));
+  $('acShowPw').addEventListener('change', (e) => { $('acF').pw.type = e.target.checked ? 'text' : 'password'; });
+  window.BMAcct = (m) => { $('acct').classList.add('on'); if (!me) acSet(m || 'up'); drawDash(); };
   $('acF').addEventListener('submit', async (e) => {
-    e.preventDefault(); const f = e.target; const ph = normPhone(f.phone.value);
-    if (ph.length < 8) { msg('Numéro invalide.'); return; }
-    msg('Connexion…');
-    const { error } = await sb.auth.signInWithPassword({ email: phoneMail(ph), password: f.pw.value });
-    if (error) { msg('Numéro ou mot de passe incorrect.'); return; }
-    msg(''); refreshMe();
+    e.preventDefault(); const f = e.target; const id = f.id_.value.trim();
+    if (!id.includes('@') && normPhone(id).length < 8) { msg('E-mail ou numéro invalide.'); return; }
+    if (acMode === 'in') {
+      msg('Connexion…');
+      const { error } = await sb.auth.signInWithPassword({ email: loginOf(id), password: f.pw.value });
+      if (error) { msg('Identifiant ou mot de passe incorrect. Mot de passe oublié ? Touchez l’onglet « Mot de passe oublié ».'); return; }
+      msg(''); refreshMe(); return;
+    }
+    if (acMode === 'up') {
+      msg('Création du compte…');
+      const { data, error } = await sb.rpc('site_register2', { p_ident: id, p_password: f.pw.value, p_name: f.nm.value.trim() });
+      if (error) { msg(/deja/.test(error.message) ? 'Cet identifiant a déjà un compte : connectez-vous.' : /mot de passe/.test(error.message) ? 'Mot de passe : 8 caractères minimum.' : /email/.test(error.message) ? 'Adresse e-mail invalide.' : /numero/.test(error.message) ? 'Numéro invalide.' : 'Inscription impossible : ' + error.message); return; }
+      const r = await sb.auth.signInWithPassword({ email: data.login, password: f.pw.value });
+      msg(r.error ? 'Compte créé ✓ Connectez-vous.' : 'Bienvenue ! Compte créé ✓'); showCode(data.code); refreshMe(); return;
+    }
+    msg('Vérification…');
+    const { data, error } = await sb.rpc('site_reset_password', { p_ident: id, p_code: f.code.value, p_new: f.pw.value });
+    if (error) { msg(/code/.test(error.message) ? 'Code de récupération incorrect. Sans code, écrivez-nous sur WhatsApp : +225 07 49 42 99 23.' : /essais/.test(error.message) ? 'Trop d’essais : réessayez dans une heure.' : /mot de passe/.test(error.message) ? 'Nouveau mot de passe : 8 caractères minimum.' : 'Impossible : ' + error.message); return; }
+    const r = await sb.auth.signInWithPassword({ email: data.login, password: f.pw.value });
+    msg(r.error ? 'Mot de passe changé ✓ Connectez-vous.' : 'Mot de passe changé ✓ Vous êtes connecté(e).'); refreshMe();
   });
-  $('acSignup').addEventListener('click', async () => {
-    const f = $('acF'); const nm = f.querySelector('.ac-nm');
-    if (nm.hidden) { nm.hidden = false; f.nm.focus(); msg('Indiquez votre nom, puis touchez encore « Créer un compte ».'); return; }
-    if (!f.reportValidity()) return; const ph = normPhone(f.phone.value);
-    if (ph.length < 8) { msg('Numéro invalide.'); return; }
-    msg('Création du compte…');
-    const { error } = await sb.rpc('site_register', { p_phone: ph, p_password: f.pw.value, p_name: f.nm.value.trim() });
-    if (error) { msg(/deja/.test(error.message) ? 'Ce numéro a déjà un compte : connectez-vous.' : /mot de passe/.test(error.message) ? 'Mot de passe : 8 caractères minimum.' : 'Inscription impossible : ' + error.message); return; }
-    const r = await sb.auth.signInWithPassword({ email: phoneMail(normPhone(f.phone.value)), password: f.pw.value });
-    msg(r.error ? 'Compte créé ✓ Connectez-vous.' : 'Bienvenue ! Compte créé ✓'); refreshMe();
+  $('acSecF').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; $('acSecMsg').textContent = '…';
+    const { error } = await sb.rpc('site_change_password', { p_old: f.o.value, p_new: f.n.value });
+    $('acSecMsg').textContent = error ? (/ancien/.test(error.message) ? 'Mot de passe actuel incorrect.' : 'Nouveau mot de passe : 8 caractères minimum.') : 'Mot de passe changé ✓'; if (!error) f.reset();
+  });
+  $('acNewCode').addEventListener('click', async () => {
+    const f = $('acSecF'); if (!f.o.value) { $('acSecMsg').textContent = 'Tapez d’abord votre mot de passe actuel.'; f.o.focus(); return; }
+    const { data, error } = await sb.rpc('site_renew_code', { p_password: f.o.value });
+    if (error) { $('acSecMsg').textContent = 'Mot de passe actuel incorrect.'; return; }
+    $('acSecMsg').innerHTML = `Nouveau code de récupération : <b class="ac-cd">${esc(data.code)}</b> — notez-le, il ne sera plus affiché.`;
   });
   $('acOut').addEventListener('click', async () => { await sb.auth.signOut(); refreshMe(); });
   // ---------- Démarrage ----------
@@ -2577,8 +2616,9 @@ window.BMStudio = (() => {
       try { window.dispatchEvent(new CustomEvent('bm:sb', { detail: sb })); } catch (e) {}
       $('acctBtn').hidden = false;
       try { if (!sessionStorage.getItem('bm_vis')) { let v = localStorage.getItem('bm_vid'); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('bm_vid', v); } sessionStorage.setItem('bm_vis', '1'); sb.from('site_visits').insert({ visitor: v.slice(0, 40), page: (location.hash.slice(1) || 'accueil').slice(0, 40), ref: (document.referrer || '').slice(0, 200) || null, lang: (navigator.language || '').slice(0, 12), mobile: matchMedia('(max-width: 760px)').matches }).then(() => {}); } } catch (e) {}
-      const nb = $('newShopBtn'); if (nb) { const c = nb.cloneNode(true); nb.replaceWith(c); c.addEventListener('click', openAcct); }
-      loadSold(); loadModeDb(); loadShops().then(() => { const nb2 = $('newShopBtn'); if (nb2) { const c = nb2.cloneNode(true); nb2.replaceWith(c); c.addEventListener('click', openAcct); } }); loadVehicles(); refreshMe();
+      const nb = $('newShopBtn'); if (nb) { const c = nb.cloneNode(true); nb.replaceWith(c); c.addEventListener('click', openSignup); }
+      if (!$('sellBand')) { const bd = document.createElement('div'); bd.id = 'sellBand'; bd.className = 'sell-band'; bd.innerHTML = '<span><b>Vous êtes vendeur ?</b> Ouvrez votre boutique gratuitement sur Bonheur Market.</span><button type="button" id="sellGo">Créer ma boutique — inscription</button>'; document.body.prepend(bd); $('sellGo').addEventListener('click', () => (me ? openAcct() : openSignup())); }
+      loadSold(); loadModeDb(); loadShops().then(() => { const nb2 = $('newShopBtn'); if (nb2) { const c = nb2.cloneNode(true); nb2.replaceWith(c); c.addEventListener('click', openSignup); } }); loadVehicles(); refreshMe();
       sb.auth.onAuthStateChange(() => refreshMe());
     }).catch(() => {});
   }
